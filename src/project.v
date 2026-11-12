@@ -24,4 +24,12 @@ module tt_um_example (
   // List all unused inputs to prevent warnings
   wire _unused = &{ena, clk, rst_n, 1'b0};
 
+  // I'm declaring a counter so that you can reuse it. Right now its being used to make the seed of the Random Number Generator (RNG)
+  reg [9:0] counter;
+  counter <= 10'b0000000000
+
+  always @(posedge clk) begin
+    counter <= counter + 1'b1
+  end
+
 endmodule
