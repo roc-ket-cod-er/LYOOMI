@@ -26,6 +26,7 @@ module tt_um_example (
 
   // I'm declaring a counter so that you can reuse it. Right now its being used to make the seed of the Random Number Generator (RNG)
   reg [9:0] counter;
+  // Set the counter to zero to start with, but it doesn't really matter as it will just keep changing until the user starts.
   counter <= 10'b0000000000
 
   always @(posedge clk) begin
