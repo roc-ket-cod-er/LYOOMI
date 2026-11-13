@@ -30,9 +30,11 @@ module tt_um_example (
                    // Its much more convenient then writing it in binary. Hex basically combines 4 bits into one character
 
   // Apparently this counts upwards! Fun!
-  // I have no clue what `always` does, but basically when the clk has a 'posedge' it will add one to the counter.
+  // I have no clue what `always` does, but basically when the clk has a 'posedge' it will perform funny xor-ing
+  // Basically, and XOR is just telling you whether the number of '1's is odd. Apprently its used in some types of random number generators
+  // Then, it deltes the 15th bit and instead adds the new some
   always @(posedge clk) begin
-    counter <= counter + 1'b1
+    rng <= rng[14:0] + rng[15] ^ rng[14] ^ rng[13] ^ rng[12]
   end
 
 endmodule
