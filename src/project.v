@@ -32,8 +32,8 @@ module tt_um_example (
   // Basically, and XOR is just telling you whether the number of '1's is odd. Apprently its used in some types of random number generators
   // Then, it deltes the 15th bit and instead adds the new some
   always @(posedge clk) begin
-    if (!rst_n) begin    // If the rst pin is low, then you want to set the rng equal to something random, this is its starting state.
-      rng <= 16'h0A0A
+    if (!rst_n) begin   // If the rst pin is low, then you want to set the rng equal to something random (as in of your choice, this is pretty much the seed)
+      rng <= 16'h0A0A   // in this case its just whatever thingymagig I chose, 0A0A.
     end
     else begin
       rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};  // Apparently you can't update two things in one clock cycle ... how annoying.
