@@ -24,11 +24,10 @@ module tt_um_example (
   // List all unused inputs to prevent warnings
   wire _unused = &{ena, clk, rst_n, 1'b0};
 
-  // I'm declaring a counter so that you can reuse it. Right now its being used to make the seed of the Random Number Generator (RNG)
-  reg [9:0] counter;
-  // Set the counter to zero to start with, but it doesn't really matter as it will just keep changing until the user starts.
-  // idk i'm thinking that I'll add some way of having maybe a capacitor so that you don't have to press a clunky button to start the simulation
-  counter <= 10'b0000000000
+  // make a register to hold the random number generator
+  reg [15:0] rng;
+  rng <= 16'h0001  // The `h` here is basically for hexadecimal which is kinda like binary but holds a lot more states in each character
+                   // Its much more convenient then writing it in binary. Hex basically combines 4 bits into one character
 
   // Apparently this counts upwards! Fun!
   // I have no clue what `always` does, but basically when the clk has a 'posedge' it will add one to the counter.
