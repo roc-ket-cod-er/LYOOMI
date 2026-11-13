@@ -35,8 +35,9 @@ module tt_um_example (
     if (!rst_n) begin    // If the rst pin is low, then you want to set the rng equal to something random, this is its starting state.
       rng <= 16'h0A0A
     end
-
-    rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
+    else begin
+      rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};  // Apparently you can't update two things in one clock cycle ... how annoying.
+    end
   end
 
 endmodule
