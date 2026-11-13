@@ -12,6 +12,9 @@ module tb;
     );
 
     initial begin
+        $dumpfile("ai_wave.vcd");
+        $dumpvars(0, tb);
+        
         a = 0; b = 0;
         #10;
 
