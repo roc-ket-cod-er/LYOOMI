@@ -25,16 +25,14 @@ module tt_um_example (
   wire _unused = &{ena, rst_n, 1'b0};
 
   // make a register to hold the random number generator
-  reg [15:0] rng;
-  rng = 16'h0001;   // The `h` here is basically for hexadecimal which is kinda like binary but holds a lot more states in each character
-                    // Its much more convenient then writing it in binary. Hex basically combines 4 bits into one character
+  reg [15:0] rng = 16'h0001;    // The `h` here is basically for hexadecimal which is kinda like binary but holds a lot more states in each character
+                                // Its much more convenient then writing it in binary. Hex basically combines 4 bits into one character
 
-  // Apparently this counts upwards! Fun!
-  // I have no clue what `always` does, but basically when the clk has a 'posedge' it will perform funny xor-ing
+  // Every time that the clock (clk) has a positive edge, then do the following code!
   // Basically, and XOR is just telling you whether the number of '1's is odd. Apprently its used in some types of random number generators
   // Then, it deltes the 15th bit and instead adds the new some
   always @(posedge clk) begin
-    rng <= {rng[14:0] + rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
+    rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
   end
 
 endmodule
