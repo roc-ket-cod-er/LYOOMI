@@ -22,16 +22,20 @@ module tt_um_example (
   assign uio_oe  = 0;
 
   // List all unused inputs to prevent warnings
-  wire _unused = &{ena, rst_n, 1'b0};
+  wire _unused = &{ena, 1'b0};
 
   // make a register to hold the random number generator
-  reg [15:0] rng = 16'h0001;    // The `h` here is basically for hexadecimal which is kinda like binary but holds a lot more states in each character
-                                // Its much more convenient then writing it in binary. Hex basically combines 4 bits into one character
+  reg [15:0] rng;    // The `h` here is basically for hexadecimal which is kinda like binary but holds a lot more states in each character
+                      // Its much more convenient then writing it in binary. Hex basically combines 4 bits into one character
 
   // Every time that the clock (clk) has a positive edge, then do the following code!
   // Basically, and XOR is just telling you whether the number of '1's is odd. Apprently its used in some types of random number generators
   // Then, it deltes the 15th bit and instead adds the new some
   always @(posedge clk) begin
+    if (!rst_n) begin    // If the rst pin is low, then you want to set the rng equal to something random, this is its starting state.
+      rng <= 16'h0A0A
+    end
+
     rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
   end
 
