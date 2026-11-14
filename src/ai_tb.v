@@ -1,31 +1,28 @@
-// Based off of or AI code.
+/* Based off of or AI code. */
 
 module tb;
 
-    reg a, b;
+    reg clk = 0;
+    reg st  = 0;
     wire result;
 
     xor_example dut (
-        .a(a),
-        .b(b),
+        .st(st),
+        .clk(clk),
         .result(result)
     );
 
     initial begin
         $dumpfile("ai_wave.vcd");
         $dumpvars(0, tb);
-        
-        a = 0; b = 0;
-        #10;
 
-        a = 0; b = 1;
-        #10;
+        always #2 clk = ~clk;
 
-        a = 1; b = 0;
-        #10;
+        st = 1;
+        #5;
 
-        a = 1; b = 1;
-        #10;
+        st = 0;
+        #5;
 
         $finish;
     end
