@@ -10,9 +10,11 @@ module xor_example (
     
     always @(posedge clk) begin
         if (st) begin
-            rng = 3'b101;
+            rng <= 3'b101;
         end
-        rng <= {rng[1:0], rng[2] ^ rng[1]};
+        else begin
+            rng <= {rng[1:0], rng[2] ^ rng[1]};
+        end
     end
 
     assign result = rng;
