@@ -13,6 +13,6 @@ module xor_example (
         rng <= {rng[1:0], rng[3] ^ rng[2]}
     end
 
-    assign result = rng
+    assign result = rng;
 
 endmodule
