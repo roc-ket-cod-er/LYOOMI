@@ -8,49 +8,75 @@
 :vpi_module "C:\Users\Madhav\DOWNLO~1\OSS-CA~1\lib\ivl\v2005_math.vpi";
 :vpi_module "C:\Users\Madhav\DOWNLO~1\OSS-CA~1\lib\ivl\va_math.vpi";
 :vpi_module "C:\Users\Madhav\DOWNLO~1\OSS-CA~1\lib\ivl\v2009.vpi";
-S_0000022cce229290 .scope package, "$unit" "$unit" 2 1;
+S_000002839aefe490 .scope package, "$unit" "$unit" 2 1;
  .timescale 0 0;
-S_0000022cce227280 .scope module, "tb" "tb" 3 3;
+S_000002839aefe630 .scope module, "tb" "tb" 3 3;
  .timescale 0 0;
-v0000022cce22bcc0_0 .var "a", 0 0;
-v0000022cce22bd60_0 .var "b", 0 0;
-v0000022cce22be00_0 .net "result", 0 0, L_0000022cce2279b0;  1 drivers
-S_0000022cce227420 .scope module, "dut" "xor_example" 3 8, 4 3 0, S_0000022cce227280;
+v000002839aef7420_0 .var "clk", 0 0;
+v000002839aef74c0_0 .net "result", 2 0, L_000002839aefbf70;  1 drivers
+v000002839aef7560_0 .var "st", 0 0;
+S_000002839aef7280 .scope module, "dut" "xor_example" 3 9, 4 3 0, S_000002839aefe630;
  .timescale 0 0;
-    .port_info 0 /INPUT 1 "a";
-    .port_info 1 /INPUT 1 "b";
-    .port_info 2 /OUTPUT 1 "result";
-L_0000022cce2279b0 .functor XOR 1, v0000022cce22bcc0_0, v0000022cce22bd60_0, C4<0>, C4<0>;
-v0000022cce2275c0_0 .net "a", 0 0, v0000022cce22bcc0_0;  1 drivers
-v0000022cce22d280_0 .net "b", 0 0, v0000022cce22bd60_0;  1 drivers
-v0000022cce227660_0 .net "result", 0 0, L_0000022cce2279b0;  alias, 1 drivers
-    .scope S_0000022cce227280;
+    .port_info 0 /INPUT 1 "st";
+    .port_info 1 /INPUT 1 "clk";
+    .port_info 2 /OUTPUT 3 "result";
+L_000002839aefbf70 .functor BUFZ 3, v000002839aefe7d0_0, C4<000>, C4<000>, C4<000>;
+v000002839aefc0c0_0 .net "clk", 0 0, v000002839aef7420_0;  1 drivers
+v000002839aef79b0_0 .net "result", 2 0, L_000002839aefbf70;  alias, 1 drivers
+v000002839aefe7d0_0 .var "rng", 2 0;
+v000002839aefe870_0 .net "st", 0 0, v000002839aef7560_0;  1 drivers
+E_000002839ae27d60 .event posedge, v000002839aefc0c0_0;
+    .scope S_000002839aef7280;
 T_0 ;
-    %vpi_call/w 3 15 "$dumpfile", "ai_wave.vcd" {0 0 0};
-    %vpi_call/w 3 16 "$dumpvars", 32'sb00000000000000000000000000000000, S_0000022cce227280 {0 0 0};
-    %pushi/vec4 0, 0, 1;
-    %store/vec4 v0000022cce22bcc0_0, 0, 1;
-    %pushi/vec4 0, 0, 1;
-    %store/vec4 v0000022cce22bd60_0, 0, 1;
-    %delay 10, 0;
-    %pushi/vec4 0, 0, 1;
-    %store/vec4 v0000022cce22bcc0_0, 0, 1;
-    %pushi/vec4 1, 0, 1;
-    %store/vec4 v0000022cce22bd60_0, 0, 1;
-    %delay 10, 0;
-    %pushi/vec4 1, 0, 1;
-    %store/vec4 v0000022cce22bcc0_0, 0, 1;
-    %pushi/vec4 0, 0, 1;
-    %store/vec4 v0000022cce22bd60_0, 0, 1;
-    %delay 10, 0;
-    %pushi/vec4 1, 0, 1;
-    %store/vec4 v0000022cce22bcc0_0, 0, 1;
-    %pushi/vec4 1, 0, 1;
-    %store/vec4 v0000022cce22bd60_0, 0, 1;
-    %delay 10, 0;
-    %vpi_call/w 3 30 "$finish" {0 0 0};
-    %end;
+    %wait E_000002839ae27d60;
+    %load/vec4 v000002839aefe870_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_0.0, 8;
+    %pushi/vec4 5, 0, 3;
+    %assign/vec4 v000002839aefe7d0_0, 0;
+    %jmp T_0.1;
+T_0.0 ;
+    %load/vec4 v000002839aefe7d0_0;
+    %parti/s 2, 0, 2;
+    %load/vec4 v000002839aefe7d0_0;
+    %parti/s 1, 2, 3;
+    %load/vec4 v000002839aefe7d0_0;
+    %parti/s 1, 1, 2;
+    %xor;
+    %concat/vec4; draw_concat_vec4
+    %assign/vec4 v000002839aefe7d0_0, 0;
+T_0.1 ;
+    %jmp T_0;
     .thread T_0;
+    .scope S_000002839aefe630;
+T_1 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000002839aef7420_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000002839aef7560_0, 0, 1;
+    %end;
+    .thread T_1, $init;
+    .scope S_000002839aefe630;
+T_2 ;
+    %delay 2, 0;
+    %load/vec4 v000002839aef7420_0;
+    %inv;
+    %store/vec4 v000002839aef7420_0, 0, 1;
+    %jmp T_2;
+    .thread T_2;
+    .scope S_000002839aefe630;
+T_3 ;
+    %vpi_call/w 3 18 "$dumpfile", "ai_wave.vcd" {0 0 0};
+    %vpi_call/w 3 19 "$dumpvars", 32'sb00000000000000000000000000000000, S_000002839aefe630 {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000002839aef7560_0, 0, 1;
+    %delay 5, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000002839aef7560_0, 0, 1;
+    %delay 16, 0;
+    %vpi_call/w 3 27 "$finish" {0 0 0};
+    %end;
+    .thread T_3;
 # The file index is used to find the file name in the following table.
 :file_names 5;
     "N/A";
