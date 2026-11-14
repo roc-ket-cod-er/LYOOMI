@@ -7,10 +7,10 @@ module xor_example (
     output wire [2:0] result
 );
 
-    reg rng[2:0];
+    reg [2:0] rng;
     
     always @(posedge clk) begin
-        rng <= {rng[1:0], rng[3] ^ rng[2]}
+        rng <= {rng[1:0], rng[2] ^ rng[1]};
     end
 
     assign result = rng;
