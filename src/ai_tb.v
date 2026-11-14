@@ -4,7 +4,7 @@ module tb;
 
     reg clk = 0;
     reg st  = 0;
-    wire result;
+    wire [2:0] result;
 
     xor_example dut (
         .st(st),
@@ -12,17 +12,17 @@ module tb;
         .result(result)
     );
 
+    always #2 clk = ~clk;
+
     initial begin
         $dumpfile("ai_wave.vcd");
         $dumpvars(0, tb);
-
-        always #2 clk = ~clk;
 
         st = 1;
         #5;
 
         st = 0;
-        #5;
+        #16;
 
         $finish;
     end
