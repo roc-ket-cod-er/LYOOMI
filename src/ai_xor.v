@@ -1,4 +1,4 @@
-// Based off of or all AI code. Kind of like a sandbox
+/* Based off of or all AI code. Kind of like a sandbox */
 
 module xor_example (
     input wire st,
