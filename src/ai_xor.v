@@ -1,11 +1,18 @@
-// Based off of or all AI code.
+// Based off of or all AI code. Kind of like a sandbox
 
 module xor_example (
     input wire a,
     input wire b,
-    output wire result
+    input wire clk,
+    output wire [2:0] result
 );
 
-    assign result = a ^ b;
+    reg rng[2:0];
+    
+    always @(posedge clk) begin
+        rng <= {rng[1:0], rng[3] ^ rng[2]}
+    end
+
+    assign result = rng
 
 endmodule
