@@ -33,18 +33,19 @@ module tt_um_example (
   always @(posedge clk) begin
     last_button_state <= ui_in[0];
     /* Something to note is that this reset is *syncronous*, meaning that it will only activate in accordance with the clock */
-    if (!rst_n) begin    // If the ui_in[0] pin is low, then you want to set the rng equal to something of your choice, (this is pretty much the seed) and
+    if (!rst_n) begin    // If the rst_n pin is low, then you want to set the rng equal to something of your choice, (this is pretty much the seed) and
       rng <= 16'h0A0A;   // in this case its just whatever thingymagig I chose, 0A0A.
       last_button_state <= 1'b0;
       captured_seed <= 16'h0A0A;
     end
     else begin
+      /* Captures a seed of the RNG to use for simulation */
       if (ui_in[0] && !last_button_state) begin
         captured_seed <= rng;
       end
 
       rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
-      
+
     end
   end
 
