@@ -22,12 +22,10 @@ module tt_um_example (
 	wire _unused = &{ena, ui_in[7:1], uio_in, 1'b0};
 
 	reg last_button_state;
-	reg [15:0] captured_seed;
-	// make a register to hold the random number generator
-	reg [15:0] rng;     // The `h` here is basically for hexadecimal which is kinda like binary but holds a lot more states in each character
-						// Its much more convenient then writing it in binary. Hex basically combines 4 bits into one character
+	reg [15:0] captured_seed;	// make a register to hold the random number generator's output (at a selected point of time, then held)
+	reg [15:0] rng;				// make a register as the random number generator at any point of time
 
-	// Every time that the clock (clk) has a positive edge, then do the following code!
+	/* Main Clock Loop */
 	always @(posedge clk) begin
 		/* Something to note is that this reset is *syncronous*, meaning that it will only activate in accordance with the clock */
 		if (!rst_n) begin    // If the rst_n pin is low, then you want to set the rng equal to something of your choice, (this is pretty much the seed) and
