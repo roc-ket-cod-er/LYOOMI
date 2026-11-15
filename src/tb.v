@@ -10,7 +10,7 @@ module tb;
         .uio_in(8'b0),
         .uio_out(),
         .uio_oe(),
-        .ena(1),
+        .ena(1'b1),
         .clk(clk),
         .rst_n(rst_n),
         .uo_out(result)
