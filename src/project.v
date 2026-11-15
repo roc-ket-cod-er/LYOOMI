@@ -16,26 +16,35 @@ module tt_um_example (
     input  wire       rst_n     // reset_n - low to reset
 );
 
-  // All output pins must be assigned. If not used, assign to 0.
-  assign uio_oe = 1;
+  assign uio_oe = 8'hFF;
 
   // List all unused inputs to prevent warnings
-  wire _unused = &{ena, ui_in, uio_in, 1'b0};
+  wire _unused = &{ena, ui_in[7:1], uio_in, 1'b0};
 
+  reg last_button_state;
+  reg captured_seed[15:0];
   // make a register to hold the random number generator
-  reg [15:0] rng;    // The `h` here is basically for hexadecimal which is kinda like binary but holds a lot more states in each character
+  reg [15:0] rng;     // The `h` here is basically for hexadecimal which is kinda like binary but holds a lot more states in each character
                       // Its much more convenient then writing it in binary. Hex basically combines 4 bits into one character
 
   // Every time that the clock (clk) has a positive edge, then do the following code!
   // Basically, and XOR is just telling you whether the number of '1's is odd.
   // Then, it deltes the 15th bit and instead adds the new one, made by XORing bits 15, 13, 12, and 10.
   always @(posedge clk) begin
+    last_button_state <= ui_in[0];
     /* Something to note is that this reset is *syncronous*, meaning that it will only activate in accordance with the clock */
-    if (!rst_n) begin    // If the rst pin is low, then you want to set the rng equal to something of your choice, (this is pretty much the seed) and
+    if (!rst_n) begin    // If the ui_in[0] pin is low, then you want to set the rng equal to something of your choice, (this is pretty much the seed) and
       rng <= 16'h0A0A;   // in this case its just whatever thingymagig I chose, 0A0A.
+      last_button_state <= 1'b0;
+      captured_seed <= 16'h0A0A;
     end
     else begin
-      rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
+      if (ui_in[0] && !last_button_state) begin
+        rng <= {rng[7:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10], rng[15:9]};
+      end
+      else begin
+        rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
+      end
     end
   end
 
