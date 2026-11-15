@@ -22,7 +22,7 @@ module tt_um_example (
   wire _unused = &{ena, ui_in[7:1], uio_in, 1'b0};
 
   reg last_button_state;
-  reg captured_seed[15:0];
+  reg [15:0] captured_seed;
   // make a register to hold the random number generator
   reg [15:0] rng;     // The `h` here is basically for hexadecimal which is kinda like binary but holds a lot more states in each character
                       // Its much more convenient then writing it in binary. Hex basically combines 4 bits into one character
@@ -40,11 +40,11 @@ module tt_um_example (
     end
     else begin
       if (ui_in[0] && !last_button_state) begin
-        captured_seed <= {rng[7:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10], rng[15:9]};
+        captured_seed <= rng;
       end
-      else begin
-        rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
-      end
+
+      rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
+      
     end
   end
 
