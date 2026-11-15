@@ -22,7 +22,7 @@ module tb;
         #5;
 
         st = 0;
-        #26;
+        #66;
 
         $finish;
     end
