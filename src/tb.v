@@ -6,12 +6,13 @@ module tb;
     wire [15:0] result;
     wire [07:0] upper_result;
     wire [07:0] lower_result;
+    wire [07:0] oe;
     
     tt_um_example dut(
         .ui_in(8'b0),
         .uio_in(8'b0),
         .uio_out(upper_result),
-        .uio_oe(),
+        .uio_oe(oe),
         .ena(1'b1),
         .clk(clk),
         .rst_n(rst_n),
