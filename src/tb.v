@@ -1,6 +1,5 @@
 /* tb.v */
 
-
 module tb;
     reg clk = 0;
     reg rst_n = 0;
