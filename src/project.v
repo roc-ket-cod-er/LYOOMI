@@ -15,12 +15,16 @@ module tt_um_example (
     input  wire       clk,      // clock
     input  wire       rst_n     // reset_n - low to reset
 );
+	// Aliases
+	wire button_pressed = ui_in[0];
 
+	// Enable all IOs as outputs
 	assign uio_oe = 8'hFF;
 
 	// List all unused inputs to prevent warnings
 	wire _unused = &{ena, ui_in[7:1], uio_in, 1'b0};
 
+	// Make registers
 	reg last_button_state;
 	reg [15:0] captured_seed;	// make a register to hold the random number generator's output (at a selected point of time, then held)
 	reg [15:0] rng;				// make a register as the random number generator at any point of time
@@ -35,11 +39,11 @@ module tt_um_example (
 		end
 		else begin
 			/* Update the last button state */
-			last_button_state <= ui_in[0];   	// Because this is non blocking, it should run first
+			last_button_state <= button_pressed;  	 	// Because this is non blocking, it should run first
 												// so it will be overwritten if the botton is succesfully triggered
 
 			/* Captures a seed of the RNG to use for simulation */
-			if (ui_in[0] && !last_button_state) begin
+			if (button_pressed && !last_button_state) begin
 				captured_seed <= rng;
 			end
 
