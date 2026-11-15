@@ -40,7 +40,7 @@ module tt_um_example (
     end
     else begin
       if (ui_in[0] && !last_button_state) begin
-        rng <= {rng[7:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10], rng[15:9]};
+        captured_seed <= {rng[7:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10], rng[15:9]};
       end
       else begin
         rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
