@@ -24,10 +24,13 @@ module tt_um_example (
 	// List all unused inputs to prevent warnings
 	wire _unused = &{ena, ui_in[7:1], uio_in, 1'b0};
 
-	// Make registers
+	/* Make registers */
 	reg last_button_state;
 	reg [15:0] captured_seed;	// make a register to hold the random number generator's output (at a selected point of time, then held)
 	reg [15:0] rng;				// make a register as the random number generator at any point of time
+
+	// Game map thingy
+	reg game_mag [63:0];
 
 	/* Main Clock Loop */
 	always @(posedge clk) begin
