@@ -40,7 +40,7 @@ module tt_um_example (
 		else begin
 			/* Update the last button state */
 			last_button_state <= button_pressed;  	 	// Because this is non blocking, it should run first
-												// so it will be overwritten if the botton is succesfully triggered
+														// so it will be overwritten if the botton is succesfully triggered
 
 			/* Captures a seed of the RNG to use for simulation */
 			if (button_pressed && !last_button_state) begin
