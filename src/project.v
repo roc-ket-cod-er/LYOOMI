@@ -28,9 +28,11 @@ module tt_um_example (
 	reg last_button_state;
 	reg [15:0] captured_seed;	// make a register to hold the random number generator's output (at a selected point of time, then held)
 	reg [15:0] rng;				// make a register as the random number generator at any point of time
+	reg [05:0] cell_index;		// make a register to hold the cell that we are modifying's index
+	reg [02:0] state;			// Allow there to be multiple states, such as 0 -> CLEAR, 1 -> INIT, 2 -> smth, 3 -> RUN
 
 	// Game map thingy
-	reg game_mag [63:0];
+	reg [3:0] game_map [63:0];
 
 	/* Main Clock Loop */
 	always @(posedge clk) begin
@@ -39,6 +41,7 @@ module tt_um_example (
 			rng <= 16'h0A0A;   // in this case its just whatever thingymagig I chose, 0A0A.
 			last_button_state <= 1'b0;
 			captured_seed <= 16'h0A0A;
+			state <= 0;
 		end
 		else begin
 			/* Update the last button state */
