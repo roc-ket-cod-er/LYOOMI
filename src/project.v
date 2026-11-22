@@ -15,14 +15,11 @@ module tt_um_example (
     input  wire       clk,      // clock
     input  wire       rst_n     // reset_n - low to reset
 );
-	// Aliases
-	wire button_pressed = ui_in[0];
-
 	// Enable all IOs as outputs
 	assign uio_oe = 8'hFF;
 
 	// List all unused inputs to prevent warnings
-	wire _unused = &{ena, ui_in[7:1], uio_in, 1'b0};
+	wire _unused = &{ena, ui_in[7:0], uio_in, 1'b0};
 
 	/* Make registers */
 	reg [15:0] captured_seed;	// make a register to hold the random number generator's output (at a selected point of time, then held)
@@ -30,8 +27,9 @@ module tt_um_example (
 	reg [05:0] cell_index;		// make a register to hold the cell that we are modifying's index
 
 	reg state;					// Allow there to be two states
+	reg last_rst;				// hold the last rst state
 	
-	localparam INITIALIZE = 1'b0;
+	localparam INIT = 1'b0;
 	localparam RUN = 1'b1;
 
 	// Game map thingy
@@ -54,9 +52,9 @@ module tt_um_example (
 			if (last_rst) begin
 				rng <= 16'h0A0A;
 				captured_seed <= 16'h0A0A;
-				state <= CLEAR;
+				state <= INIT;
 			end else begin
-				high
+				rng <= {rng[14:0], nots[0]};
 			end
 		end
 		else begin
