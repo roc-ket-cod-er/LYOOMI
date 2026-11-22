@@ -25,46 +25,41 @@ module tt_um_example (
 	wire _unused = &{ena, ui_in[7:1], uio_in, 1'b0};
 
 	/* Make registers */
-	reg last_button_state;
 	reg [15:0] captured_seed;	// make a register to hold the random number generator's output (at a selected point of time, then held)
 	reg [15:0] rng;				// make a register as the random number generator at any point of time
 	reg [05:0] cell_index;		// make a register to hold the cell that we are modifying's index
-	reg [01:0] state;			// Allow there to be multiple states
 
-	// 00 -> CLEAR, 01 -> INIT, 10 -> smth, 11 -> RUN
-	localparam CLEAR = 2'b00;
-	localparam INITIALIZE = 2'b01;
-	localparam RUN = 2'b10;
+	reg state;					// Allow there to be two states
+	
+	localparam INITIALIZE = 1'b0;
+	localparam RUN = 1'b1;
 
 	// Game map thingy
 	reg [3:0] game_map [63:0];
 
 	// Initial entropy
-	reg [2:0] nots;
+	(* keep = "true", dont_touch = "true", preserve *) wire [4:0] nots;
 
-	wire nots[1] = ~nots[0];
-	wire nots[2] = ~nots[1];
-	wire nots[0] = ~nots[2];
+	assign nots[1] = ~nots[0];
+	assign nots[2] = ~nots[1];
+	assign nots[3] = ~nots[2];
+	assign nots[4] = ~nots[3];
+	assign nots[0] = ~nots[4];
 
 	/* Main Clock Loop */
 	always @(posedge clk) begin
+		last_rst <= rst_n;
 		/* Something to note is that this reset is *syncronous*, meaning that it will only activate in accordance with the clock */
-		if (!rst_n) begin    // If the rst_n pin is low, then you want to set the rng equal to something of your choice, (this is pretty much the seed) and
-			rng <= 16'h0A0A;   // in this case its just whatever thingymagig I chose, 0A0A.
-			last_button_state <= 1'b0;
-			captured_seed <= 16'h0A0A;
-			state <= CLEAR;
+		if (!rst_n) begin
+			if (last_rst) begin
+				rng <= 16'h0A0A;
+				captured_seed <= 16'h0A0A;
+				state <= CLEAR;
+			end else begin
+				high
+			end
 		end
 		else begin
-			/* Update the last button state */
-			last_button_state <= button_pressed;  	// Because this is non blocking, it should be first (still all `<=` commands run at the same time!)
-													// so it will be overwritten if the botton is succesfully triggered
-
-			/* Captures a seed of the RNG to use for simulation */
-			if (button_pressed && !last_button_state) begin
-				captured_seed <= rng;
-			end
-
 			/* Update the RNG */
 			rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};		// Basically, and XOR is just telling you whether the number of '1's is odd.
 																			// Then, it deltes the 15th bit and instead adds the new one, made by XORing bits 16, 14, 13, and 11.
