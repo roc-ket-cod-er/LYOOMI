@@ -9,10 +9,14 @@ module tb;
     reg [7:0] uio_in = 0;
 
     wire [15:0] result;
-    wire [07:0] upper_result;
-    wire [07:0] lower_result;
-    wire [07:0] oe;
-    
+    wire [7:0] upper_result;
+    wire [7:0] lower_result;
+    wire [7:0] oe;
+
+    reg rc_delay = 0;
+
+    assign ui_in[0] = rc_delay;
+
     tt_um_example dut(
         .ui_in(ui_in),
         .uio_in(uio_in),
@@ -25,36 +29,27 @@ module tb;
     );
 
     always #2 clk = ~clk;
+
     assign result = {upper_result, lower_result};
-    
+
     initial begin
         $dumpfile("wave.vcd");
         $dumpvars(0, tb);
 
         /* Reset */
         rst_n = 0;
-        #12;             // wait for the reset to register
+        rc_delay = 0;
+
+        #6;
 
         /* Begin */
         rst_n = 1;
 
-        #100;           // Wait a bit before pressing button to capture seed
+        #6;
+        rc_delay = 1;
 
-        // Seed capture
-        ui_in[0] = 1'b1;    // Press button down
-        #20;                // Hold button down for a bit
-        ui_in[0] = 1'b0;    // Release button
-
-        #100;               // Wait a while
-
-        // Press button again
-        ui_in[0] = 1'b1;    // Press button down
-        #20;                // Hold button down for a bit
-        ui_in[0] = 1'b0;    // Release button
-
-        #2000;              // Let simulation run
+        #2000;
 
         $finish;
     end
-
 endmodule
