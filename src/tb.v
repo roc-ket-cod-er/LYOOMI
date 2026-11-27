@@ -3,19 +3,36 @@
 /* run using `iverilog -o simulation.vvp project.v tb.v ; vvp simulation.vvp ; gtkwave wave.vcd` */
 
 module tb;
+    wire [255:0] game_map_debug = {
+        dut.game_map[63], dut.game_map[62], dut.game_map[61], dut.game_map[60],
+        dut.game_map[59], dut.game_map[58], dut.game_map[57], dut.game_map[56],
+        dut.game_map[55], dut.game_map[54], dut.game_map[53], dut.game_map[52],
+        dut.game_map[51], dut.game_map[50], dut.game_map[49], dut.game_map[48],
+        dut.game_map[47], dut.game_map[46], dut.game_map[45], dut.game_map[44],
+        dut.game_map[43], dut.game_map[42], dut.game_map[41], dut.game_map[40],
+        dut.game_map[39], dut.game_map[38], dut.game_map[37], dut.game_map[36],
+        dut.game_map[35], dut.game_map[34], dut.game_map[33], dut.game_map[32],
+        dut.game_map[31], dut.game_map[30], dut.game_map[29], dut.game_map[28],
+        dut.game_map[27], dut.game_map[26], dut.game_map[25], dut.game_map[24],
+        dut.game_map[23], dut.game_map[22], dut.game_map[21], dut.game_map[20],
+        dut.game_map[19], dut.game_map[18], dut.game_map[17], dut.game_map[16],
+        dut.game_map[15], dut.game_map[14], dut.game_map[13], dut.game_map[12],
+        dut.game_map[11], dut.game_map[10], dut.game_map[9], dut.game_map[8],
+        dut.game_map[7], dut.game_map[6], dut.game_map[5], dut.game_map[4],
+        dut.game_map[3], dut.game_map[2], dut.game_map[1], dut.game_map[0]
+    };
+
     reg clk = 0;
     reg rst_n = 0;
     reg [7:0] ui_in = 0;
     reg [7:0] uio_in = 0;
 
+    reg rc_delay;
+
     wire [15:0] result;
     wire [7:0] upper_result;
     wire [7:0] lower_result;
     wire [7:0] oe;
-
-    reg rc_delay = 0;
-
-    assign ui_in[0] = rc_delay;
 
     tt_um_example dut(
         .ui_in(ui_in),
@@ -29,6 +46,7 @@ module tb;
     );
 
     always #2 clk = ~clk;
+    always #1 ui_in[0] = rc_delay;
 
     assign result = {upper_result, lower_result};
 
@@ -40,12 +58,12 @@ module tb;
         rst_n = 0;
         rc_delay = 0;
 
-        #6;
+        #12;
 
         /* Begin */
         rst_n = 1;
 
-        #6;
+        #25;
         rc_delay = 1;
 
         #2000;
