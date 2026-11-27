@@ -35,32 +35,29 @@ module tt_um_example (
 	// Game map thingy
 	reg [3:0] game_map [63:0];
 
-	// Initial entropy
-	(* keep = "true", dont_touch = "true", preserve *) wire [4:0] nots;
-
-	assign nots[1] = ~nots[0];
-	assign nots[2] = ~nots[1];
-	assign nots[3] = ~nots[2];
-	assign nots[4] = ~nots[3];
-	assign nots[0] = ~nots[4];
-
 	/* Main Clock Loop */
 	always @(posedge clk) begin
 		last_rst <= rst_n;
-		/* Something to note is that this reset is *syncronous*, meaning that it will only activate in accordance with the clock */
-		if (!rst_n) begin
-			if (last_rst) begin
-				rng <= 16'h0A0A;
-				captured_seed <= 16'h0A0A;
-				state <= INIT;
-			end else begin
-				rng <= {rng[14:0], nots[0]};
-			end
+
+		/* Update the RNG */
+		rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
+
+		/* Reset */
+		if (!rst_n && last_rst) begin
+			rng <= 16'h0A0A;
+			captured_seed <= 16'h0A0A;
+			state <= INIT;
+		end
+		/* Capture variability in reset duration */
+		else if (!last_rst) begin
+			captured_seed <= rng;
+		end
+
+		if (state === INIT) begin
+			// do initing of pixels
 		end
 		else begin
-			/* Update the RNG */
-			rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};		// Basically, and XOR is just telling you whether the number of '1's is odd.
-																			// Then, it deltes the 15th bit and instead adds the new one, made by XORing bits 16, 14, 13, and 11.
+			// run the simulation
 		end
 	end
 
