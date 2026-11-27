@@ -46,18 +46,25 @@ module tt_um_example (
 		if (!rst_n && last_rst) begin
 			rng <= 16'h0A0A;
 			captured_seed <= 16'h0A0A;
-			state <= INIT;
 		end
 		/* Capture variability in reset duration */
 		else if (!last_rst) begin
 			captured_seed <= rng;
+			state <= INIT;
 		end
-
-		if (state === INIT) begin
-			// do initing of pixels
-		end
+		/* yk if not reseting then run the other stuff */
 		else begin
-			// run the simulation
+			if (state == INIT) begin
+				game_map[cell_index] <= rng[3:0];
+				
+				if (cell_index == 63) begin
+					state <= RUN;
+				end else begin
+					cell_index <= cell_index + 1;
+				end
+			end else begin
+				// run the simulation
+			end
 		end
 	end
 
