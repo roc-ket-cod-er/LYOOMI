@@ -29,14 +29,25 @@ module tt_um_example (
 	reg [15:0] rng;				// make a register as the random number generator at any point of time
 	reg [05:0] cell_index;		// make a register to hold the cell that we are modifying's index
 
-	reg state;					// Allow there to be two states
+	reg [1:0] state;			// Allow there to be two states
+	reg [2:0] check;
 	reg last_rc;				// hold the last rc state
 	
-	localparam INIT = 1'b0;
-	localparam RUN = 1'b1;
+	localparam SRST  = 2'b00;
+	localparam SINIT = 2'b01;
+	localparam SRUN  = 2'b10;
 
 	// Game map thingy
-	reg [3:0] game_map [63:0];
+	reg /*[3:0]*/ game_map [63:0];
+
+	function /*[3:0]*/ game_map_at_location;
+		input [2:0] x;
+		input [2:0] y;
+
+		begin
+			game_map_at_location = game_map[x+y*8];
+		end
+	endfunction
 
 	/* Main Clock Loop */
 	always @(posedge clk) begin
@@ -50,26 +61,29 @@ module tt_um_example (
 			rng <= 16'h0A0A;
 			captured_seed <= 16'h0A0A;
 			last_rc <= 1'b0;
+			state <= SRST;
+			check <= 3'b0;
 		end
 		/* Capture variability in reset duration */
 		else if (!last_rc && rc_delay) begin
 			captured_seed <= rng;
-			state <= INIT;
+			state <= SINIT;
     		cell_index <= 6'd0;
 		end
 		/* yk if not reseting then run the other stuff */
 		else begin
-			if (state == INIT) begin
-				game_map[cell_index] <= rng[3:0];
+			if (state == SINIT) begin
+				game_map[cell_index] <= rng[/*3:*/0];
 				
 				if (cell_index == 63) begin
 					cell_index <= 0;
-					state <= RUN;
+					state <= SRUN;
 				end else begin
 					cell_index <= cell_index + 1;
 				end
-			end else begin
-				// run the simulation
+			end else if (state == SRUN) begin
+				game_map[cell_index] = ~game_map[cell_index];
+				cell_index = cell_index + 1;
 			end
 		end
 	end
