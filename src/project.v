@@ -83,8 +83,7 @@ module tt_um_example (
 				end
 			end else if (state == SRUN) begin
 				game_map[cell_index] <= ~game_map[cell_index];
-				
-				cell_index <= cell_index + 1'b1;				// It will naturally overflow and restart itself! (was originally a bug but now a feature lol)
+				cell_index <= cell_index + 1;
 			end
 		end
 	end

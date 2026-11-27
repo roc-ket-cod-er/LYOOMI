@@ -50,6 +50,29 @@ module tb;
 
     assign result = {upper_result, lower_result};
 
+    task print_grid;
+        integer x, y;
+            begin
+                for (y = 0; y < 8; y = y + 1) begin
+                    for (x = 0; x < 8; x = x + 1) begin
+                        if (dut.game_map[x + y*8])
+                            $write("#");
+                        else
+                            $write(".");
+                    end
+                    $display("");
+                end
+                $display("");
+            end
+    endtask
+
+    always @(posedge clk) begin
+        if (dut.cell_index == 63) begin
+            #1;
+            print_grid();
+        end
+    end
+
     initial begin
         $dumpfile("wave.vcd");
         $dumpvars(0, tb);
