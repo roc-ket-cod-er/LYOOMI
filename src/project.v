@@ -51,6 +51,7 @@ module tt_um_example (
 		else if (!last_rst) begin
 			captured_seed <= rng;
 			state <= INIT;
+    		cell_index <= 0;
 		end
 		/* yk if not reseting then run the other stuff */
 		else begin
@@ -58,6 +59,7 @@ module tt_um_example (
 				game_map[cell_index] <= rng[3:0];
 				
 				if (cell_index == 63) begin
+					cell_index <= 0;
 					state <= RUN;
 				end else begin
 					cell_index <= cell_index + 1;
