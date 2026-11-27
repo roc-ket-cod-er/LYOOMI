@@ -19,7 +19,10 @@ module tt_um_example (
 	assign uio_oe = 8'hFF;
 
 	// List all unused inputs to prevent warnings
-	wire _unused = &{ena, ui_in[7:0], uio_in, 1'b0};
+	wire _unused = &{ena, ui_in[7:1], uio_in, 1'b0};
+
+	wire rc_delay;
+	assign rc_delay = ui_in[0];
 
 	/* Make registers */
 	reg [15:0] captured_seed;	// make a register to hold the random number generator's output (at a selected point of time, then held)
@@ -27,7 +30,7 @@ module tt_um_example (
 	reg [05:0] cell_index;		// make a register to hold the cell that we are modifying's index
 
 	reg state;					// Allow there to be two states
-	reg last_rst;				// hold the last rst state
+	reg last_rc;				// hold the last rc state
 	
 	localparam INIT = 1'b0;
 	localparam RUN = 1'b1;
@@ -37,21 +40,22 @@ module tt_um_example (
 
 	/* Main Clock Loop */
 	always @(posedge clk) begin
-		last_rst <= rst_n;
+		last_rc <= rc_delay;
 
 		/* Update the RNG */
 		rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
 
 		/* Reset */
-		if (!rst_n && last_rst) begin
+		if (!rst_n) begin
 			rng <= 16'h0A0A;
 			captured_seed <= 16'h0A0A;
+			last_rc <= 1'b0;
 		end
 		/* Capture variability in reset duration */
-		else if (!last_rst) begin
+		else if (!last_rc && rc_delay) begin
 			captured_seed <= rng;
 			state <= INIT;
-    		cell_index <= 0;
+    		cell_index <= 6'd0;
 		end
 		/* yk if not reseting then run the other stuff */
 		else begin
