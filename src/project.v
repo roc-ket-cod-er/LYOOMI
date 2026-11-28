@@ -36,9 +36,11 @@ module tt_um_example (
 	localparam SRST  = 2'b00;
 	localparam SINIT = 2'b01;
 	localparam SRUN  = 2'b10;
+	localparam SCOPY = 2'b11;
 
 	// Game map thingy
-	reg /*[3:0]*/ game_map [63:0];
+	reg /*[3:0]*/ game_map [63:0];		// The original map that is written to LEDs
+	reg /*[3:0]*/ modi_map [63:0];		// The map that is modified
 
 	function /*[3:0]*/ game_map_at_location;
 		input [2:0] x;
@@ -82,8 +84,19 @@ module tt_um_example (
 					cell_index <= cell_index + 1;
 				end
 			end else if (state == SRUN) begin
-				game_map[cell_index] <= ~game_map[cell_index];
-				cell_index <= cell_index + 1;
+				modi_map[cell_index] <= game_map[cell_index + 6'd2];
+				if (cell_index == 63) begin
+					cell_index <= 0;
+					state <= SCOPY;
+				end else begin
+					cell_index <= cell_index + 1;
+				end
+			end else if (state == SCOPY) begin
+				game_map[cell_index] <= modi_map[cell_index];
+				if (cell_index == 63)
+					cell_index <= 0;
+				else
+					cell_index <= cell_index + 1;
 			end
 		end
 	end
