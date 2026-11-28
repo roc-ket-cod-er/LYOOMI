@@ -67,7 +67,7 @@ module tb;
     endtask
 
     always @(posedge clk) begin
-        if (dut.cell_index == 63) begin
+        if (dut.state == 2'b11 && dut.cell_index == 63) begin
             #1;
             print_grid();
         end
