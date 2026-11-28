@@ -22,8 +22,8 @@ module tt_um_GOL (
     // List all unused inputs to prevent warnings
     wire _unused = &{ena, ui_in[7:1], uio_in, 1'b0};
 
-    assign uo_out[7:1] = 0;
-    assign uio_out[7:0] = 0;
+    assign uo_out[7:1] = 7'd0;
+    assign uio_out[7:0] = 8'd0;
 
     wire rc_delay;
     reg led_drive;
@@ -140,12 +140,12 @@ module tt_um_GOL (
         if (!rst_n) begin
             rng <= 16'h0A0A;
             
-            counter <= 0;
+            counter <= 12'd0;
             state <= SRST;
             check <= 3'd0;
-            led_drive <= 0;
+            led_drive <= 1'b0;
             last_rc <= 1'b0;
-            cell_index <= 0;
+            cell_index <= 6'd0;
             neighbor_count <= 4'd0;
         end
         /* Capture variability in reset duration */
@@ -158,11 +158,11 @@ module tt_um_GOL (
             if (state == SINIT) begin
                 game_map[cell_index] <= /*rng[3:0]*/ rng[2:0] < 3'd3;
 
-                if (cell_index == 63) begin
+                if (cell_index == 6'd63) begin
                     cell_index <= 0;
                     state <= SRUN;          // Once its done initializing, then run
                 end else begin
-                    cell_index <= cell_index + 1;
+                    cell_index <= cell_index + 6'd1;
                 end
 
             end else if (state == SRUN) begin
@@ -191,8 +191,8 @@ module tt_um_GOL (
                 end
 
                 // Repeat for all 64 cells, and once done proceed to copy the modified map to the actual game map
-                if (cell_index == 63) begin
-                    cell_index <= 0;
+                if (cell_index == 6'd63) begin
+                    cell_index <= 6'd0;
                     state <= SCOPY;
                 end else begin
                     cell_index <= cell_index + 1;
@@ -221,9 +221,9 @@ module tt_um_GOL (
 
                 if (write_result[5]) begin
                     if (counter[10:6] == 5'd23) begin
-                        if (cell_index == 63) begin
+                        if (cell_index == 6'd63) begin
                             // Once done with all 63 cells, repeat, resetting variables and starting the next frame.
-                            cell_index <= 0;
+                            cell_index <= 6'd0;
                             counter <= 12'h000;
                             state <= SWAIT;
                         end else begin
@@ -238,7 +238,7 @@ module tt_um_GOL (
                 led_drive <= 1'b0;
                 counter <= counter + 12'h001;
 
-                if (counter >= 2500) begin
+                if (counter >= 12'd2500) begin
                     state <= SRUN;
                 end
             end
