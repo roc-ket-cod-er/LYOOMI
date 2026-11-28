@@ -2,6 +2,8 @@
 
 /* run using `iverilog -o simulation.vvp project.v tb.v ; vvp simulation.vvp ; gtkwave wave.vcd` */
 
+/* LEDs are XL-0807RGBC-2812B */
+
 module tb;
     wire [/*255*/63:0] game_map_debug = {
         dut.game_map[63], dut.game_map[62], dut.game_map[61], dut.game_map[60],
