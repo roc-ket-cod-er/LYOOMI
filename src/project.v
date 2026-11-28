@@ -23,10 +23,10 @@ module tt_um_GOL (
     wire _unused = &{ena, ui_in[7:1], uio_in, 1'b0};
 
     assign uo_out[7:1] = 0;
-    assign uio_out[8:0] = 0;
+    assign uio_out[7:0] = 0;
 
     wire rc_delay;
-    wire led_drive;
+    reg led_drive;
 
     assign rc_delay = ui_in[0];
     assign uo_out[0] = led_drive;
@@ -96,32 +96,30 @@ module tt_um_GOL (
         input [3:0] counter;
 
         // Assuming clock speed of 8 MHz
-        localparam hi0  = 4'd3;
-        localparam low0 = 4'd8;
-        localparam cut0 = 4'd7;
+        localparam hi0  = 4'd2;
+        localparam low0 = 4'd10;
 
-        localparam hi1  = 4'd8;
-        localparam low1 = 4'd3;
-        localparam cut1 = 4'd7;
+        localparam hi1  = 4'd7;
+        localparam low1 = 4'd10;
 
         if (bit_to_write) begin
-            if (counter < hi1) begin
+            if (counter <= hi1) begin
                 led_drive <= 1;
-                write_bit = {0, counter};
-            end else if (counter < low1) begin
+                write_bit = {0, counter + 4'd1};
+            end else begin
                 led_drive <= 0;
-                if (counter == cut1)
-                    write_bit = {1, counter};
+                if (counter >= low1)
+                    write_bit = {1, counter + 4'd1};
                 else
-                    write_bit = {0, counter};
+                    write_bit = {0, counter + 4'd1};
             end
         end else begin
-            if (counter < hi0) begin
+            if (counter <= hi0) begin
                 led_drive <= 1;
                 write_bit = {0, counter};
-            end else if (counter < low0) begin
+            end else begin
                 led_drive <= 0;
-                if (counter == cut1)
+                if (counter >= low0)
                     write_bit = {1, counter};
                 else
                     write_bit = {0, counter};
