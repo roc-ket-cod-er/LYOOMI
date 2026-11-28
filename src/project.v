@@ -34,7 +34,7 @@ module tt_um_GOL (
 	/* Make registers */
 	reg [15:0] rng;				// make a register as the random number generator at any point of time
 	reg [05:0] cell_index;		// make a register to hold the cell that we are modifying's index
-    reg [11:0] counter;         // 12 bit (4096 state) counter!
+    reg [21:0] counter;         // 12 bit (4096 state) counter!
 	reg [2:0] state;			// Allow there to be many states
 
 
@@ -140,7 +140,7 @@ module tt_um_GOL (
         if (!rst_n) begin
             rng <= 16'h0A0A;
             
-            counter <= 12'd0;
+            counter <= 21'd0;
             state <= SRST;
             check <= 3'd0;
             led_drive <= 1'b0;
@@ -204,7 +204,7 @@ module tt_um_GOL (
                 game_map[cell_index] <= modi_map[cell_index];
                 
                 // write the new game_map pixel
-                counter <= 12'h000;
+                counter <= 21'd0;
                 state <= SWRITE;
 
             end else if (state == SWRITE) begin
@@ -224,7 +224,7 @@ module tt_um_GOL (
                         if (cell_index == 6'd63) begin
                             // Once done with all 63 cells, repeat, resetting variables and starting the next frame.
                             cell_index <= 6'd0;
-                            counter <= 12'h000;
+                            counter <= 21'd0;
                             state <= SWAIT;
                         end else begin
                             cell_index <= cell_index + 1'b1;
@@ -236,9 +236,9 @@ module tt_um_GOL (
                 end
             end else if (state == SWAIT) begin
                 led_drive <= 1'b0;
-                counter <= counter + 12'h001;
+                counter <= counter + 21'd1;
 
-                if (counter >= 12'd2500) begin
+                if (counter >= 21'd1500000) begin      // switch back to 12'd2500 for minimum
                     state <= SRUN;
                 end
             end
