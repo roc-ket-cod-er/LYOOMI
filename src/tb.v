@@ -162,7 +162,7 @@ module tb;
         rst_n = 0;
         rc_delay = 0;
 
-        #12;
+        #6;
 
         /* Begin */
         rst_n = 1;
