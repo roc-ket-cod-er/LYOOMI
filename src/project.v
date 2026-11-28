@@ -22,8 +22,14 @@ module tt_um_GOL (
     // List all unused inputs to prevent warnings
     wire _unused = &{ena, ui_in[7:1], uio_in, 1'b0};
 
+    assign uo_out[7:1] = 0;
+    assign uio_out[8:0] = 0;
+
     wire rc_delay;
+    wire led_drive;
+
     assign rc_delay = ui_in[0];
+    assign uo_out[0] = led_drive;
 
 	/* Make registers */
 	reg [15:0] captured_seed;	// make a register to hold the random number generator's output (at a selected point of time, then held)
@@ -82,6 +88,35 @@ module tt_um_GOL (
 
             neighbor_index = {ny, nx};
         end
+    endfunction
+
+    function [4:0] write_bit;
+        /* Returns 1 if finished otherwise 0 (at index [4]) followed by the value of the counter*/
+        input bit_to_write;
+        input [3:0] counter;
+
+        // Assuming clock speed of 8 MHz
+        localparam hi0  = 4'd3;
+        localparam low0 = 4'd8;
+        localparam cut0 = 4'd7;
+
+        localparam hi1  = 4'd8;
+        localparam low1 = 4'd3;
+        localparam cut1 = 4'd7;
+
+        if (bit_to_write) begin
+            if (counter < hi1) begin
+                led_drive <= 1;
+                write_bit = {0, counter};
+            end else if (counter < low1) begin
+                led_drive <= 0;
+                if (counter == cut1)
+                    write_bit = {1, counter};
+                else
+                    write_bit = {0, counter};
+            end
+        end
+        
     endfunction
 
     /* Main Clock Loop */
@@ -162,14 +197,10 @@ module tt_um_GOL (
                 end else begin
                     cell_index <= cell_index + 1;
                 end
-                
+
             end else if (state == WRITE) begin
                 ; // Note that the LEDs use GRB.
             end
         end
     end
-
-    assign uo_out  = rng[7:0];
-    assign uio_out = rng[15:8];
-
 endmodule
