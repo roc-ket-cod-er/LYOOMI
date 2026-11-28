@@ -1,4 +1,3 @@
-
 /*
  * Copyright (c) 2026 Madhav Garg
  * SPDX-License-Identifier: Apache-2.0
@@ -6,7 +5,9 @@
 
 `default_nettype none
 
-module tt_um_GOL (
+module tt_um_GOL #(
+    parameter [20:0] WAIT_CYCLES = 21'd1_500_000  // ~187.5 ms at 8 MHz (~5.3 FPS)
+) (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
     input  wire [7:0] uio_in,   // IOs: Input path
@@ -34,7 +35,7 @@ module tt_um_GOL (
 	/* Make registers */
 	reg [15:0] rng;				// make a register as the random number generator at any point of time
 	reg [05:0] cell_index;		// make a register to hold the cell that we are modifying's index
-    reg [21:0] counter;         // 12 bit (4096 state) counter!
+    reg [20:0] counter;         // 12 bit (4096 state) counter!
 	reg [2:0] state;			// Allow there to be many states
 
 
@@ -53,12 +54,12 @@ module tt_um_GOL (
     localparam SCOPY   = 3'b011;
     localparam SCHECK  = 3'b100;
     localparam SDECIDE = 3'b101;
-	localparam SWRITE   = 3'b110;
+    localparam SWRITE  = 3'b110;
     localparam SWAIT   = 3'b111;
 
-    // Game map thingy
-    reg /*[3:0]*/ game_map [63:0];
-    reg /*[3:0]*/ modi_map [63:0];
+    // Double-buffered 8x8 Game of Life grids
+    reg game_map [63:0];
+    reg modi_map [63:0];
 
     // Calculate the index of a neighbor, wrapping X and Y independently
     function [5:0] neighbor_index;
@@ -92,12 +93,12 @@ module tt_um_GOL (
         end
     endfunction
 
+    // Generates WS2812B bit timing at 8 MHz (125 ns per tick)
+    // Returns {bit_done, led_out, next_bit_timer[3:0]}
     function [5:0] write_bit;
-        /* Returns 1 if finished otherwise 0 (at index [5]) followed by the output drive and the value of the counter */
-        input bit_to_write;
-        input [3:0] counter;
+        input       bit_to_write;
+        input [3:0] bit_timer;
 
-        // Assuming clock speed of 8 MHz
         localparam hi0  = 4'd2;
         localparam low0 = 4'd10;
 
@@ -105,78 +106,75 @@ module tt_um_GOL (
         localparam low1 = 4'd10;
 
         if (bit_to_write) begin
-            if (counter <= hi1) begin
-                write_bit = {1'b0, 1'b1, counter + 4'd1};
+            if (bit_timer <= hi1) begin
+                write_bit = {1'b0, 1'b1, bit_timer + 4'd1};
             end else begin
-                if (counter >= low1)
+                if (bit_timer >= low1)
                     write_bit = {1'b1, 1'b0, 4'd0};
                 else
-                    write_bit = {1'b0, 1'b0, counter + 4'd1};
+                    write_bit = {1'b0, 1'b0, bit_timer + 4'd1};
             end
         end else begin
-            if (counter <= hi0) begin
-                write_bit = {1'b0, 1'b1, counter + 4'd1};
+            if (bit_timer <= hi0) begin
+                write_bit = {1'b0, 1'b1, bit_timer + 4'd1};
             end else begin
-                if (counter >= low0)
+                if (bit_timer >= low0)
                     write_bit = {1'b1, 1'b0, 4'd0};
                 else
-                    write_bit = {1'b0, 1'b0, counter + 4'd1};
+                    write_bit = {1'b0, 1'b0, bit_timer + 4'd1};
             end
         end
-        
     endfunction
 
+    // Drive dim green (GRB bit 3 = Green bit 4 -> G=16, R=0, B=0) to prevent USB brownout
+    wire led_bit = game_map[cell_index] && (counter[10:6] == 5'd3);
+
     wire [5:0] write_result;
-    assign write_result = write_bit(game_map[cell_index], counter[3:0]);
+    assign write_result = write_bit(led_bit, counter[3:0]);
 
     /* Main Clock Loop */
     always @(posedge clk) begin
         last_rc <= rc_delay;
 
-        /* Update the RNG */
+        /* Update the LFSR RNG */
         rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
 
-        /* Reset */
+        /* Synchronous Reset */
         if (!rst_n) begin
-            rng <= 16'h0A0A;
-            
-            counter <= 21'd0;
-            state <= SRST;
-            check <= 3'd0;
-            led_drive <= 1'b0;
-            last_rc <= 1'b0;
-            cell_index <= 6'd0;
+            rng            <= 16'h0A0A;
+            counter        <= 21'd0;
+            state          <= SRST;
+            check          <= 3'd0;
+            led_drive      <= 1'b0;
+            last_rc        <= 1'b0;
+            cell_index     <= 6'd0;
             neighbor_count <= 4'd0;
         end
-        /* Capture variability in reset duration */
+        /* Start initialization on rising edge of external RC delay */
         else if (!last_rc && rc_delay) begin
-            state <= SINIT;
+            state      <= SINIT;
             cell_index <= 6'd0;
         end
-        /* yk if not reseting then run the other stuff */
         else begin
             if (state == SINIT) begin
-                game_map[cell_index] <= /*rng[3:0]*/ rng[2:0] < 3'd3;
+                game_map[cell_index] <= (rng[2:0] < 3'd3);
 
                 if (cell_index == 6'd63) begin
-                    cell_index <= 0;
-                    state <= SRUN;          // Once its done initializing, then run
+                    cell_index <= 6'd0;
+                    state      <= SRUN;
                 end else begin
                     cell_index <= cell_index + 6'd1;
                 end
 
             end else if (state == SRUN) begin
-                // Reset variables then proceed to check neighbors
-                check <= 3'd0;
+                check          <= 3'd0;
                 neighbor_count <= 4'd0;
-                state <= SCHECK;
+                state          <= SCHECK;
 
             end else if (state == SCHECK) begin
-                // Check if the neighbor is alive
                 if (game_map[neighbor_index(cell_index, check)])
-                    neighbor_count <= neighbor_count + 4'd1;        // If so, add one to the alive neighbor count
+                    neighbor_count <= neighbor_count + 4'd1;
 
-                // If all neighbors checked, decide if this cell should stay alive
                 if (check == 3'd7) begin
                     state <= SDECIDE;
                 end else begin
@@ -184,61 +182,51 @@ module tt_um_GOL (
                 end
 
             end else if (state == SDECIDE) begin
-                if (game_map[cell_index]) begin     // If it is alive
-                    modi_map[cell_index] <= (neighbor_count == 4'd2) || (neighbor_count == 4'd3);   // Only stay alive if there are 2 or 3 neighbors, otherwise die
-                end else begin                      // If its dead
-                    modi_map[cell_index] <= (neighbor_count == 4'd3);                               // Revive if there are three neighbors
+                if (game_map[cell_index]) begin
+                    modi_map[cell_index] <= (neighbor_count == 4'd2) || (neighbor_count == 4'd3);
+                end else begin
+                    modi_map[cell_index] <= (neighbor_count == 4'd3);
                 end
 
-                // Repeat for all 64 cells, and once done proceed to copy the modified map to the actual game map
                 if (cell_index == 6'd63) begin
                     cell_index <= 6'd0;
-                    state <= SCOPY;
+                    state      <= SCOPY;
                 end else begin
-                    cell_index <= cell_index + 1;
-                    state <= SRUN;
+                    cell_index <= cell_index + 6'd1;
+                    state      <= SRUN;
                 end
 
             end else if (state == SCOPY) begin
-                // Copy the modified map to the game map.
                 game_map[cell_index] <= modi_map[cell_index];
-                
-                // write the new game_map pixel
-                counter <= 21'd0;
-                state <= SWRITE;
+                counter              <= 21'd0;
+                state                <= SWRITE;
 
             end else if (state == SWRITE) begin
-                // Note that the LEDs use GRB.
-                // Note that the counter is formatted like this:
-                // [11]   -> Unused
-                // [10:6] -> LED data bit index
-                // [5]	  -> Is write complete?
-                // [4]	  -> LED output
-                // [3:0]  -> Timing counter
-
+                // counter[10:6] -> LED data bit index (0..23, GRB MSB first)
+                // counter[3:0]  -> Bit timing counter (0..10)
                 counter[3:0] <= write_result[3:0];
-                led_drive <= write_result[4];
+                led_drive    <= write_result[4];
 
                 if (write_result[5]) begin
                     if (counter[10:6] == 5'd23) begin
                         if (cell_index == 6'd63) begin
-                            // Once done with all 63 cells, repeat, resetting variables and starting the next frame.
                             cell_index <= 6'd0;
-                            counter <= 21'd0;
-                            state <= SWAIT;
+                            counter    <= 21'd0;
+                            state      <= SWAIT;
                         end else begin
-                            cell_index <= cell_index + 1'b1;
-                            state <= SCOPY;
+                            cell_index <= cell_index + 6'd1;
+                            state      <= SCOPY;
                         end
                     end else begin
-                        counter[10:6] <= counter[10:6] + 1'b1;
+                        counter[10:6] <= counter[10:6] + 5'd1;
                     end
                 end
+
             end else if (state == SWAIT) begin
                 led_drive <= 1'b0;
-                counter <= counter + 21'd1;
+                counter   <= counter + 21'd1;
 
-                if (counter >= 21'd1500000) begin      // switch back to 12'd2500 for minimum
+                if (counter >= WAIT_CYCLES) begin
                     state <= SRUN;
                 end
             end
