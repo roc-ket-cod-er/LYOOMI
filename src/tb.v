@@ -4,6 +4,8 @@
 
 /* LEDs are XL-0807RGBC-2812B */
 
+`timescale 1ns/1ps
+
 module tb;
     wire [/*255*/63:0] game_map_debug = {
         dut.game_map[63], dut.game_map[62], dut.game_map[61], dut.game_map[60],
@@ -31,14 +33,17 @@ module tb;
 
     reg rc_delay;
 
-    wire [15:0] result;
+    // wire [15:0] result;
     wire [7:0] upper_result;
     wire [7:0] lower_result;
     wire [7:0] oe;
 
+    wire led_drive_signal;
+
     reg expected_map [63:0];
     reg next_expected [63:0];
     reg reference_ready = 0;
+
     integer x, y;
     integer nx, ny;
     integer count;
@@ -56,10 +61,11 @@ module tb;
         .uo_out(lower_result)
     );
 
-    always #2 clk = ~clk;
-    always #1 ui_in[0] = rc_delay;
+    always #62.5 clk = ~clk;
+    always @(*) ui_in[0] = rc_delay;
 
-    assign result = {upper_result, lower_result};
+    // assign result = {upper_result, lower_result};
+    assign led_drive_signal = lower_result[0];
 
     task print_grid;
         integer x, y;
@@ -81,17 +87,13 @@ module tb;
         begin
             for (y = 0; y < 8; y = y + 1) begin
                 for (x = 0; x < 8; x = x + 1) begin
-
                     count = 0;
-
                     for (ny = -1; ny <= 1; ny = ny + 1) begin
                         for (nx = -1; nx <= 1; nx = nx + 1) begin
-
                             if (nx != 0 || ny != 0) begin
                                 if (expected_map[((y + ny + 8) % 8) * 8   + ((x + nx + 8) % 8)])
                                     count = count + 1;
                             end
-
                         end
                     end
 
@@ -164,15 +166,15 @@ module tb;
         rst_n = 0;
         rc_delay = 0;
 
-        #6;
+        #4000;          // 4 µs
 
         /* Begin */
         rst_n = 1;
 
-        #25;
+        #6000;          // 6 µs
         rc_delay = 1;
 
-        #120000;
+        #5000000;        // 5 ms
 
         $finish;
     end
