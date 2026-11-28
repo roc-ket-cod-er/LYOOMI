@@ -85,10 +85,7 @@ module tb;
 
                             if (nx != 0 || ny != 0) begin
 
-                                if (dut.game_map[
-                                    ((y + ny + 8) % 8) * 8 +
-                                    ((x + nx + 8) % 8)
-                                ])
+                                if (dut.game_map[((y + ny + 8) % 8) * 8   + ((x + nx + 8) % 8)])
                                     count = count + 1;
 
                             end
@@ -102,6 +99,24 @@ module tb;
 
                 end
             end
+        end
+    endtask
+
+    task compare_maps;
+        begin
+            errors = 0;
+
+            for (i = 0; i < 64; i = i + 1) begin
+                if (expected_map[i] !== dut.game_map[i]) begin
+                    errors = errors + 1;
+                    $display("ERROR at cell %0d: expected %b, got %b", i, expected_map[i], dut.game_map[i]);
+                end
+            end
+
+            if (errors == 0)
+                $display("PASS: All 64 cells match!");
+            else
+                $display("FAIL: %0d mismatches!", errors);
         end
     endtask
 
