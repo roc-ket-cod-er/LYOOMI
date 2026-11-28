@@ -212,18 +212,24 @@ module tt_um_GOL (
                 // [3:0]  -> Timing counter
 
                 counter = {counter[11:7], write_bit(game_map[cell_index], counter[3:0])};
+
                 led_drive <= counter[4];
+                if (counter[5])
+                    counter[10:6] <= counter[10:6] + 5'd1;
 
                 if (counter[10:6] == 5'd23) begin
                     if (cell_index == 63) begin
                         // Once done with all 63 cells, repeat, resetting variables and starting the next frame.
                         cell_index <= 0;
-                        state <= SRUN;
+                        counter = 12'h000;
+                        state <= SWAIT;
                     end else begin
                         cell_index <= cell_index + 1;
                         state <= SCOPY;
                     end
                 end
+            end else if (state == SWAIT) begin
+                state <= SRUN;
             end
         end
     end
