@@ -115,6 +115,17 @@ module tt_um_GOL (
                 else
                     write_bit = {0, counter};
             end
+        end else begin
+            if (counter < hi0) begin
+                led_drive <= 1;
+                write_bit = {0, counter};
+            end else if (counter < low0) begin
+                led_drive <= 0;
+                if (counter == cut1)
+                    write_bit = {1, counter};
+                else
+                    write_bit = {0, counter};
+            end
         end
         
     endfunction
