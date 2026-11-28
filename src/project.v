@@ -241,7 +241,7 @@ module tt_um_GOL (
                 led_drive <= 1'b0;
                 counter <= counter + 12'h001;
 
-                if (counter >= 1700) begin
+                if (counter >= 2500) begin
                     state <= SRUN;
                 end
             end
