@@ -67,7 +67,7 @@ module tb;
     endtask
 
     always @(posedge clk) begin
-        if (dut.state == 2'b11 && dut.cell_index == 63) begin
+        if (dut.state == 3'b011 && dut.cell_index == 63) begin
             #1;
             print_grid();
         end
@@ -89,7 +89,7 @@ module tb;
         #25;
         rc_delay = 1;
 
-        #2000;
+        #12000;
 
         $finish;
     end
