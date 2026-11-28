@@ -46,6 +46,7 @@ module tt_um_example (
     localparam SCOPY   = 3'b011;
     localparam SCHECK  = 3'b100;
     localparam SDECIDE = 3'b101;
+	localparam WRITE   = 3'b110;
 
     // Game map thingy
     reg /*[3:0]*/ game_map [63:0];
