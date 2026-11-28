@@ -35,10 +35,12 @@ module tt_um_GOL (
 	reg [15:0] captured_seed;	// make a register to hold the random number generator's output (at a selected point of time, then held)
 	reg [15:0] rng;				// make a register as the random number generator at any point of time
 	reg [05:0] cell_index;		// make a register to hold the cell that we are modifying's index
+    reg [11:0] counter;         // 12 bit (4096 state) counter!
 	reg [2:0] state;			// Allow there to be many states
 
+    reg [5:0] write_bit_hold;    // Register to hold the result from the write_bit function for processing
 	reg [2:0] check;			// Check around the target cell, one cylce at a time.
-    reg [3:0] neighbor_count;
+    reg [3:0] neighbor_count;   // Register to hold the amount of neighbors.
 	reg last_rc;				// hold the last rc state
 
     // The neighbor map looks like this:
@@ -91,7 +93,7 @@ module tt_um_GOL (
     endfunction
 
     function [5:0] write_bit;
-        /* Returns 1 if finished otherwise 0 (at index [4]) followed by the output drive and the value of the counter*/
+        /* Returns 1 if finished otherwise 0 (at index [4]) followed by the output drive and the value of the counter */
         input bit_to_write;
         input [3:0] counter;
 
@@ -159,6 +161,7 @@ module tt_um_GOL (
                 end else begin
                     cell_index <= cell_index + 1;
                 end
+
             end else if (state == SRUN) begin
                 // Reset variables then proceed to check neighbors
                 check <= 3'd0;
@@ -196,17 +199,26 @@ module tt_um_GOL (
             end else if (state == SCOPY) begin
                 // Copy the modified map to the game map.
                 game_map[cell_index] <= modi_map[cell_index];
-
-                // Once done with all 63 cells, repeat, resetting variables and starting the next frame.
-                if (cell_index == 63) begin
-                    cell_index <= 0;
-                    state <= SRUN;
-                end else begin
-                    cell_index <= cell_index + 1;
-                end
+                
+                // write the new game_map pixel
+                counter <= 12'h000;
+                state <= WRITE;
 
             end else if (state == WRITE) begin
-                ; // Note that the LEDs use GRB.
+                // Note that the LEDs use GRB.
+
+                counter <= write_bit(game_map[cell_index], counter[3:0]);
+
+                if (write_bit_hold[4]) begin
+                    if (cell_index == 63) begin
+                        // Once done with all 63 cells, repeat, resetting variables and starting the next frame.
+                        cell_index <= 0;
+                        state <= SRUN;
+                    end else begin
+                        cell_index <= cell_index + 1;
+                        state <= SCOPY;
+                    end
+                end
             end
         end
     end
