@@ -172,7 +172,7 @@ module tb;
         #25;
         rc_delay = 1;
 
-        #12000;
+        #120000;
 
         $finish;
     end
