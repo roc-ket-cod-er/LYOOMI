@@ -221,7 +221,7 @@ module tt_um_GOL (
                 if (write_result[5]) begin
                     if (counter[10:6] == 5'd23) begin
                         if (cell_index == 63) begin
-                        // Once done with all 63 cells, repeat, resetting variables and starting the next frame.
+                            // Once done with all 63 cells, repeat, resetting variables and starting the next frame.
                             cell_index <= 0;
                             counter <= 12'h000;
                             state <= SWAIT;
@@ -234,11 +234,12 @@ module tt_um_GOL (
                     end
                 end
             end else if (state == SWAIT) begin
-                led_drive <= 0;
+                led_drive <= 1'b0;
                 counter <= counter + 12'h001;
 
-                if (counter >= 1700)
+                if (counter >= 1700) begin
                     state <= SRUN;
+                end
             end
         end
     end
