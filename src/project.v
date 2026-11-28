@@ -38,9 +38,11 @@ module tt_um_GOL #(
     reg [20:0] counter;         // 12 bit (4096 state) counter!
 	reg [2:0] state;			// Allow there to be many states
 
-
 	reg [2:0] check;			// Check around the target cell, one cylce at a time.
     reg [3:0] neighbor_count;   // Register to hold the amount of neighbors.
+
+    reg rc_sync1;
+    reg rc_sync2;
 	reg last_rc;				// hold the last rc state
 
     // The neighbor map looks like this:
@@ -134,7 +136,9 @@ module tt_um_GOL #(
 
     /* Main Clock Loop */
     always @(posedge clk) begin
-        last_rc <= rc_delay;
+        rc_sync1 <= rc_delay;
+        rc_sync2 <= rc_sync1;
+        last_rc  <= rc_sync2;
 
         /* Update the LFSR RNG */
         rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
@@ -146,6 +150,8 @@ module tt_um_GOL #(
             state          <= SRST;
             check          <= 3'd0;
             led_drive      <= 1'b0;
+            rc_sync1       <= 1'b0;
+            rc_sync2       <= 1'b0;
             last_rc        <= 1'b0;
             cell_index     <= 6'd0;
             neighbor_count <= 4'd0;
