@@ -32,7 +32,6 @@ module tt_um_GOL (
     assign uo_out[0] = led_drive;
 
 	/* Make registers */
-	reg [15:0] captured_seed;	// make a register to hold the random number generator's output (at a selected point of time, then held)
 	reg [15:0] rng;				// make a register as the random number generator at any point of time
 	reg [05:0] cell_index;		// make a register to hold the cell that we are modifying's index
     reg [11:0] counter;         // 12 bit (4096 state) counter!
@@ -140,7 +139,6 @@ module tt_um_GOL (
         /* Reset */
         if (!rst_n) begin
             rng <= 16'h0A0A;
-            captured_seed <= 16'h0A0A;
             
             counter <= 0;
             state <= SRST;
@@ -152,7 +150,6 @@ module tt_um_GOL (
         end
         /* Capture variability in reset duration */
         else if (!last_rc && rc_delay) begin
-            captured_seed <= rng;
             state <= SINIT;
             cell_index <= 6'd0;
         end
