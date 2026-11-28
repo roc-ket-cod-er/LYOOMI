@@ -141,9 +141,13 @@ module tt_um_GOL (
         if (!rst_n) begin
             rng <= 16'h0A0A;
             captured_seed <= 16'h0A0A;
-            last_rc <= 1'b0;
+            
+            counter <= 0;
             state <= SRST;
             check <= 3'd0;
+            led_drive <= 0;
+            last_rc <= 1'b0;
+            cell_index <= 0;
             neighbor_count <= 4'd0;
         end
         /* Capture variability in reset duration */
