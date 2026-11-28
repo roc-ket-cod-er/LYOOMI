@@ -64,8 +64,8 @@ module tb;
     );
 
     always #62.5 clk = ~clk;
-    always @(*) ui_in[0] = rc_delay;
 
+    always @(*) ui_in[0] = rc_delay;
     assign led_drive_signal = lower_result[0];
 
     task print_grid;
