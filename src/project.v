@@ -156,8 +156,8 @@ module tt_um_GOL #(
             cell_index     <= 6'd0;
             neighbor_count <= 4'd0;
         end
-        /* Start initialization on rising edge of external RC delay */
-        else if (!last_rc && rc_delay) begin
+        /* Start initialization on synchronized rising edge of RC delay */
+        else if (!last_rc && rc_sync2) begin
             state      <= SINIT;
             cell_index <= 6'd0;
         end
