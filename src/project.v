@@ -6,7 +6,7 @@
 
 `default_nettype none
 
-module tt_um_example (
+module tt_um_GOL (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
     input  wire [7:0] uio_in,   // IOs: Input path
@@ -133,10 +133,10 @@ module tt_um_example (
                 end
 
             end else if (state == SDECIDE) begin
-                if (game_map[cell_index]) begin
-                    modi_map[cell_index] <= (neighbor_count == 4'd2) || (neighbor_count == 4'd3);
-                end else begin
-                    modi_map[cell_index] <= (neighbor_count == 4'd3);
+                if (game_map[cell_index]) begin     // If it is alive
+                    modi_map[cell_index] <= (neighbor_count == 4'd2) || (neighbor_count == 4'd3);   // Only stay alive if there are 2 or 3 neighbors, otherwise die
+                end else begin                      // If its dead
+                    modi_map[cell_index] <= (neighbor_count == 4'd3);                               // Revive if there are three neighbors
                 end
 
                 if (cell_index == 63) begin
@@ -156,6 +156,8 @@ module tt_um_example (
                 end else begin
                     cell_index <= cell_index + 1;
                 end
+            end else if (state == WRITE) begin
+                ; // Note that the LEDs use GRB.
             end
         end
     end
