@@ -45,7 +45,7 @@ module tb;
     integer i;
     integer errors;
 
-    tt_um_example dut(
+    tt_um_GOL dut(
         .ui_in(ui_in),
         .uio_in(uio_in),
         .uio_out(upper_result),
