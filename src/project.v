@@ -32,7 +32,6 @@ module tt_um_example (
 	reg [2:0] state;			// Allow there to be many states
 
 	reg [2:0] check;			// Check around the target cell, one cylce at a time.
-	reg [3:0] neighbor;			// Hold the states of the neighbors.
     reg [3:0] neighbor_count;
 	reg last_rc;				// hold the last rc state
 
@@ -107,7 +106,6 @@ module tt_um_example (
             last_rc <= 1'b0;
             state <= SRST;
             check <= 3'd0;
-            neighbor <= 8'b0;
             neighbor_count <= 4'd0;
         end
         /* Capture variability in reset duration */
@@ -119,7 +117,7 @@ module tt_um_example (
         /* yk if not reseting then run the other stuff */
         else begin
             if (state == SINIT) begin
-                game_map[cell_index] <= rng[/*3:*/0];
+                game_map[cell_index] <= /*rng[3:0]*/ rng[2:0] < 3'd3;
 
                 if (cell_index == 63) begin
                     cell_index <= 0;
