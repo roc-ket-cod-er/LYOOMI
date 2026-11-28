@@ -83,15 +83,6 @@ module tt_um_example (
         end
     endfunction
 
-    function /*[3:0]*/ game_map_at_location;
-        input [2:0] x;
-        input [2:0] y;
-
-        begin
-            game_map_at_location = game_map[x+y*8];
-        end
-    endfunction
-
     /* Main Clock Loop */
     always @(posedge clk) begin
         last_rc <= rc_delay;
