@@ -113,19 +113,22 @@ module tt_um_GOL (
 
                 if (cell_index == 63) begin
                     cell_index <= 0;
-                    state <= SRUN;
+                    state <= SRUN;          // Once its done initializing, then run
                 end else begin
                     cell_index <= cell_index + 1;
                 end
             end else if (state == SRUN) begin
+                // Reset variables then proceed to check neighbors
                 check <= 3'd0;
                 neighbor_count <= 4'd0;
                 state <= SCHECK;
 
             end else if (state == SCHECK) begin
+                // Check if the neighbor is alive
                 if (game_map[neighbor_index(cell_index, check)])
-                    neighbor_count <= neighbor_count + 4'd1;
+                    neighbor_count <= neighbor_count + 4'd1;        // If so, add one to the alive neighbor count
 
+                // If all neighbors checked, decide if this cell should stay alive
                 if (check == 3'd7) begin
                     state <= SDECIDE;
                 end else begin
@@ -139,6 +142,7 @@ module tt_um_GOL (
                     modi_map[cell_index] <= (neighbor_count == 4'd3);                               // Revive if there are three neighbors
                 end
 
+                // Repeat for all 64 cells, and once done proceed to copy the modified map to the actual game map
                 if (cell_index == 63) begin
                     cell_index <= 0;
                     state <= SCOPY;
@@ -148,14 +152,17 @@ module tt_um_GOL (
                 end
 
             end else if (state == SCOPY) begin
+                // Copy the modified map to the game map.
                 game_map[cell_index] <= modi_map[cell_index];
 
+                // Once done with all 63 cells, repeat, resetting variables and starting the next frame.
                 if (cell_index == 63) begin
                     cell_index <= 0;
                     state <= SRUN;
                 end else begin
                     cell_index <= cell_index + 1;
                 end
+                
             end else if (state == WRITE) begin
                 ; // Note that the LEDs use GRB.
             end
