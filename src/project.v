@@ -144,12 +144,9 @@ module tt_um_example (
 
             end else if (state == SDECIDE) begin
                 if (game_map[cell_index]) begin
-                    modi_map[cell_index] <=
-                        (neighbor_count == 4'd2) ||
-                        (neighbor_count == 4'd3);
+                    modi_map[cell_index] <= (neighbor_count == 4'd2) || (neighbor_count == 4'd3);
                 end else begin
-                    modi_map[cell_index] <=
-                        (neighbor_count == 4'd3);
+                    modi_map[cell_index] <= (neighbor_count == 4'd3);
                 end
 
                 if (cell_index == 63) begin
