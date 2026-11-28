@@ -1,12 +1,3 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
 LYOOMI works by following the simple principals of Conway's Game of Life, starting from a pseudo-random state dependant upon the time differential between the `rst_n` pin going high and the `uo_out[0]` pin.
