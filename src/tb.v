@@ -123,6 +123,9 @@ module tb;
     always @(posedge clk) begin
         if (dut.state == 3'b011 && dut.cell_index == 63) begin
             #1;
+            
+            calculate_expected();
+            compare_maps();
             print_grid();
         end
     end
