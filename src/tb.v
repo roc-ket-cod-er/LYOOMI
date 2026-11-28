@@ -34,6 +34,13 @@ module tb;
     wire [7:0] lower_result;
     wire [7:0] oe;
 
+    reg expected_map [63:0];
+    integer x, y;
+    integer nx, ny;
+    integer count;
+    integer i;
+    integer errors;
+
     tt_um_example dut(
         .ui_in(ui_in),
         .uio_in(uio_in),
@@ -64,6 +71,38 @@ module tb;
                 end
                 $display("");
             end
+    endtask
+
+    task calculate_expected;
+        begin
+            for (y = 0; y < 8; y = y + 1) begin
+                for (x = 0; x < 8; x = x + 1) begin
+
+                    count = 0;
+
+                    for (ny = -1; ny <= 1; ny = ny + 1) begin
+                        for (nx = -1; nx <= 1; nx = nx + 1) begin
+
+                            if (nx != 0 || ny != 0) begin
+
+                                if (dut.game_map[
+                                    ((y + ny + 8) % 8) * 8 +
+                                    ((x + nx + 8) % 8)
+                                ])
+                                    count = count + 1;
+
+                            end
+                        end
+                    end
+
+                    if (dut.game_map[x + y*8])
+                        expected_map[x + y*8] = (count == 2 || count == 3);
+                    else
+                        expected_map[x + y*8] = (count == 3);
+
+                end
+            end
+        end
     endtask
 
     always @(posedge clk) begin
