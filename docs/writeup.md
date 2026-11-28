@@ -12,8 +12,8 @@ And so I start. In the beginning, having no knowledge of how to code in Verilog,
 
 It helped me slowly build up enough knowledge to make what I have in `../src/project.v` and `../test/local_tb.v`. Of course, being a complete beginner at this language was super nice as it helped me make tonnes of mistakes every five seconds and have to go back the gpt to tell me what I screwed up.
 
-![alt text](image.png)
-![alt text](image-1.png)
+![gpt](image.png)
+![gpt](image-1.png)
 
 But GPT itself wasn't being very helpful. It was hallucinating, a lot, probably just beacuse of me being on the free plan. And so, I switched to my paid Gemini plan, and that worked like a charm!
 
@@ -68,4 +68,32 @@ reg [05:0] cell_index;		// ...
 
 The first may eventually become an array of arrays, holding the different states that different cells are in, while the second is just how you define a big number or whatever other register you can think of.
 
-### 
+### Verilog learning: Clocks
+
+This should be a quick one, but something that took a bit of getting used to is that everything needs to be clocked, meaning that you have a bunch of different things your chip might want to do, but you have to tell it to only do one (or a few) things in one clock cycle and then wait for the next one. Furthermore it needs to remember throughout clocks what it was working on last time and stuff. That's why I have the above `cell_index` variable, it holds onto the cell's identifier while we edit or display it.
+
+Furthermore, for more complicated setups, you may need an FSM, a finite state machine, which basically is a fancy way of calling a register that's job is to change and then in the next clock cycle tell the chip what part of its circuity needs to be running. My chip has the follwing states:
+
+```verilog
+reg [2:0] state;			// Allow there to be many states
+
+localparam SRST    = 3'b000;
+localparam SINIT   = 3'b001;
+localparam SRUN    = 3'b010;
+localparam SCOPY   = 3'b011;
+localparam SCHECK  = 3'b100;
+localparam SDECIDE = 3'b101;
+localparam SWRITE  = 3'b110;
+localparam SWAIT   = 3'b111;
+```
+
+This is because the chip may be reseting, intializing, preping for the next run (SRUN), copying the values from the modified game map to the official one, writing to the LEDs, waiting for the LEDs to recieve the reset, or checking/deciding if the cell lives. Note that SRST is not used and is just there for the funsies and so that GTKWave doesn't give me a big red bar for the entire time that the state is undefined.
+
+### GTKWave
+
+The tool that we use to analyze the outputs from the chip is called GTKWave, and it is really handy when debugging why something isn't giving the right values. For me it was mostly used to inspect that the chip was sending 0s and 1s to the LEDs and that the RNG (random number generator) was working.
+
+
+
+## RNG
+
