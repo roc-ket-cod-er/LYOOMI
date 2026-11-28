@@ -90,8 +90,8 @@ module tt_um_GOL (
         end
     endfunction
 
-    function [4:0] write_bit;
-        /* Returns 1 if finished otherwise 0 (at index [4]) followed by the value of the counter*/
+    function [5:0] write_bit;
+        /* Returns 1 if finished otherwise 0 (at index [4]) followed by the output drive and the value of the counter*/
         input bit_to_write;
         input [3:0] counter;
 
@@ -104,25 +104,23 @@ module tt_um_GOL (
 
         if (bit_to_write) begin
             if (counter <= hi1) begin
-                led_drive <= 1;
-                write_bit = {0, counter + 4'd1};
+                write_bit = {0, 1, counter + 4'd1};
             end else begin
-                led_drive <= 0;
                 if (counter >= low1)
-                    write_bit = {1, counter + 4'd1};
+                    write_bit = {1, 0, counter + 4'd1};
                 else
-                    write_bit = {0, counter + 4'd1};
+                    write_bit = {0, 0, counter + 4'd1};
             end
         end else begin
             if (counter <= hi0) begin
                 led_drive <= 1;
-                write_bit = {0, counter};
+                write_bit = {0, counter + 4'd1};
             end else begin
                 led_drive <= 0;
                 if (counter >= low0)
-                    write_bit = {1, counter};
+                    write_bit = {1, counter + 4'd1};
                 else
-                    write_bit = {0, counter};
+                    write_bit = {0, counter + 4'd1};
             end
         end
         
