@@ -35,6 +35,8 @@ module tb;
     wire [7:0] oe;
 
     reg expected_map [63:0];
+    reg next_expected [63:0];
+    reg reference_ready = 0;
     integer x, y;
     integer nx, ny;
     integer count;
@@ -84,18 +86,17 @@ module tb;
                         for (nx = -1; nx <= 1; nx = nx + 1) begin
 
                             if (nx != 0 || ny != 0) begin
-
-                                if (dut.game_map[((y + ny + 8) % 8) * 8   + ((x + nx + 8) % 8)])
+                                if (expected_map[((y + ny + 8) % 8) * 8   + ((x + nx + 8) % 8)])
                                     count = count + 1;
-
                             end
+
                         end
                     end
 
-                    if (dut.game_map[x + y*8])
-                        expected_map[x + y*8] = (count == 2 || count == 3);
+                    if (expected_map[x + y*8])
+                        next_expected[x + y*8] = (count == 2 || count == 3);
                     else
-                        expected_map[x + y*8] = (count == 3);
+                        next_expected[x + y*8] = (count == 3);
 
                 end
             end
@@ -107,9 +108,10 @@ module tb;
             errors = 0;
 
             for (i = 0; i < 64; i = i + 1) begin
-                if (expected_map[i] !== dut.game_map[i]) begin
+                if (next_expected[i] !== dut.game_map[i]) begin
                     errors = errors + 1;
-                    $display("ERROR at cell %0d: expected %b, got %b", i, expected_map[i], dut.game_map[i]);
+
+                    $display("ERROR at cell %0d: expected %b, got %b", i, next_expected[i], dut.game_map[i]);
                 end
             end
 
@@ -121,14 +123,36 @@ module tb;
     endtask
 
     always @(posedge clk) begin
-        if (dut.state == 3'b011 && dut.cell_index == 63) begin
+        // Capture the initial grid after initialization finishes
+        if (!reference_ready && dut.state == 3'b001 && dut.cell_index == 63) begin
             #1;
-            
+
+            for (i = 0; i < 64; i = i + 1)
+                expected_map[i] = dut.game_map[i];
+
+            reference_ready = 1;
+
+            $display("Initial reference grid captured.");
+        end
+
+        // Check after the ASIC finishes copying a generation
+        else if (reference_ready &&
+                dut.state == 3'b011 &&
+                dut.cell_index == 63) begin
+
+            #1;
+
             calculate_expected();
             compare_maps();
+
+            // Advance the reference to the next generation
+            for (i = 0; i < 64; i = i + 1)
+                expected_map[i] = next_expected[i];             // stupid verilog making me have to do it one bit at a time
+
             print_grid();
         end
     end
+
 
     initial begin
         $dumpfile("wave.vcd");
