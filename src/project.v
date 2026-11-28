@@ -54,7 +54,8 @@ module tt_um_GOL (
     localparam SCOPY   = 3'b011;
     localparam SCHECK  = 3'b100;
     localparam SDECIDE = 3'b101;
-	localparam WRITE   = 3'b110;
+	localparam SWRITE   = 3'b110;
+    localparam SWAIT   = 3'b111;
 
     // Game map thingy
     reg /*[3:0]*/ game_map [63:0];
@@ -200,9 +201,9 @@ module tt_um_GOL (
                 
                 // write the new game_map pixel
                 counter <= 12'h000;
-                state <= WRITE;
+                state <= SWRITE;
 
-            end else if (state == WRITE) begin
+            end else if (state == SWRITE) begin
                 // Note that the LEDs use GRB.
                 // Note that the counter is formatted like this:
                 // [11]   -> Unused
@@ -229,7 +230,11 @@ module tt_um_GOL (
                     end
                 end
             end else if (state == SWAIT) begin
-                state <= SRUN;
+                led_drive <= 0;
+                counter <= counter + 12'h001;
+
+                if (counter >= 1700)
+                    state <= SRUN;
             end
         end
     end
