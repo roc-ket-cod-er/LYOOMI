@@ -28,14 +28,22 @@ module tt_um_example (
 	reg [15:0] captured_seed;	// make a register to hold the random number generator's output (at a selected point of time, then held)
 	reg [15:0] rng;				// make a register as the random number generator at any point of time
 	reg [05:0] cell_index;		// make a register to hold the cell that we are modifying's index
+	reg [2:0] state;			// Allow there to be many states
 
-	reg [1:0] state;			// Allow there to be two states
+	reg [2:0] check;			// Check around the target cell, one cylce at a time.
+	reg [3:0] neighbor;			// Hold the states of the neighbors.
 	reg last_rc;				// hold the last rc state
+
+	// The neighbor map looks like this:
+	/* 0 1 2 */
+	/* 3 X 4 */
+	/* 5 6 7 */
 	
-	localparam SRST  = 2'b00;
-	localparam SINIT = 2'b01;
-	localparam SRUN  = 2'b10;
-	localparam SCOPY = 2'b11;
+	localparam SRST   = 3'b000;
+	localparam SINIT  = 3'b001;
+	localparam SRUN   = 3'b010;
+	localparam SCOPY  = 3'b011;
+	localparam SCHECK = 3'b100;
 
 	// Game map thingy
 	reg /*[3:0]*/ game_map [63:0];		// The original map that is written to LEDs
@@ -63,6 +71,8 @@ module tt_um_example (
 			captured_seed <= 16'h0A0A;
 			last_rc <= 1'b0;
 			state <= SRST;
+			check <= 3'd0;
+			neighbor <= 8'b0;
 		end
 		/* Capture variability in reset duration */
 		else if (!last_rc && rc_delay) begin
@@ -82,7 +92,9 @@ module tt_um_example (
 					cell_index <= cell_index + 1;
 				end
 			end else if (state == SRUN) begin
-				modi_map[cell_index] <= game_map[cell_index - 6'd1];
+				neighbor[3] <= game_map[cell_index -6'b1];
+				neighbor[4] <= game_map[cell_index +6'b1];
+
 				if (cell_index == 63) begin
 					cell_index <= 0;
 					state <= SCOPY;
