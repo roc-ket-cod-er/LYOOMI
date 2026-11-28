@@ -148,7 +148,6 @@ module tt_um_GOL #(
         if (!rst_n) begin
             rng            <= 16'h0A0A;
             counter        <= 21'd0;
-            state          <= SRST;
             check          <= 3'd0;
             led_drive      <= 1'b0;
             rc_sync1       <= 1'b0;
@@ -156,6 +155,9 @@ module tt_um_GOL #(
             last_rc        <= 1'b0;
             cell_index     <= 6'd0;
             neighbor_count <= 4'd0;
+            
+            // The only way to get out of the SRST state is to have a rising edge of the RC delay circuit.
+            state          <= SRST;     
         end
         /* Start initialization on synchronized rising edge of RC delay */
         else if (!last_rc && rc_sync2) begin
