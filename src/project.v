@@ -80,6 +80,7 @@ module tt_um_GOL #(
             nx = x;
             ny = y;
 
+            // Takes in numbers 0~7 and then converts them to what they correspond to, shifting x/y as required
             case (n)
                 3'd0: begin nx = x - 3'd1; ny = y - 3'd1; end
                 3'd1: begin nx = x;        ny = y - 3'd1; end
@@ -91,7 +92,7 @@ module tt_um_GOL #(
                 3'd7: begin nx = x + 3'd1; ny = y + 3'd1; end
             endcase
 
-            neighbor_index = {ny, nx};
+            neighbor_index = {ny, nx};      // Concentrate y/x back into the index, really cheap multiplication by 8 lol
         end
     endfunction
 
@@ -232,9 +233,8 @@ module tt_um_GOL #(
                 led_drive <= 1'b0;
                 counter   <= counter + 21'd1;
 
-                if (counter >= WAIT_CYCLES) begin
+                if (counter >= WAIT_CYCLES)
                     state <= SRUN;
-                end
             end
         end
     end
