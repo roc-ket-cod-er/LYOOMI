@@ -30,7 +30,6 @@ module tt_um_example (
 	reg [05:0] cell_index;		// make a register to hold the cell that we are modifying's index
 
 	reg [1:0] state;			// Allow there to be two states
-	reg [2:0] check;
 	reg last_rc;				// hold the last rc state
 	
 	localparam SRST  = 2'b00;
@@ -64,7 +63,6 @@ module tt_um_example (
 			captured_seed <= 16'h0A0A;
 			last_rc <= 1'b0;
 			state <= SRST;
-			check <= 3'b0;
 		end
 		/* Capture variability in reset duration */
 		else if (!last_rc && rc_delay) begin
@@ -84,7 +82,7 @@ module tt_um_example (
 					cell_index <= cell_index + 1;
 				end
 			end else if (state == SRUN) begin
-				modi_map[cell_index] <= game_map[cell_index + 6'd2];
+				modi_map[cell_index] <= game_map[cell_index - 6'd1];
 				if (cell_index == 63) begin
 					cell_index <= 0;
 					state <= SCOPY;
@@ -93,10 +91,12 @@ module tt_um_example (
 				end
 			end else if (state == SCOPY) begin
 				game_map[cell_index] <= modi_map[cell_index];
-				if (cell_index == 63)
+				if (cell_index == 63) begin
 					cell_index <= 0;
-				else
+					state <= SRUN;
+				end else begin
 					cell_index <= cell_index + 1;
+				end
 			end
 		end
 	end
