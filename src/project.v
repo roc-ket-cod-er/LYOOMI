@@ -135,14 +135,15 @@ module tt_um_GOL #(
         end
     endfunction
 
-    /* returns {bit_done[10], led_out[9], next_bit_timer[8:5], next_which_bit[4:0]} */
+    /* returns {bit_done[10], led_out[9], next_bit_timer[8:5], bit_id[4:0]} */
     function [10:0] write_color;
         input [24:0] color;
+        input [03:0] bit_id;
 
         if (bit_write_result[5])
-            write_color = {bit_write_result[5:4], 4'b0, which_bit + 5'd1};
+            write_color = {bit_write_result[5:4], 4'b0, bit_id + 5'd1};
         else
-            write_color = {bit_write_result, which_bit};
+            write_color = {bit_write_result, bit_id};
     endfunction
 
     wire [5:0] bit_write_result;
@@ -228,15 +229,14 @@ module tt_um_GOL #(
 
             end else if (state == SWRITE) begin
                 // counter will always equal 21'd0 on the first loop.
-                // counter[8:4] -> LED data bit index (0..23, GRB MSB first)
+                // counter[8:4]  -> LED data bit index (0..23, GRB MSB first)
                 // counter[3:0]  -> Bit timing counter (0..10)
 
-                counter[8:4] <= write_result[4:0];
-                counter[3:0] <= write_result[8:5];
+                counter[8:4] <= write_result[4:0];      // bit_id
+                counter[3:0] <= write_result[8:5];      // next_bit_timer
                 led_drive    <= write_result[9];
 
-                if (write_result[5]) begin
-                    if (counter[10:6] == 5'd23) begin
+                if (counter[3:0] == 5'd24) begin
                         if (cell_index == 6'd63) begin
                             cell_index <= 6'd0;
                             counter    <= 21'd0;
