@@ -125,9 +125,9 @@ module tb;
         end
     endtask
 
-    always @(negedge clk) begin
-        // Capture initial grid right after SINIT finishes writing cell 63
-        if (!reference_ready && dut.state == 3'b001 && dut.cell_index == 63) begin
+always @(negedge clk) begin
+        // Capture initial grid right after SINIT writes cell 63 and enters SRUN
+        if (!reference_ready && dut.state == 3'b010) begin
             for (i = 0; i < 64; i = i + 1)
                 expected_map[i] = dut.game_map[i];
 
@@ -135,8 +135,8 @@ module tb;
             $display("Initial reference grid captured.");
             print_grid();
         end
-        // Check after SCOPY finishes copying cell 63
-        else if (reference_ready && dut.state == 3'b011 && dut.cell_index == 63) begin
+        // Check on the first cycle of SWRITE for cell 63 (right after SCOPY finishes cell 63)
+        else if (reference_ready && dut.state == 3'b110 && dut.cell_index == 63 && dut.counter == 21'd0) begin
             calculate_expected();
             compare_maps();
 
