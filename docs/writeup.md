@@ -93,7 +93,29 @@ This is because the chip may be reseting, intializing, preping for the next run 
 
 The tool that we use to analyze the outputs from the chip is called GTKWave, and it is really handy when debugging why something isn't giving the right values. For me it was mostly used to inspect that the chip was sending 0s and 1s to the LEDs and that the RNG (random number generator) was working.
 
+![GTK Wave](image-3.png)
 
+Top is the clock, bottom is the signal output from the chip.
 
 ## RNG
 
+The RNG probably took the most amount of time to implement as getting real entropy is really really really hard. Originally I wanted to work with a ring oscilator, that's basically just a bunch of not gates that, because they are shorted, just flip on/off really really quickly and at a unpredictable rate.
+
+This would permit my chip to seed itself with something relatively random, and then use the LFSR on its own to then cycle the bits in a pseudo-random way.
+
+However, there could easily be the problem of the synthesizer optimising away the not gates, so I settled on using an external RC delay circuit, and thanks to the 8 MHz clock (125ns period) If there's just a deviation of 0.1ms to high (as in it takes just 100 µs more/less for the RC delay to go high) then it will complete 800 full cycles, enough to get an insanely different number. All it really needs is a variation of a maybe 10 cycles, thanks to the way that LFSRs work.
+
+### LFSR
+
+So wait: how *do* LFSRs work? LFSRs function by the shifting around of bits in a way that guarantees to go through all other values (except for 0). They're just a fancy operation, and for the 16 bit LFSR on LYOOMI, it looks like the following:
+
+```verilog
+/* Update the LFSR RNG */
+rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
+```
+
+Basically, it will eliminate the most significant big and then left shift all the existing bits. The new place will then be filled with the XOR of the 15th, 13th, 12th and 10th bits (from 0).
+
+### Entropy
+
+As stated above, the source of entropy for my RNG is just the simple variation between the time required to reset and the time that it takes for the RC delay circuit to go high.
