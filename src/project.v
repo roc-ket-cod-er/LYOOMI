@@ -139,6 +139,7 @@ module tt_um_GOL #(
     function [10:0] write_color;
         input [24:0] color;
         input [03:0] bit_id;
+        input [05:0] bit_write_result;
 
         if (bit_write_result[5])
             write_color = {bit_write_result[5:4], 4'b0, bit_id + 5'd1};
@@ -150,7 +151,7 @@ module tt_um_GOL #(
     assign bit_write_result = write_bit(color[counter[8:4]], counter[3:0]);
 
     wire [10:0] write_result;
-    assign write_result = write_color(green, counter[3:0]);
+    assign write_result = write_color(green, counter[3:0], bit_write_result);
 
     /* Main Clock Loop */
     always @(posedge clk) begin
