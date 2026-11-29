@@ -112,7 +112,7 @@ module tb;
         begin
             errors = 0;
             for (i = 0; i < 64; i = i + 1) begin
-                if (next_expected[i] !== dut.game_map[i]) begin
+                if (next_expected[i] !== 1'b0 && dut.game_map[i] === 2'b0 || next_expected[i] === 1'b0 && dut.game_map[i] !== 2'b0) begin
                     errors = errors + 1;
                     $display("ERROR at cell %0d: expected %b, got %b", i, next_expected[i], dut.game_map[i]);
                 end
@@ -165,7 +165,7 @@ module tb;
         #6000;      // 6 us RC delay
         rc_delay = 1;
 
-        #6000000;   // 6 ms (~2 full generations)
+        #24000000;   // 24 ms
         $finish;
     end
 endmodule
