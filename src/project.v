@@ -107,7 +107,7 @@ module tt_um_GOL #(
     function bit_done;
         input [3:0] bit_timer;
 
-        if (bit_timer > CYCLE_LEN)
+        if (bit_timer >= CYCLE_LEN)
             bit_done = 1'b1;
         else
             bit_done = 1'b0;
@@ -156,7 +156,7 @@ module tt_um_GOL #(
             bit_write_result = write_bit(color[5'd23 - bit_id], bit_timer);
             write_color = {bit_write_result[5:4], 4'b0, bit_id + 5'd1};
         end else begin
-            write_color = {write_bit(color[bit_id], bit_timer), bit_id};
+            write_color = {write_bit(color[5'd23 - bit_id], bit_timer), bit_id};
         end
     endfunction
 
@@ -199,7 +199,7 @@ module tt_um_GOL #(
 
                 if (cell_index == 6'd63) begin
                     cell_index <= 6'd0;
-                    state      <= SRUN;
+                    state      <= SWRITE;               // Displays the first frame aswell, before any game logic is done
                 end else begin
                     cell_index <= cell_index + 6'd1;
                 end
@@ -248,7 +248,7 @@ module tt_um_GOL #(
                 counter[3:0] <= write_result[8:5];      // next_bit_timer
                 led_drive    <= write_result[9];
 
-                if (counter[8:4] == 5'd23) begin
+                if (counter[8:4] == 5'd23 && bit_done(counter[3:0])) begin
                     // If the next bit of the color string is the 25th (remember 0 is 1)
                     if (cell_index == 6'd63) begin
                         // If its also the 64th LED, then go onto reset
