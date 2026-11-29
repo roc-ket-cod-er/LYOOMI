@@ -148,13 +148,13 @@ module tb;
 
         if (led_drive_signal) begin
             if ($realtime - last_high > 240)
-                $display("Was low for %0.3f ns", $realtime - last_high - 125);
+                $display("Was low for %0.1f ns at %0.1f", $realtime - last_high - 125, $realtime);
             last_high = $realtime;
         end
     end
 
     initial begin
-        $dumpfile("wave.vcd");
+        $dumpfile("test/wave.vcd");
         $dumpvars(0, tb);
 
         rst_n = 0;
