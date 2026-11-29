@@ -103,7 +103,7 @@ module tt_um_GOL #(
     endfunction
 
     // Generates WS2812B bit timing at 8 MHz (125 ns per tick)
-    // Returns {bit_done[5], led_out[4], next_bit_timer[3:0]}
+    /* Returns {bit_done[5], led_out[4], next_bit_timer[3:0]} */
     function [5:0] write_bit;
         input       bit_to_write;
         input [3:0] bit_timer;
@@ -135,11 +135,14 @@ module tt_um_GOL #(
         end
     endfunction
 
+    /* returns {bit_done[10], led_out[9], next_bit_timer[8:5], next_which_bit[4:0]} */
     function [10:0] write_color;
-        /* returns {bit_done[10], led_out[9], next_bit_timer[8:5], next_which_bit[4:0]} */
         input [24:0] color;
 
-        write_color = {bit_write_result, which_bit + 5'd1};
+        if (bit_write_result[5])
+            write_color = {bit_write_result[5:4], 4'b0, which_bit + 5'd1};
+        else
+            write_color = {bit_write_result, which_bit};
     endfunction
 
     wire [5:0] bit_write_result;
@@ -227,8 +230,8 @@ module tt_um_GOL #(
                 // counter will always equal 21'd0 on the first loop.
                 // counter[10:6] -> LED data bit index (0..23, GRB MSB first)
                 // counter[3:0]  -> Bit timing counter (0..10)
-                counter[3:0] <= write_result[3:0];
-                led_drive    <= write_result[4];
+                counter[3:0] <= write_result[8:5];
+                led_drive    <= write_result[9];
 
                 if (write_result[5]) begin
                     if (counter[10:6] == 5'd23) begin
