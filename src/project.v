@@ -129,8 +129,13 @@ module tt_um_GOL #(
         end
     endfunction
 
-    // Drive dim green (GRB bit 3 = Green bit 4 -> G=16, R=0, B=0) to prevent USB brownout
-    wire led_bit = game_map[cell_index] && (counter[10:6] == 5'd3);
+    function write_color;
+        input [24:0] color;
+        input [05:0] counter;
+    endfunction
+
+
+    wire led_bit = game_map[cell_index];
 
     wire [5:0] write_result;
     assign write_result = write_bit(led_bit, counter[3:0]);
@@ -211,6 +216,7 @@ module tt_um_GOL #(
                 state                <= SWRITE;
 
             end else if (state == SWRITE) begin
+                // counter will always equal 21'd0 on the first loop.
                 // counter[10:6] -> LED data bit index (0..23, GRB MSB first)
                 // counter[3:0]  -> Bit timing counter (0..10)
                 counter[3:0] <= write_result[3:0];
