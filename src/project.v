@@ -62,10 +62,10 @@ module tt_um_GOL #(
     localparam SWRITE  = 3'b110;
     localparam SWAIT   = 3'b111;
 
-    localparam green    = 24'h800A1E;
-    localparam red      = 24'h10AB11;
-    localparam black    = 24'h000000;
-    localparam blue     = 24'h102BB5;
+    localparam green    = 24'h480826;   // Seafoam Teal     (G:48, R:08, B:26)
+    localparam blue     = 24'h2A0C4E;   // Electric Cyan    (G:2A, R:0C, B:4E)
+    localparam red      = 24'h0C2A52;   // Vivid Indigo     (G:0C, R:2A, B:52)
+    localparam black    = 24'h000000;   // Off
 
     localparam CYCLE_LEN = 4'd10;
 
