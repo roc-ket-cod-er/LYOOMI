@@ -143,4 +143,4 @@ Ok next thing: I spent so freaking long wondering why it wouldn't display the co
 
 ![waveforms working properly](assets/image-5.png)
 
-You can see, above, that the waveform successfully shows only one high bit, and most are low, to signal that only the one green bit is going high!
+You can see, above, that the waveform successfully shows only one high bit, and most are low, to signal that only the one green bit is going high! While inspecting these waveforms I noticed that in the 0 pulses, it wouldn't go high for enough time, and would go low for too much time, so I fixed that as well.
