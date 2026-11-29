@@ -60,8 +60,8 @@ module tt_um_GOL #(
     localparam SWRITE  = 3'b110;
     localparam SWAIT   = 3'b111;
 
-    localparam green    = 24'h200000;
-    localparam pink     = 24'h04200C;
+    localparam green    = 24'h800A1E;
+    localparam pink     = 24'h30AB11;
 
     // Double-buffered 8x8 Game of Life grids
     reg game_map [63:0];
