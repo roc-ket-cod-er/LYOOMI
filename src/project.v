@@ -65,12 +65,13 @@ module tt_um_GOL #(
     localparam green    = 24'h800A1E;
     localparam pink     = 24'h30AB11;
     localparam black    = 24'h000000;
+    localparam blue     = 24'h602bb5;
 
     localparam CYCLE_LEN = 4'd10;
 
     // Double-buffered 8x8 Game of Life grids
-    reg game_map [63:0];
-    reg modi_map [63:0];
+    reg [1:0] game_map [63:0];
+    reg [1:0] modi_map [63:0];
 
     // Calculate the index of a neighbor, wrapping X and Y independently
     function [5:0] neighbor_index;
@@ -161,8 +162,19 @@ module tt_um_GOL #(
     endfunction
 
     wire [10:0] write_result;
-    wire [23:0] px_color = game_map[cell_index] ? green : black;
+
+    reg [23:0] px_color;
+
     assign write_result = write_color(px_color, counter[8:4], counter[3:0]);
+
+    always @(*) begin
+        case (game_map[cell_index])
+            2'b01 : px_color = green;
+            2'b10 : px_color = pink;
+            2'b11 : px_color = blue;
+            default: px_color = black;
+        endcase
+    end
 
     /* Main Clock Loop */
     always @(posedge clk) begin
@@ -210,7 +222,7 @@ module tt_um_GOL #(
                 state          <= SCHECK;
 
             end else if (state == SCHECK) begin
-                if (game_map[neighbor_index(cell_index, check)])
+                if (game_map[neighbor_index(cell_index, check)] != 2'b0)
                     neighbor_count <= neighbor_count + 4'd1;
 
                 if (check == 3'd7) begin
@@ -221,9 +233,13 @@ module tt_um_GOL #(
 
             end else if (state == SDECIDE) begin
                 if (game_map[cell_index]) begin
-                    modi_map[cell_index] <= (neighbor_count == 4'd2) || (neighbor_count == 4'd3);
+                    if (neighbor_count == 4'd2)
+                        modi_map[cell_index] <= 2'b10;      // make it pink if there are two neighbors
+                    else if (neighbor_count == 4'd3)
+                        modi_map[cell_index] <= 2'b01;      // make it green if there are three neighbors
                 end else begin
-                    modi_map[cell_index] <= (neighbor_count == 4'd3);
+                    if (neighbor_count == 4'd3)
+                        modi_map[cell_index] <= 2'b11;      // make it blue if it just got revived
                 end
 
                 if (cell_index == 6'd63) begin
