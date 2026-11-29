@@ -106,7 +106,7 @@ module tt_um_GOL #(
         input       bit_to_write;
         input [3:0] bit_timer;
 
-        localparam hi0  = 4'd3;
+        localparam hi0  = 4'd2;
         localparam low0 = 4'd10;
 
         localparam hi1  = 4'd7;
