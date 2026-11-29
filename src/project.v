@@ -228,8 +228,10 @@ module tt_um_GOL #(
 
             end else if (state == SWRITE) begin
                 // counter will always equal 21'd0 on the first loop.
-                // counter[10:6] -> LED data bit index (0..23, GRB MSB first)
+                // counter[8:4] -> LED data bit index (0..23, GRB MSB first)
                 // counter[3:0]  -> Bit timing counter (0..10)
+
+                counter[8:4] <= write_result[4:0];
                 counter[3:0] <= write_result[8:5];
                 led_drive    <= write_result[9];
 
