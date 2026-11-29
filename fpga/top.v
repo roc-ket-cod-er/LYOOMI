@@ -1,6 +1,11 @@
 `default_nettype none
 
-module top ();
+module top (
+    input  wire clk_8mhz,   // 8 MHz clock driven by RP2040
+    input  wire rst_n,      // Active-low reset from RP2040
+    input  wire rc_delay,   // Rising-edge start trigger -> ui_in[0]
+    output wire led_out     // WS2812B data stream -> uo_out[0]
+);
 
     tt_um_GOL game_of_life (
         .ui_in  ({7'd0, rc_delay}),
