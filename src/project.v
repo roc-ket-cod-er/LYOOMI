@@ -37,14 +37,14 @@ module tt_um_GOL #(
 	reg [2:0] state;			// Allow there to be many states
 
     reg [20:0] counter;         // 21 bit (2 097 152 state) counter!
-    reg [04:0] which_bit;       // keeps track of which of the color's bits we're writing to
 	reg [05:0] cell_index;		// make a register to hold the cell that we are modifying's index
+    reg [04:0] which_bit;       // keeps track of which of the color's bits we're writing to
 
-	reg [2:0] check;			// Check around the target cell, one cylce at a time.
     reg [3:0] neighbor_count;   // Register to hold the amount of neighbors.
+	reg [2:0] check;			// Keeps track of how many neighbors we've checked
 
-    reg rc_sync1;
-    reg rc_sync2;
+    reg rc_sync1;               // syncronization register
+    reg rc_sync2;               // syncronization register
 	reg last_rc;				// hold the last rc state
 
     reg [23:0] color;           // holds the color to write
@@ -148,7 +148,7 @@ module tt_um_GOL #(
     wire [5:0] bit_write_result;
     assign bit_write_result = write_bit(color[which_bit], bit_timer);
 
-    wire [11:0] write_result;
+    wire [10:0] write_result;
     assign write_result = write_color(green, counter[8:4], counter[3:0]);
 
     /* Main Clock Loop */
