@@ -19,9 +19,11 @@ It helped me slowly build up enough knowledge to make what I have in `../src/pro
 
 But GPT itself wasn't being very helpful. It was hallucinating, a lot, probably just beacuse of me being on the free plan. And so, I switched to my paid Gemini plan, and that worked like a charm!
 
-### Verilog: `<=`
+### Verilog: `<=` vs `=`
 
 Since Verilog is an HDL, a hardware description language, it's very different from most programming languages. Most notably, the use of `<=` and `=`. In a clocked loop (basically a loop that runs every clock) if you use `<=`, your instruction will take place at the end of the clock cycle, while `=` will be executed immediately. There was this one time where that would have been a super easy way to get it to work, but that's so against convention that I decided against it.
+
+`=` is used for sequential logic. Do this, then this, then that. On the other hand,  `<=` is used for combinational logic, do everything at the end of the clock cycle, togeather.
 
 Instead, I had to use the following clunky syntax:
 
@@ -117,6 +119,8 @@ rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
 ```
 
 Basically, it will eliminate the most significant bit and then left shift all the existing bits. The new place will then be filled with the XOR of the 15th, 13th, 12th and 10th bits (from 0).
+
+It is very important to note that LFSRs will get stuck at zero, and thus I reset mine to `rng <= 16'h0A0A;`, you can do as you please but just make sure that it's never zero.
 
 ### Entropy
 
