@@ -46,8 +46,6 @@ module tt_um_GOL #(
     reg rc_sync2;               // syncronization register
 	reg last_rc;				// hold the last rc state
 
-    reg [23:0] color;           // holds the color to write
-
     // The neighbor map looks like this:
     /* 0 1 2 */
     /* 3 X 4 */
@@ -138,7 +136,7 @@ module tt_um_GOL #(
     /* returns {bit_done[10], led_out[9], next_bit_timer[8:5], bit_id[4:0]} */
     function [10:0] write_color;
         input [24:0] color;
-        input [03:0] bit_id;
+        input [04:0] bit_id;
         input [05:0] bit_write_result;
 
         if (bit_write_result[5])
@@ -148,10 +146,10 @@ module tt_um_GOL #(
     endfunction
 
     wire [5:0] bit_write_result;
-    assign bit_write_result = write_bit(color[counter[8:4]], counter[3:0]);
+    assign bit_write_result = write_bit(green[counter[8:4]], counter[3:0]);
 
     wire [10:0] write_result;
-    assign write_result = write_color(green, counter[3:0], bit_write_result);
+    assign write_result = write_color(green, counter[8:4], bit_write_result);
 
     /* Main Clock Loop */
     always @(posedge clk) begin
@@ -237,7 +235,7 @@ module tt_um_GOL #(
                 counter[3:0] <= write_result[8:5];      // next_bit_timer
                 led_drive    <= write_result[9];
 
-                if (counter[8:4] == 5'd24) begin
+                if (counter[8:4] == 5'd23) begin
                     // If the next bit of the color string is the 25th (remember 0 is 1)
                     if (cell_index == 6'd63) begin
                         // If its also the 64th LED, then go onto reset
