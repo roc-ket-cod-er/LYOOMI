@@ -63,9 +63,9 @@ module tt_um_GOL #(
     localparam SWAIT   = 3'b111;
 
     localparam green    = 24'h800A1E;
-    localparam pink     = 24'h30AB11;
+    localparam red      = 24'h30AB11;
     localparam black    = 24'h000000;
-    localparam blue     = 24'h602bb5;
+    localparam blue     = 24'h102BB5;
 
     localparam CYCLE_LEN = 4'd10;
 
@@ -170,7 +170,7 @@ module tt_um_GOL #(
     always @(*) begin
         case (game_map[cell_index])
             2'b01 : px_color = green;
-            2'b10 : px_color = pink;
+            2'b10 : px_color = red;
             2'b11 : px_color = blue;
             default: px_color = black;
         endcase
@@ -207,7 +207,7 @@ module tt_um_GOL #(
         end
         else begin
             if (state == SINIT) begin
-                game_map[cell_index] <= (rng[2:0] < 3'd3);
+                game_map[cell_index] <= (rng[2:0] < 3'd3) ? 2'b11 : 2'b0;
 
                 if (cell_index == 6'd63) begin
                     cell_index <= 6'd0;
@@ -234,7 +234,7 @@ module tt_um_GOL #(
             end else if (state == SDECIDE) begin
                 if (game_map[cell_index]) begin
                     if (neighbor_count == 4'd2)
-                        modi_map[cell_index] <= 2'b10;      // make it pink if there are two neighbors
+                        modi_map[cell_index] <= 2'b10;      // make it red if there are two neighbors
                     else if (neighbor_count == 4'd3)
                         modi_map[cell_index] <= 2'b01;      // make it green if there are three neighbors
                 end else begin
