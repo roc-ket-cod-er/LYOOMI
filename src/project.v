@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+ // Code is optimized for the XL-0807RGBC-2812B.
+
 `default_nettype none
 
 module tt_um_GOL #(
@@ -151,11 +153,8 @@ module tt_um_GOL #(
         input [04:0] bit_id;
         input [03:0] bit_timer;
 
-        reg [5:0] bit_write_result;
-
         if (bit_done(bit_timer)) begin
-            bit_write_result = write_bit(color[5'd23 - bit_id], bit_timer);
-            write_color = {bit_write_result[5:4], 4'b0, bit_id + 5'd1};
+            write_color = {2'b10, 4'b0, bit_id + 5'd1};
         end else begin
             write_color = {write_bit(color[5'd23 - bit_id], bit_timer), bit_id};
         end
@@ -249,7 +248,7 @@ module tt_um_GOL #(
                 counter[3:0] <= write_result[8:5];      // next_bit_timer
                 led_drive    <= write_result[9];
 
-                if (counter[8:4] == 5'd23 && bit_done(counter[3:0])) begin
+                if (counter[8:4] == 5'd23 && write_result[10]) begin
                     // If the next bit of the color string is the 25th (remember 0 is 1)
                     if (cell_index == 6'd63) begin
                         // If its also the 64th LED, then go onto reset
