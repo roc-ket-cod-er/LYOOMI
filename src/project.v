@@ -199,7 +199,7 @@ module tt_um_GOL #(
 
                 if (cell_index == 6'd63) begin
                     cell_index <= 6'd0;
-                    state      <= SWRITE;               // Displays the first frame aswell, before any game logic is done
+                    state      <= SRUN;
                 end else begin
                     cell_index <= cell_index + 6'd1;
                 end
