@@ -236,18 +236,10 @@ module tt_um_GOL #(
                 counter[3:0] <= write_result[8:5];      // next_bit_timer
                 led_drive    <= write_result[9];
 
-                if (counter[3:0] == 5'd24) begin
-                        if (cell_index == 6'd63) begin
-                            cell_index <= 6'd0;
-                            counter    <= 21'd0;
-                            state      <= SWAIT;
-                        end else begin
-                            cell_index <= cell_index + 6'd1;
-                            state      <= SCOPY;
-                        end
-                    end else begin
-                        counter[10:6] <= counter[10:6] + 5'd1;
-                    end
+                if (counter[8:4] == 5'd24) begin
+                    cell_index <= 6'd0;
+                    counter    <= 21'd0;
+                    state      <= SWAIT;
                 end
 
             end else if (state == SWAIT) begin
