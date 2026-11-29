@@ -63,7 +63,7 @@ module tt_um_GOL #(
     localparam SWAIT   = 3'b111;
 
     localparam green    = 24'h800A1E;
-    localparam red      = 24'h30AB11;
+    localparam red      = 24'h10AB11;
     localparam black    = 24'h000000;
     localparam blue     = 24'h102BB5;
 
