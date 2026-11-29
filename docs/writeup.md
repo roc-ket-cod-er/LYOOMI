@@ -14,8 +14,8 @@ And so I start. In the beginning, having no knowledge of how to code in Verilog,
 
 It helped me slowly build up enough knowledge to make what I have in `../src/project.v` and `../test/local_tb.v`. Of course, being a complete beginner at this language was super nice as it helped me make tonnes of mistakes every five seconds and have to go back the gpt to tell me what I screwed up.
 
-![gpt](image.png)
-![gpt](image-1.png)
+![gpt](assets/image.png)
+![gpt](assets/image-1.png)
 
 But GPT itself wasn't being very helpful. It was hallucinating, a lot, probably just beacuse of me being on the free plan. And so, I switched to my paid Gemini plan, and that worked like a charm!
 
@@ -97,7 +97,7 @@ This is because the chip may be reseting, intializing, preping for the next run 
 
 The tool that we use to analyze the outputs from the chip is called GTKWave, and it is really handy when debugging why something isn't giving the right values. For me it was mostly used to inspect that the chip was sending 0s and 1s to the LEDs and that the RNG (random number generator) was working.
 
-![GTK Wave](image-3.png)
+![GTK Wave](assets/image-3.png)
 
 Top is the clock, bottom is the signal output from the chip.
 
