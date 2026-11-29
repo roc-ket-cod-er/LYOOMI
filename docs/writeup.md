@@ -136,3 +136,7 @@ I was analyzing the wave form to see what the LED outputs looked like, and for s
 ![full white](assets/image-4.png)
 
 You can see that instead of a 1 being sent once every 24 bits as my code should be, its being sent all 24 out of 24 when the LEDs are on.
+
+---
+
+Ok next thing: I spent so freaking long wondering why it wouldn't display the correct colors, and that just turned out to be because I was looking at the wrong wave form. I had moved files around, and I thought `test/local_tb.v`'s target file of `wave.vcd` would be relative to the file, but nope it was relative to the directory in which I ran the building command, so it made a root level `wave.vcd` and I was looking at `test/wave.vcd`... burnt an hour and a half on this :(
