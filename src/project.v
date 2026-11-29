@@ -232,11 +232,13 @@ module tt_um_GOL #(
                 end
 
             end else if (state == SDECIDE) begin
-                if (game_map[cell_index]) begin
+                if (game_map[cell_index] != 2'b0) begin
                     if (neighbor_count == 4'd2)
                         modi_map[cell_index] <= 2'b10;      // make it red if there are two neighbors
                     else if (neighbor_count == 4'd3)
                         modi_map[cell_index] <= 2'b01;      // make it green if there are three neighbors
+                    else
+                        modi_map[cell_index] <= 2'b00;
                 end else begin
                     if (neighbor_count == 4'd3)
                         modi_map[cell_index] <= 2'b11;      // make it blue if it just got revived
