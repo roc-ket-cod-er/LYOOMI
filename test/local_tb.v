@@ -7,6 +7,7 @@
 `timescale 1ns/1ps
 
 module tb;
+    realtime last_high;
     /*wire [63:0] game_map_debug = {
         dut.game_map[63], dut.game_map[62], dut.game_map[61], dut.game_map[60],
         dut.game_map[59], dut.game_map[58], dut.game_map[57], dut.game_map[56],
@@ -143,6 +144,12 @@ module tb;
                 expected_map[i] = next_expected[i];
 
             print_grid();
+        end
+
+        if (led_drive_signal) begin
+            if ($realtime - last_high > 240)
+                $display("Was low for %0.3f ns", $realtime - last_high - 125);
+            last_high = $realtime;
         end
     end
 
