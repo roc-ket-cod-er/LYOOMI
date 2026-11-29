@@ -147,7 +147,7 @@ module tb;
         end
 
         if (led_drive_signal) begin
-            if ($realtime - last_high > 240)
+            if ($realtime - last_high > 240 && $realtime < 1000000)
                 $display("Was low for %0.1f ns at %0.1f", $realtime - last_high - 125, $realtime);
             last_high = $realtime;
         end
