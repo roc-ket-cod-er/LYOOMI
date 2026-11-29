@@ -6,7 +6,7 @@ It is a hardware representation of Conway's Game of Life, on an 8x8 toroidal gri
 
 ## Design & Learning
 
-I started this project on the 10th of November with zero knowledge of Verilog, and had only watched a few videos on ASICs and was hooked. Minor problem. **It was due on the 30th.** Of November. Just 20 days to design and test (in simulation). And I'm writing this on the 28th. Having a desgin that passes tests, and in simulation appears to do just as I desire.
+I started this project on the 10th of November with zero knowledge of Verilog, and had only watched a few videos on ASICs and was hooked. Minor problem. **It was due on the 30th.** Of November. Just 20 days to design and test (in simulation). And I'm writing this on the 28th. Having a design that passes tests, and in simulation appears to do just as I desire.
 
 ![Image of my ASIC.](assets/image-2.png)
 
@@ -19,7 +19,7 @@ It helped me slowly build up enough knowledge to make what I have in `../src/pro
 
 But GPT itself wasn't being very helpful. It was hallucinating, a lot, probably just beacuse of me being on the free plan. And so, I switched to my paid Gemini plan, and that worked like a charm!
 
-### Verilog learning: `<=`
+### Verilog: `<=`
 
 Since Verilog is an HDL, a hardware description language, it's very different from most programming languages. Most notably, the use of `<=` and `=`. In a clocked loop (basically a loop that runs every clock) if you use `<=`, your instruction will take place at the end of the clock cycle, while `=` will be executed immediately. There was this one time where that would have been a super easy way to get it to work, but that's so against convention that I decided against it.
 
@@ -32,7 +32,7 @@ assign write_result = write_bit(led_bit, counter[3:0]);
 
 This pretty much does the same thing, using `wire` to declare a kind of variable pretty much, and then using `assign` to constantly drive `write_result` to the value of the current `write_bit()` function at the given `led_bit` and `counter[3:0]` value.
 
-### Verliog learning: `reg var [3:0]` vs `reg [3:0] var`
+### Verilog: `reg var [3:0]` vs `reg [3:0] var`
 
 This was something that really though me off, but you'll pretty much exclusively use the second one, which pretty much declares a variable that's 4 bits (yes it's inclusive).
 
@@ -70,7 +70,7 @@ reg [05:0] cell_index;		// ...
 
 The first may eventually become an array of arrays, holding the different states that different cells are in, while the second is just how you define a big number or whatever other register you can think of.
 
-### Verilog learning: Clocks
+### Verilog: Clocks
 
 This should be a quick one, but something that took a bit of getting used to is that everything needs to be clocked, meaning that you have a bunch of different things your chip might want to do, but you have to tell it to only do one (or a few) things in one clock cycle and then wait for the next one. Furthermore it needs to remember throughout clocks what it was working on last time and stuff. That's why I have the above `cell_index` variable, it holds onto the cell's identifier while we edit or display it.
 
@@ -116,7 +116,7 @@ So wait: how *do* LFSRs work? LFSRs function by the shifting around of bits in a
 rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
 ```
 
-Basically, it will eliminate the most significant big and then left shift all the existing bits. The new place will then be filled with the XOR of the 15th, 13th, 12th and 10th bits (from 0).
+Basically, it will eliminate the most significant bit and then left shift all the existing bits. The new place will then be filled with the XOR of the 15th, 13th, 12th and 10th bits (from 0).
 
 ### Entropy
 
