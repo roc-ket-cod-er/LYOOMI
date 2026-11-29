@@ -7,7 +7,7 @@
 `timescale 1ns/1ps
 
 module tb;
-    wire [63:0] game_map_debug = {
+    /*wire [63:0] game_map_debug = {
         dut.game_map[63], dut.game_map[62], dut.game_map[61], dut.game_map[60],
         dut.game_map[59], dut.game_map[58], dut.game_map[57], dut.game_map[56],
         dut.game_map[55], dut.game_map[54], dut.game_map[53], dut.game_map[52],
@@ -24,7 +24,7 @@ module tb;
         dut.game_map[11], dut.game_map[10], dut.game_map[9],  dut.game_map[8],
         dut.game_map[7],  dut.game_map[6],  dut.game_map[5],  dut.game_map[4],
         dut.game_map[3],  dut.game_map[2],  dut.game_map[1],  dut.game_map[0]
-    };
+    };*/
 
     reg clk = 0;
     reg rst_n = 0;
