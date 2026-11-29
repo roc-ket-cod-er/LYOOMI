@@ -1,4 +1,4 @@
-# Designing my own ASIC! (99% Manually coded)
+# Designing LYOOMI!
 
 LYOOMI is an ASIC that has been designed, passed written tests, and will soon be tested on an FPGA and then put into production! It was designed in the spirit to learn, and therefore almost all of the code was made by hand. The little bit that was not, was understood thoroughly and then commented to ensure full comprehension.
 
