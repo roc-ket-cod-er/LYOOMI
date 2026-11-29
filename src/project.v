@@ -146,20 +146,14 @@ module tt_um_GOL #(
 
     /* returns {bit_done[10], led_out[9], next_bit_timer[8:5], bit_id[4:0]} */
     function [10:0] write_color;
-        input        state;
+        input [23:0] color;
         input [04:0] bit_id;
         input [03:0] bit_timer;
 
-        reg [05:0] bit_write_result;
-        reg [23:0] color;
-        
-        if (state)
-            color = green;
-        else
-            color = pink;
+        reg [5:0] bit_write_result;
 
         if (bit_done(bit_timer)) begin
-            bit_write_result = write_bit(color[bit_id], bit_timer);
+            bit_write_result = write_bit(color[5'd23 - bit_id], bit_timer);
             write_color = {bit_write_result[5:4], 4'b0, bit_id + 5'd1};
         end else begin
             write_color = {write_bit(color[bit_id], bit_timer), bit_id};
@@ -167,7 +161,8 @@ module tt_um_GOL #(
     endfunction
 
     wire [10:0] write_result;
-    assign write_result = write_color(game_map[cell_index], counter[8:4], counter[3:0]);
+    wire [23:0] px_color = game_map[cell_index] ? green : pink;
+    assign write_result = write_color(px_color, counter[8:4], counter[3:0]);
 
     /* Main Clock Loop */
     always @(posedge clk) begin
