@@ -125,3 +125,14 @@ It is very important to note that LFSRs will get stuck at zero, and thus I reset
 ### Entropy
 
 As stated above, the source of entropy for my RNG is just the simple variation between the time required to reset and the time that it takes for the RC delay circuit to go high.
+
+
+## Debugging
+
+And right as I said that everything looked ok ...
+
+I was analyzing the wave form to see what the LED outputs looked like, and for some reason they still looked like the older version, where alive was full white and dead was full black.
+
+![full white](assets/image-4.png)
+
+You can see that instead of a 1 being sent once every 24 bits as my code should be, its being sent all 24 out of 24 when the LEDs are on.
