@@ -237,9 +237,14 @@ module tt_um_GOL #(
                 led_drive    <= write_result[9];
 
                 if (counter[8:4] == 5'd24) begin
-                    cell_index <= 6'd0;
-                    counter    <= 21'd0;
-                    state      <= SWAIT;
+                    if (cell_index == 6'd63) begin
+                        cell_index <= 6'd0;
+                        counter    <= 21'd0;
+                        state      <= SWAIT;
+                    end else begin
+                        cell_index <= cell_index + 6'd1;
+                        state      <= SCOPY;
+                    end
                 end
 
             end else if (state == SWAIT) begin
