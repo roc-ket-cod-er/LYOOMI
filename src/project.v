@@ -237,11 +237,14 @@ module tt_um_GOL #(
                 led_drive    <= write_result[9];
 
                 if (counter[8:4] == 5'd24) begin
+                    // If the next bit of the color string is the 25th (remember 0 is 1)
                     if (cell_index == 6'd63) begin
+                        // If its also the 64th LED, then go onto reset
                         cell_index <= 6'd0;
                         counter    <= 21'd0;
                         state      <= SWAIT;
                     end else begin
+                        // otherwise go to the next led!
                         cell_index <= cell_index + 6'd1;
                         state      <= SCOPY;
                     end
