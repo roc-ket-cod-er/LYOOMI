@@ -38,7 +38,6 @@ module tt_um_GOL #(
 
     reg [20:0] counter;         // 21 bit (2 097 152 state) counter!
 	reg [05:0] cell_index;		// make a register to hold the cell that we are modifying's index
-    reg [04:0] which_bit;       // keeps track of which of the color's bits we're writing to
 
     reg [3:0] neighbor_count;   // Register to hold the amount of neighbors.
 	reg [2:0] check;			// Keeps track of how many neighbors we've checked
@@ -139,17 +138,15 @@ module tt_um_GOL #(
     function [10:0] write_color;
         /* returns {bit_done[10], led_out[9], next_bit_timer[8:5], next_which_bit[4:0]} */
         input [24:0] color;
-        input [4:0] which_bit;
-        input [3:0] bit_timer;
 
-        write_color = {write_bit(color[which_bit], bit_timer), which_bit + 5'd1};
+        write_color = {bit_write_result, which_bit + 5'd1};
     endfunction
 
     wire [5:0] bit_write_result;
-    assign bit_write_result = write_bit(color[which_bit], bit_timer);
+    assign bit_write_result = write_bit(color[counter[8:4]], counter[3:0]);
 
     wire [10:0] write_result;
-    assign write_result = write_color(green, counter[8:4], counter[3:0]);
+    assign write_result = write_color(green, counter[3:0]);
 
     /* Main Clock Loop */
     always @(posedge clk) begin
