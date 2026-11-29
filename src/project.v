@@ -64,7 +64,7 @@ module tt_um_GOL #(
 
     localparam green    = 24'h800A1E;
     localparam pink     = 24'h30AB11;
-    // localparam black    = 24'h000000;
+    localparam black    = 24'h000000;
 
     localparam CYCLE_LEN = 4'd10;
 
@@ -161,7 +161,7 @@ module tt_um_GOL #(
     endfunction
 
     wire [10:0] write_result;
-    wire [23:0] px_color = game_map[cell_index] ? green : pink;
+    wire [23:0] px_color = game_map[cell_index] ? green : black;
     assign write_result = write_color(px_color, counter[8:4], counter[3:0]);
 
     /* Main Clock Loop */
