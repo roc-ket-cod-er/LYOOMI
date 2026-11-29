@@ -1,0 +1,294 @@
+/*
+ * Copyright (c) 2026 Madhav Garg
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+ // Code is optimized for the XL-0807RGBC-2812B.
+
+`default_nettype none
+
+module tt_um_GOL #(
+    parameter [20:0] WAIT_CYCLES = 21'd1_200_000  // ~150 ms at 8 MHz (~6.7 FPS)
+) (
+    input  wire [7:0] ui_in,    // Dedicated inputs
+    output wire [7:0] uo_out,   // Dedicated outputs
+    input  wire [7:0] uio_in,   // IOs: Input path
+    output wire [7:0] uio_out,  // IOs: Output path
+    output wire [7:0] uio_oe,   // IOs: Enable path (active high: 0=input, 1=output)
+    input  wire       ena,      // always 1 when the design is powered, so you can ignore it
+    input  wire       clk,      // clock
+    input  wire       rst_n     // reset_n - low to reset
+);
+    // Enable all IOs as outputs
+    assign uio_oe = 8'hFF;
+
+    // List all unused inputs to prevent warnings
+    wire _unused = &{ena, ui_in[7:1], uio_in, 1'b0};
+
+    assign uo_out[7:1] = 7'd0;
+    assign uio_out[7:0] = 8'd0;
+
+    wire rc_delay;
+    reg led_drive;
+
+    assign rc_delay = ui_in[0];
+    assign uo_out[0] = led_drive;
+
+	/* Make registers */
+	reg [15:0] rng;				// make a register as the random number generator at any point of time
+	reg [2:0] state;			// Allow there to be many states
+
+    reg [20:0] counter;         // 21 bit (2 097 152 state) counter!
+	reg [05:0] cell_index;		// make a register to hold the cell that we are modifying's index
+
+    reg [3:0] neighbor_count;   // Register to hold the amount of neighbors.
+	reg [2:0] check;			// Keeps track of how many neighbors we've checked
+
+    reg rc_sync1;               // syncronization register
+    reg rc_sync2;               // syncronization register
+	reg last_rc;				// hold the last rc state
+
+    // The neighbor map looks like this:
+    /* 0 1 2 */
+    /* 3 X 4 */
+    /* 5 6 7 */
+
+    localparam SRST    = 3'b000;
+    localparam SINIT   = 3'b001;
+    localparam SRUN    = 3'b010;
+    localparam SCOPY   = 3'b011;
+    localparam SCHECK  = 3'b100;
+    localparam SDECIDE = 3'b101;
+    localparam SWRITE  = 3'b110;
+    localparam SWAIT   = 3'b111;
+
+    localparam green    = 24'h480826;   // Seafoam Teal     (G:48, R:08, B:26)
+    localparam blue     = 24'h2A0C4E;   // Electric Cyan    (G:2A, R:0C, B:4E)
+    localparam red      = 24'h0C2A52;   // Vivid Indigo     (G:0C, R:2A, B:52)
+    localparam black    = 24'h000000;   // Off
+
+    localparam CYCLE_LEN = 4'd10;
+
+    // Double-buffered 8x8 Game of Life grids
+    reg [1:0] game_map [63:0];
+    reg [1:0] modi_map [63:0];
+
+    // Calculate the index of a neighbor, wrapping X and Y independently
+    function [5:0] neighbor_index;
+        input [5:0] center;
+        input [2:0] n;
+
+        reg [2:0] x;
+        reg [2:0] y;
+        reg [2:0] nx;
+        reg [2:0] ny;
+
+        begin
+            x = center[2:0];		// Its really cool because these bits are effectively x8, so we'll do that later
+            y = center[5:3];		// But the Y (right) bits are just normal!
+
+            nx = x;
+            ny = y;
+
+            // Takes in numbers 0~7 and then converts them to what they correspond to, shifting x/y as required
+            case (n)
+                3'd0: begin nx = x - 3'd1; ny = y - 3'd1; end
+                3'd1: begin nx = x;        ny = y - 3'd1; end
+                3'd2: begin nx = x + 3'd1; ny = y - 3'd1; end
+                3'd3: begin nx = x - 3'd1; ny = y;        end
+                3'd4: begin nx = x + 3'd1; ny = y;        end
+                3'd5: begin nx = x - 3'd1; ny = y + 3'd1; end
+                3'd6: begin nx = x;        ny = y + 3'd1; end
+                3'd7: begin nx = x + 3'd1; ny = y + 3'd1; end
+            endcase
+
+            neighbor_index = {ny, nx};      // Concentrate y/x back into the index, really cheap multiplication by 8 lol
+        end
+    endfunction
+
+    // Generates WS2812B bit timing at 8 MHz (125 ns per tick)
+    /* Returns {bit_done[5], led_out[4], next_bit_timer[3:0]} */
+    function bit_done;
+        input [3:0] bit_timer;
+
+        if (bit_timer >= CYCLE_LEN)
+            bit_done = 1'b1;
+        else
+            bit_done = 1'b0;
+    endfunction
+
+    function [5:0] write_bit;
+        input       bit_to_write;
+        input [3:0] bit_timer;
+
+        localparam hi0  = 4'd2;
+        localparam low0 = CYCLE_LEN;
+
+        localparam hi1  = 4'd7;
+        localparam low1 = CYCLE_LEN;
+
+        if (bit_to_write) begin
+            if (bit_timer <= hi1) begin
+                write_bit = {1'b0, 1'b1, bit_timer + 4'd1};
+            end else begin
+                if (bit_timer >= low1)
+                    write_bit = {1'b1, 1'b0, 4'd0};
+                else
+                    write_bit = {1'b0, 1'b0, bit_timer + 4'd1};
+            end
+        end else begin
+            if (bit_timer <= hi0) begin
+                write_bit = {1'b0, 1'b1, bit_timer + 4'd1};
+            end else begin
+                if (bit_timer >= low0)
+                    write_bit = {1'b1, 1'b0, 4'd0};
+                else
+                    write_bit = {1'b0, 1'b0, bit_timer + 4'd1};
+            end
+        end
+    endfunction
+
+    /* returns {bit_done[10], led_out[9], next_bit_timer[8:5], bit_id[4:0]} */
+    function [10:0] write_color;
+        input [23:0] color;
+        input [04:0] bit_id;
+        input [03:0] bit_timer;
+
+        if (bit_done(bit_timer)) begin
+            write_color = {2'b10, 4'b0, bit_id + 5'd1};
+        end else begin
+            write_color = {write_bit(color[5'd23 - bit_id], bit_timer), bit_id};
+        end
+    endfunction
+
+    wire [10:0] write_result;
+
+    reg [23:0] px_color;
+
+    assign write_result = write_color(px_color, counter[8:4], counter[3:0]);
+
+    always @(*) begin
+        case (game_map[cell_index])
+            2'b10 : px_color = green;
+            2'b01 : px_color = red;
+            2'b11 : px_color = blue;
+            default: px_color = black;
+        endcase
+    end
+
+    /* Main Clock Loop */
+    always @(posedge clk) begin
+        rc_sync1 <= rc_delay;
+        rc_sync2 <= rc_sync1;
+        last_rc  <= rc_sync2;
+
+        /* Update the LFSR RNG */
+        rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
+
+        /* Synchronous Reset */
+        if (!rst_n) begin
+            rng            <= 16'h0A0A;
+            counter        <= 21'd0;
+            check          <= 3'd0;
+            led_drive      <= 1'b0;
+            rc_sync1       <= 1'b0;
+            rc_sync2       <= 1'b0;
+            last_rc        <= 1'b0;
+            cell_index     <= 6'd0;
+            neighbor_count <= 4'd0;
+            
+            // The only way to get out of the SRST state is to have a rising edge of the RC delay circuit.
+            state          <= SRST;     
+        end
+        /* Start initialization on synchronized rising edge of RC delay */
+        else if (!last_rc && rc_sync2) begin
+            state      <= SINIT;
+            cell_index <= 6'd0;
+        end
+        else begin
+            if (state == SINIT) begin
+                game_map[cell_index] <= (rng[2:0] < 3'd3) ? 2'b11 : 2'b0;
+
+                if (cell_index == 6'd63) begin
+                    cell_index <= 6'd0;
+                    state      <= SRUN;
+                end else begin
+                    cell_index <= cell_index + 6'd1;
+                end
+
+            end else if (state == SRUN) begin
+                check          <= 3'd0;
+                neighbor_count <= 4'd0;
+                state          <= SCHECK;
+
+            end else if (state == SCHECK) begin
+                if (game_map[neighbor_index(cell_index, check)] != 2'b0)
+                    neighbor_count <= neighbor_count + 4'd1;
+
+                if (check == 3'd7) begin
+                    state <= SDECIDE;
+                end else begin
+                    check <= check + 3'd1;
+                end
+
+            end else if (state == SDECIDE) begin
+                if (game_map[cell_index] != 2'b0) begin
+                    if (neighbor_count == 4'd2)
+                        modi_map[cell_index] <= 2'b10;      // make it green if there are two neighbors
+                    else if (neighbor_count == 4'd3)
+                        modi_map[cell_index] <= 2'b01;      // make it red if there are three neighbors (i think its more likely to die)
+                    else
+                        modi_map[cell_index] <= 2'b00;
+                end else begin
+                    if (neighbor_count == 4'd3)
+                        modi_map[cell_index] <= 2'b11;      // make it blue if it just got revived
+                    else
+                        modi_map[cell_index] <= 2'b00;
+                end
+
+                if (cell_index == 6'd63) begin
+                    cell_index <= 6'd0;
+                    state      <= SCOPY;
+                end else begin
+                    cell_index <= cell_index + 6'd1;
+                    state      <= SRUN;
+                end
+
+            end else if (state == SCOPY) begin
+                game_map[cell_index] <= modi_map[cell_index];
+                counter              <= 21'd0;
+                state                <= SWRITE;
+
+            end else if (state == SWRITE) begin
+                // counter will always equal 21'd0 on the first loop.
+                // counter[8:4]  -> LED data bit index (0..23, GRB MSB first)
+                // counter[3:0]  -> Bit timing counter (0..10)
+
+                counter[8:4] <= write_result[4:0];      // bit_id
+                counter[3:0] <= write_result[8:5];      // next_bit_timer
+                led_drive    <= write_result[9];
+
+                if (counter[8:4] == 5'd23 && write_result[10]) begin
+                    // If the next bit of the color string is the 25th (remember 0 is 1)
+                    if (cell_index == 6'd63) begin
+                        // If its also the 64th LED, then go onto reset
+                        cell_index <= 6'd0;
+                        counter    <= 21'd0;
+                        state      <= SWAIT;
+                    end else begin
+                        // otherwise go to the next led!
+                        cell_index <= cell_index + 6'd1;
+                        state      <= SCOPY;
+                    end
+                end
+
+            end else if (state == SWAIT) begin
+                led_drive <= 1'b0;
+                counter   <= counter + 21'd1;
+
+                if (counter >= WAIT_CYCLES)
+                    state <= SRUN;
+            end
+        end
+    end
+endmodule
