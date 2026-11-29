@@ -35,7 +35,7 @@ module tt_um_GOL #(
 	/* Make registers */
 	reg [15:0] rng;				// make a register as the random number generator at any point of time
 	reg [05:0] cell_index;		// make a register to hold the cell that we are modifying's index
-    reg [20:0] counter;         // 12 bit (4096 state) counter!
+    reg [20:0] counter;         // 21 bit (2 097 152 state) counter!
 	reg [2:0] state;			// Allow there to be many states
 
 	reg [2:0] check;			// Check around the target cell, one cylce at a time.
@@ -131,7 +131,10 @@ module tt_um_GOL #(
 
     function write_color;
         input [24:0] color;
-        input [05:0] counter;
+        input [3:0] bit_timer;
+        input [4:0] which_bit;
+
+        write_color = {write_bit(color[which_bit], bit_timer), which_bit + 5'd1};
     endfunction
 
 
