@@ -242,6 +242,8 @@ module tt_um_GOL #(
                 end else begin
                     if (neighbor_count == 4'd3)
                         modi_map[cell_index] <= 2'b11;      // make it blue if it just got revived
+                    else
+                        modi_map[cell_index] <= 2'b00;
                 end
 
                 if (cell_index == 6'd63) begin
