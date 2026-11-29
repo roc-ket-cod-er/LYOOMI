@@ -6,6 +6,11 @@ module top (
     input  wire rc_delay,   // Rising-edge start trigger -> ui_in[0]
     output wire led_out     // WS2812B data stream -> uo_out[0]
 );
+    wire [7:0] uo_out;
+    wire [7:0] uio_out;
+    wire [7:0] uio_oe;
+
+    assign led_out = uo_out[0];
 
     tt_um_GOL game_of_life (
         .ui_in  ({7'd0, rc_delay}),
