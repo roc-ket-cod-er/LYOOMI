@@ -140,3 +140,7 @@ You can see that instead of a 1 being sent once every 24 bits as my code should 
 ---
 
 Ok next thing: I spent so freaking long wondering why it wouldn't display the correct colors, and that just turned out to be because I was looking at the wrong wave form. I had moved files around, and I thought `test/local_tb.v`'s target file of `wave.vcd` would be relative to the file, but nope it was relative to the directory in which I ran the building command, so it made a root level `wave.vcd` and I was looking at `test/wave.vcd`... burnt an hour and a half on this :(
+
+![waveforms working properly](assets/image-5.png)
+
+You can see, above, that the waveform successfully shows only one high bit, and most are low, to signal that only the one green bit is going high!
