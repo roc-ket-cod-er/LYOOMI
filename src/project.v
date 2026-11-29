@@ -63,6 +63,8 @@ module tt_um_GOL #(
     localparam green    = 24'h800A1E;
     localparam pink     = 24'h30AB11;
 
+    localparam CYCLE_LEN = 4'd10;
+
     // Double-buffered 8x8 Game of Life grids
     reg game_map [63:0];
     reg modi_map [63:0];
@@ -102,15 +104,24 @@ module tt_um_GOL #(
 
     // Generates WS2812B bit timing at 8 MHz (125 ns per tick)
     /* Returns {bit_done[5], led_out[4], next_bit_timer[3:0]} */
+    function bit_done;
+        input [3:0] bit_timer;
+
+        if (bit_timer > CYCLE_LEN)
+            bit_done = 1'b1;
+        else
+            bit_done = 1'b0;
+    endfunction
+
     function [5:0] write_bit;
         input       bit_to_write;
         input [3:0] bit_timer;
 
         localparam hi0  = 4'd2;
-        localparam low0 = 4'd10;
+        localparam low0 = CYCLE_LEN;
 
         localparam hi1  = 4'd7;
-        localparam low1 = 4'd10;
+        localparam low1 = CYCLE_LEN;
 
         if (bit_to_write) begin
             if (bit_timer <= hi1) begin
@@ -135,21 +146,28 @@ module tt_um_GOL #(
 
     /* returns {bit_done[10], led_out[9], next_bit_timer[8:5], bit_id[4:0]} */
     function [10:0] write_color;
-        input [24:0] color;
+        input        state;
         input [04:0] bit_id;
-        input [05:0] bit_write_result;
+        input [03:0] bit_timer;
 
-        if (bit_write_result[5])
-            write_color = {bit_write_result[5:4], 4'b0, bit_id + 5'd1};
+        reg [05:0] bit_write_result;
+        reg [23:0] color;
+        
+        if (state)
+            color = green;
         else
-            write_color = {bit_write_result, bit_id};
+            color = pink;
+
+        if (bit_done(bit_timer)) begin
+            bit_write_result = write_bit(color[bit_id], bit_timer);
+            write_color = {bit_write_result[5:4], 4'b0, bit_id + 5'd1};
+        end else begin
+            write_color = {write_bit(color[bit_id], bit_timer), bit_id};
+        end
     endfunction
 
-    wire [5:0] bit_write_result;
-    assign bit_write_result = write_bit(green[counter[8:4]], counter[3:0]);
-
     wire [10:0] write_result;
-    assign write_result = write_color(green, counter[8:4], bit_write_result);
+    assign write_result = write_color(game_map[cell_index], counter[8:4], counter[3:0]);
 
     /* Main Clock Loop */
     always @(posedge clk) begin
