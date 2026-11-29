@@ -8,7 +8,7 @@
 `default_nettype none
 
 module tt_um_GOL #(
-    parameter [20:0] WAIT_CYCLES = 21'd1_500_000  // ~187.5 ms at 8 MHz (~5.3 FPS)
+    parameter [20:0] WAIT_CYCLES = 21'd1_200_000  // ~150 ms at 8 MHz (~6.7 FPS)
 ) (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
@@ -169,8 +169,8 @@ module tt_um_GOL #(
 
     always @(*) begin
         case (game_map[cell_index])
-            2'b01 : px_color = green;
-            2'b10 : px_color = red;
+            2'b10 : px_color = green;
+            2'b01 : px_color = red;
             2'b11 : px_color = blue;
             default: px_color = black;
         endcase
@@ -234,9 +234,9 @@ module tt_um_GOL #(
             end else if (state == SDECIDE) begin
                 if (game_map[cell_index] != 2'b0) begin
                     if (neighbor_count == 4'd2)
-                        modi_map[cell_index] <= 2'b10;      // make it red if there are two neighbors
+                        modi_map[cell_index] <= 2'b10;      // make it green if there are two neighbors
                     else if (neighbor_count == 4'd3)
-                        modi_map[cell_index] <= 2'b01;      // make it green if there are three neighbors
+                        modi_map[cell_index] <= 2'b01;      // make it red if there are three neighbors (i think its more likely to die)
                     else
                         modi_map[cell_index] <= 2'b00;
                 end else begin
