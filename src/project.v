@@ -86,28 +86,28 @@ module tt_um_GOL #(
         input [5:0] center;
         input [2:0] n;
 
-        reg [2:0] x;
-        reg [2:0] y;
+        reg [2:0] ox;
+        reg [2:0] oy;
         reg [2:0] nx;
         reg [2:0] ny;
 
         begin
-            x = center[2:0];		// Its really cool because these bits are effectively x8, so we'll do that later
-            y = center[5:3];		// But the Y (right) bits are just normal!
+            ox = center[2:0];		// Its really cool because these bits are effectively x8, so we'll do that later
+            oy = center[5:3];		// But the Y (right) bits are just normal!
 
-            nx = x;
-            ny = y;
+            nx = ox;
+            ny = oy;
 
             // Takes in numbers 0~7 and then converts them to what they correspond to, shifting x/y as required
             case (n)
-                3'd0: begin nx = x - 3'd1; ny = y - 3'd1; end
-                3'd1: begin nx = x;        ny = y - 3'd1; end
-                3'd2: begin nx = x + 3'd1; ny = y - 3'd1; end
-                3'd3: begin nx = x - 3'd1; ny = y;        end
-                3'd4: begin nx = x + 3'd1; ny = y;        end
-                3'd5: begin nx = x - 3'd1; ny = y + 3'd1; end
-                3'd6: begin nx = x;        ny = y + 3'd1; end
-                3'd7: begin nx = x + 3'd1; ny = y + 3'd1; end
+                3'd0: begin nx = ox - 3'd1; ny = oy - 3'd1; end
+                3'd1: begin nx = ox;        ny = oy - 3'd1; end
+                3'd2: begin nx = ox + 3'd1; ny = oy - 3'd1; end
+                3'd3: begin nx = ox - 3'd1; ny = oy;        end
+                3'd4: begin nx = ox + 3'd1; ny = oy;        end
+                3'd5: begin nx = ox - 3'd1; ny = oy + 3'd1; end
+                3'd6: begin nx = ox;        ny = oy + 3'd1; end
+                3'd7: begin nx = ox + 3'd1; ny = oy + 3'd1; end
             endcase
 
             neighbor_index = {ny, nx};      // Concentrate y/x back into the index, really cheap multiplication by 8 lol
@@ -178,6 +178,9 @@ module tt_um_GOL #(
     wire [5:0] nbr_idx       = neighbor_index(cell_index, check);
     wire [3:0] history_index = cell_index[3:0] - nbr_idx[3:0] - 4'd1;
 
+    wire cy = cell_index[5:3];
+    wire cx = cell_index[2:0];
+
     /*  Simple thing that's much easier to look at then just an assign
         with a bajillion in line statements. This just lookes at the game_map
         at the said index and then makes px_color into a color depending upon
@@ -191,8 +194,6 @@ module tt_um_GOL #(
             2'b11 : px_color = blue;
             default: px_color = black;
         endcase
-
-
     end
 
     /* Main Clock Loop */
@@ -241,7 +242,7 @@ module tt_um_GOL #(
                 state          <= SCHECK;
 
             end else if (state == SCHECK) begin
-                if (game_map[neighbor_index(cell_index, check)] != 2'b0)
+                if (neighbor_state != 2'b0)
                     neighbor_count <= neighbor_count + 4'd1;
 
                 if (check == 3'd7) begin
