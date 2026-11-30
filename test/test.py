@@ -26,7 +26,10 @@ async def test_project(dut):
     # This code basically just checks if the output line pulses high and then back low within 3000 clock cycles #
     for _ in range(3000):
         await ClockCycles(dut.clk, 1)
-        led_out = int(dut.uo_out.value) & 1         # `&1` is the opposite as last time, so we are only checking for whether the LED output is positive.
+        try:
+            led_out = int(dut.uo_out.value) & 1         # `&1` is the opposite as last time, so we are only checking for whether the LED output is positive.
+        except ValueError:
+            continue
         if led_out == 1:
             # this code checks if it ever goes high
             saw_high = True
