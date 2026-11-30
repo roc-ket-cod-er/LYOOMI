@@ -60,6 +60,8 @@ module tt_um_GOL #(
     localparam SWRITE  = 3'b011;
     localparam SWAIT   = 3'b100;
 
+    localparam SIDLE   = 3'b111;
+
     localparam green    = 24'h480826;   // Seafoam Teal     (G:48, R:08, B:26)
     localparam blue     = 24'h2A0C4E;   // Electric Cyan    (G:2A, R:0C, B:4E)
     localparam red      = 24'h0C2A52;   // Vivid Indigo     (G:0C, R:2A, B:52)
@@ -212,6 +214,8 @@ module tt_um_GOL #(
             rc_sync1       <= 1'b0;
             rc_sync2       <= 1'b0;
             last_rc        <= 1'b0;
+
+            state <= SIDLE;
         end
         /* Start initialization on synchronized rising edge of RC delay */
         else if (!last_rc && rc_sync2) begin
