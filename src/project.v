@@ -170,18 +170,13 @@ module tt_um_GOL #(
     endfunction
 
     reg [23:0] px_color;
+    wire [10:0] write_result = write_color(px_color, counter[8:4], counter[3:0]);
 
-    wire [10:0] write_result;
-    assign write_result = write_color(px_color, counter[8:4], counter[3:0]);
-
-    wire [1:0] init_random;
-    assign init_random = (rng[2:0] < 3'd3) ? 2'b11 : 2'b0;
-
-    wire [1:0] current_cell_state;
-    assign current_cell_state = game_map[cell_index];
+    wire [1:0] init_random = (rng[2:0] < 3'd3) ? 2'b11 : 2'b0;
+    wire [1:0] current_cell_state = game_map[cell_index];
 
     wire [5:0] nbr_idx       = neighbor_index(cell_index, check);
-    wire [3:0] history_index = cell_index[3:0] - 
+    wire [3:0] history_index = cell_index[3:0] - nbr_idx[3:0] - 4'd1;
 
     /*  Simple thing that's much easier to look at then just an assign
         with a bajillion in line statements. This just lookes at the game_map
