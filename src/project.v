@@ -171,7 +171,7 @@ module tt_um_GOL #(
     wire [1:0] current_cell_state = game_map[cell_index];
 
     wire [5:0] nbr_idx       = neighbor_index(cell_index, check);
-    wire [3:0] history_index = cell_index[3:0] - nbr_idx[3:0] - 4'd1;
+    wire [3:0] history_index = cell_index[3:0] - nbr_idx[3:0] - 4'd1;   // subtracts just fine thanks to how 4-bits wrap around!
 
     /*  Simple thing that's much easier to look at then just an assign
         with a bajillion in line statements. This just lookes at the game_map
