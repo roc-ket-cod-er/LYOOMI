@@ -28,10 +28,9 @@ module tt_um_GOL #(
     assign uo_out[7:1] = 7'd0;
     assign uio_out[7:0] = 8'd0;
 
-    wire rc_delay;
-    reg led_drive;
+    wire rc_delay = ui_in[0];
 
-    assign rc_delay = ui_in[0];
+    reg led_drive;
     assign uo_out[0] = led_drive;
 
 	/* Make registers */
@@ -161,11 +160,8 @@ module tt_um_GOL #(
         end
     endfunction
 
-    wire [10:0] write_result;
-
     reg [23:0] px_color;
-
-    assign write_result = write_color(px_color, counter[8:4], counter[3:0]);
+    wire [10:0] write_result = write_color(px_color, counter[8:4], counter[3:0]);
 
     always @(*) begin
         case (game_map[cell_index])
