@@ -28,9 +28,10 @@ module tt_um_GOL #(
     assign uo_out[7:1] = 7'd0;
     assign uio_out[7:0] = 8'd0;
 
-    wire rc_delay = ui_in[0];
-
+    wire rc_delay;
     reg led_drive;
+
+    assign rc_delay = ui_in[0];
     assign uo_out[0] = led_drive;
 
 	/* Make registers */
@@ -68,9 +69,12 @@ module tt_um_GOL #(
 
     localparam CYCLE_LEN = 4'd10;
 
-    // Double-buffered 8x8 Game of Life grids
-    reg [1:0] game_map [63:0];
-    reg [1:0] modi_map [63:0];
+    reg [1:0] game_map          [63:0];     // 8x8 Game of Life grid
+    reg [1:0] game_map_history  [14:0];     // holds the game_map's history for last few areas [(2W-1 bits)*2 bits for color].
+    reg [1:0] row0              [07:0];     // holds the game_map's row zero.
+    reg [1:0] neighbor_state;               // the neighbor's state
+
+    integer i;
 
     // Calculate the index of a neighbor, wrapping X and Y independently
     function [5:0] neighbor_index;
@@ -163,13 +167,32 @@ module tt_um_GOL #(
     reg [23:0] px_color;
     wire [10:0] write_result = write_color(px_color, counter[8:4], counter[3:0]);
 
+    wire [1:0] init_random = (rng[2:0] < 3'd3) ? 2'b11 : 2'b0;
+    wire [1:0] current_cell_state = game_map[cell_index];
+
+    wire [5:0] nbr_idx       = neighbor_index(cell_index, check);
+    wire [3:0] history_index = cell_index[3:0] - nbr_idx[3:0] - 4'd1;
+
+    /*  Simple thing that's much easier to look at then just an assign
+        with a bajillion in line statements. This just lookes at the game_map
+        at the said index and then makes px_color into a color depending upon
+        the value, which is used in the assign statement above for writing.
+    */
+
     always @(*) begin
-        case (game_map[cell_index])
+        case (current_cell_state)
             2'b10 : px_color = green;
             2'b01 : px_color = red;
             2'b11 : px_color = blue;
             default: px_color = black;
         endcase
+
+        if (cell_index[5:3] == 3'd7 && nbr_idx[5:3] == 3'd0)        // If the cell's y is 7 and the neighbor that we are looking at is looping around back to the top.
+            neighbor_state = row0[nbr_idx[2:0]];                    // then its just from the row0 copy we are holding on to.
+        else if (nbr_idx < cell_index)                                  // if the neighbor we're looking at has already been modified
+            neighbor_state = game_map_history[history_index];           // then extract the pair from the game map history
+        else
+            neighbor_state = game_map[nbr_idx];         // otherwise if its an unedited square just do normal stuff
     end
 
     /* Main Clock Loop */
@@ -194,7 +217,7 @@ module tt_um_GOL #(
             neighbor_count <= 4'd0;
             
             // The only way to get out of the SRST state is to have a rising edge of the RC delay circuit.
-            state          <= SRST;     
+            state          <= SRST;
         end
         /* Start initialization on synchronized rising edge of RC delay */
         else if (!last_rc && rc_sync2) begin
@@ -203,7 +226,7 @@ module tt_um_GOL #(
         end
         else begin
             if (state == SINIT) begin
-                game_map[cell_index] <= (rng[2:0] < 3'd3) ? 2'b11 : 2'b0;
+                game_map[cell_index] <= init_random;
 
                 if (cell_index == 6'd63) begin
                     cell_index <= 6'd0;
@@ -218,7 +241,7 @@ module tt_um_GOL #(
                 state          <= SCHECK;
 
             end else if (state == SCHECK) begin
-                if (game_map[neighbor_index(cell_index, check)] != 2'b0)
+                if (neighbor_state != 2'b0)
                     neighbor_count <= neighbor_count + 4'd1;
 
                 if (check == 3'd7) begin
@@ -228,18 +251,25 @@ module tt_um_GOL #(
                 end
 
             end else if (state == SDECIDE) begin
-                if (game_map[cell_index] != 2'b0) begin
+                game_map_history[0] <= current_cell_state;
+                for (i = 1; i < 15; i = i + 1)
+                    game_map_history[i] <= game_map_history[i - 1];
+
+                if (cell_index[5:3] == 3'b0)
+                    row0[cell_index[2:0]] <= current_cell_state;
+
+                if (current_cell_state != 2'b0) begin
                     if (neighbor_count == 4'd2)
-                        modi_map[cell_index] <= 2'b10;      // make it green if there are two neighbors
+                        game_map[cell_index] <= 2'b10;      // make it green if there are two neighbors
                     else if (neighbor_count == 4'd3)
-                        modi_map[cell_index] <= 2'b01;      // make it red if there are three neighbors (i think its more likely to die)
+                        game_map[cell_index] <= 2'b01;      // make it red if there are three neighbors (i think its more likely to die)
                     else
-                        modi_map[cell_index] <= 2'b00;
+                        game_map[cell_index] <= 2'b00;
                 end else begin
                     if (neighbor_count == 4'd3)
-                        modi_map[cell_index] <= 2'b11;      // make it blue if it just got revived
+                        game_map[cell_index] <= 2'b11;      // make it blue if it just got revived
                     else
-                        modi_map[cell_index] <= 2'b00;
+                        game_map[cell_index] <= 2'b00;
                 end
 
                 if (cell_index == 6'd63) begin
@@ -251,7 +281,7 @@ module tt_um_GOL #(
                 end
 
             end else if (state == SCOPY) begin
-                game_map[cell_index] <= modi_map[cell_index];
+                // game_map[cell_index] <= modi_map[cell_index];
                 counter              <= 21'd0;
                 state                <= SWRITE;
 
