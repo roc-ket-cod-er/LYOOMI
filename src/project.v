@@ -69,17 +69,12 @@ module tt_um_GOL #(
 
     localparam CYCLE_LEN = 4'd10;
 
-    // Double-buffered 8x8 Game of Life grids
-    reg [1:0] game_map [63:0];
-    // reg [1:0] modi_map [63:0];
+    reg [1:0] game_map          [63:0];     // 8x8 Game of Life grid
+    reg [1:0] game_map_history  [14:0];     // holds the game_map's history for last few areas [(2W-1 bits)*2 bits for color].
+    reg [1:0] row0              [07:0];     // holds the game_map's row zero.
+    reg [1:0] neighbor_state;               // the neighbor's state
 
-    // holds the game_map's row zero.
-    reg [1:0] row0 [7:0];
-    // holds the game_map's history for last few areas [(2W-1 bits)*2 bits for color].
-    reg game_map_history [29:0];
-
-    // the neighbor's state
-    reg [1:0] neighbor_state;
+    integer i;
 
     // Calculate the index of a neighbor, wrapping X and Y independently
     function [5:0] neighbor_index;
@@ -194,6 +189,13 @@ module tt_um_GOL #(
             2'b11 : px_color = blue;
             default: px_color = black;
         endcase
+
+        if (cy == 3'd7 && nbr_idx[5:3] == 3'd0)         // If the cell's y is 7 and the neighbor that we are looking at is looping around back to the top.
+            neighbor_state = row0[nbr_idx[2:0]];        // then its just from the row0 copy we are holding on to.
+        else if (nbr_idx < cell_index)                                  // if the neighbor we're looking at has already been modified
+            neighbor_state = game_map_history[history_index];           // then extract the pair from the game map history
+        else
+            neighbor_state = game_map[nbr_idx];         // otherwise if its an unedited square just do normal stuff
     end
 
     /* Main Clock Loop */
@@ -252,11 +254,12 @@ module tt_um_GOL #(
                 end
 
             end else if (state == SDECIDE) begin
-                game_map_history <= {game_map_history[27:0], current_cell_state};
+                game_map_history[0] <= current_cell_state;
+                for (i = 1; i < 15; i = i + 1)
+                    game_map_history[i] <= game_map_history[i - 1];
 
-                if (cell_index[5:3] == 3'b0) begin
+                if (cell_index[5:3] == 3'b0)
                     row0[cell_index[2:0]] <= current_cell_state;
-                end
 
                 if (current_cell_state != 2'b0) begin
                     if (neighbor_count == 4'd2)
