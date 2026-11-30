@@ -171,7 +171,7 @@ always @(negedge clk) begin
         #6000;      // 6 us RC delay
         rc_delay = 1;
 
-        #24000000;   // 24 ms
+        #100000000;   // 100 ms
         $finish;
     end
 endmodule
