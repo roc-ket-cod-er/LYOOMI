@@ -76,6 +76,10 @@ module tt_um_GOL #(
     reg [1:0] row0              [15:0];     // holds the game_map's row zero.
     reg [1:0] neighbor_state;               // the neighbor's state
 
+    reg [7:0] alive_count;                  // counts the amount alive
+    reg [7:0] last_alive_count;             // counts the amount alive last time
+    reg [4:0] stagnant_counter;             // counts the frames for which no movement
+
     integer i;
 
     // Calculate the index of a neighbor, wrapping X and Y independently
@@ -207,15 +211,17 @@ module tt_um_GOL #(
 
         /* Synchronous Reset */
         if (!rst_n) begin
-            rng            <= 16'h0A0A;
-            counter        <= 21'd0;
-            cell_index     <= 8'd0;
-            neighbor_count <= 4'd0;
-            check          <= 3'd0;
-            led_drive      <= 1'b0;
-            rc_sync1       <= 1'b0;
-            rc_sync2       <= 1'b0;
-            last_rc        <= 1'b0;
+            rng                 <= 16'h0A0A;
+            counter             <= 21'd0;
+            cell_index          <= 8'd0;
+            alive_count         <= 8'd0;
+            last_alive_count    <= 8'd0;
+            neighbor_count      <= 4'd0;
+            check               <= 3'd0;
+            led_drive           <= 1'b0;
+            rc_sync1            <= 1'b0;
+            rc_sync2            <= 1'b0;
+            last_rc             <= 1'b0;
 
             state <= SIDLE;
         end
@@ -256,17 +262,22 @@ module tt_um_GOL #(
                     row0[cell_index[3:0]] <= current_cell_state;
 
                 if (current_cell_state != 2'b0) begin
-                    if (neighbor_count == 4'd2)
+                    if (neighbor_count == 4'd2) begin
                         game_map[cell_index] <= 2'b10;      // make it green if there are two neighbors
-                    else if (neighbor_count == 4'd3)
+                        alive_count <= alive_count + 1;
+                    end else if (neighbor_count == 4'd3) begin
                         game_map[cell_index] <= 2'b01;      // make it red if there are three neighbors (i think its more likely to die)
-                    else
+                        alive_count <= alive_count + 1;
+                    end else begin
                         game_map[cell_index] <= 2'b00;
+                    end
                 end else begin
-                    if (neighbor_count == 4'd3)
+                    if (neighbor_count == 4'd3) begin
                         game_map[cell_index] <= 2'b11;      // make it blue if it just got revived
-                    else
+                        alive_count <= alive_count + 1;
+                    end else begin
                         game_map[cell_index] <= 2'b00;
+                    end
                 end
 
                 if (cell_index == 8'd255) begin
@@ -296,6 +307,13 @@ module tt_um_GOL #(
                         cell_index <= 8'd0;
                         counter    <= 21'd0;
                         state      <= SWAIT;
+                        last_alive_count <= alive_count;
+
+                        if (alive_count == last_alive_count) begin
+                            stagnant_counter <= stagnant_counter + 1;
+                            if (stagnant_counter == 5'd31)
+                                state <= SINIT;
+                        end
                     end else begin
                         // otherwise go to the next led!
                         cell_index <= cell_index + 8'd1;
