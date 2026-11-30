@@ -73,6 +73,9 @@ module tt_um_GOL #(
     reg [1:0] game_map [63:0];
     reg [1:0] modi_map [63:0];
 
+    // holds the game_map's row zero.
+    reg [1:0] row0 [7:0];
+
     // Calculate the index of a neighbor, wrapping X and Y independently
     function [5:0] neighbor_index;
         input [5:0] center;
@@ -166,6 +169,9 @@ module tt_um_GOL #(
     wire [10:0] write_result;
     assign write_result = write_color(px_color, counter[8:4], counter[3:0]);
 
+    wire [1:0] init_random;
+    assign init_random = (rng[2:0] < 3'd3) ? 2'b11 : 2'b0;
+
     /*  Simple thing that's much easier to look at then just an assign
         with a bajillion in line statements. This just lookes at the game_map
         at the said index and then makes px_color into a color depending upon
@@ -212,7 +218,11 @@ module tt_um_GOL #(
         end
         else begin
             if (state == SINIT) begin
-                game_map[cell_index] <= (rng[2:0] < 3'd3) ? 2'b11 : 2'b0;
+                game_map[cell_index] <= init_random;
+
+                if (cell_index[5:3] == 3'b0) begin
+                    row0[cell_index[2:0]] <= init_random;
+                end
 
                 if (cell_index == 6'd63) begin
                     cell_index <= 6'd0;
