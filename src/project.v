@@ -173,9 +173,6 @@ module tt_um_GOL #(
     wire [5:0] nbr_idx       = neighbor_index(cell_index, check);
     wire [3:0] history_index = cell_index[3:0] - nbr_idx[3:0] - 4'd1;
 
-    wire cy = cell_index[5:3];
-    wire cx = cell_index[2:0];
-
     /*  Simple thing that's much easier to look at then just an assign
         with a bajillion in line statements. This just lookes at the game_map
         at the said index and then makes px_color into a color depending upon
@@ -190,8 +187,8 @@ module tt_um_GOL #(
             default: px_color = black;
         endcase
 
-        if (cy == 3'd7 && nbr_idx[5:3] == 3'd0)         // If the cell's y is 7 and the neighbor that we are looking at is looping around back to the top.
-            neighbor_state = row0[nbr_idx[2:0]];        // then its just from the row0 copy we are holding on to.
+        if (cell_index[5:3] == 3'd7 && nbr_idx[5:3] == 3'd0)        // If the cell's y is 7 and the neighbor that we are looking at is looping around back to the top.
+            neighbor_state = row0[nbr_idx[2:0]];                    // then its just from the row0 copy we are holding on to.
         else if (nbr_idx < cell_index)                                  // if the neighbor we're looking at has already been modified
             neighbor_state = game_map_history[history_index];           // then extract the pair from the game map history
         else
