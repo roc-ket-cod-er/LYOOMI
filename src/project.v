@@ -71,10 +71,12 @@ module tt_um_GOL #(
 
     // Double-buffered 8x8 Game of Life grids
     reg [1:0] game_map [63:0];
-    reg [1:0] modi_map [63:0];
+    // reg [1:0] modi_map [63:0];
 
     // holds the game_map's row zero.
     reg [1:0] row0 [7:0];
+    // holds the game_map's history for last few areas (2W-1 bits).
+    reg [1:0] game_map_history [14:0];
 
     // Calculate the index of a neighbor, wrapping X and Y independently
     function [5:0] neighbor_index;
@@ -172,6 +174,9 @@ module tt_um_GOL #(
     wire [1:0] init_random;
     assign init_random = (rng[2:0] < 3'd3) ? 2'b11 : 2'b0;
 
+    wire [1:0] current_cell_state;
+    assign current_cell_state = game_map[cell_index];
+
     /*  Simple thing that's much easier to look at then just an assign
         with a bajillion in line statements. This just lookes at the game_map
         at the said index and then makes px_color into a color depending upon
@@ -179,7 +184,7 @@ module tt_um_GOL #(
     */
 
     always @(*) begin
-        case (game_map[cell_index])
+        case (current_cell_state)
             2'b10 : px_color = green;
             2'b01 : px_color = red;
             2'b11 : px_color = blue;
@@ -220,10 +225,6 @@ module tt_um_GOL #(
             if (state == SINIT) begin
                 game_map[cell_index] <= init_random;
 
-                if (cell_index[5:3] == 3'b0) begin
-                    row0[cell_index[2:0]] <= init_random;
-                end
-
                 if (cell_index == 6'd63) begin
                     cell_index <= 6'd0;
                     state      <= SRUN;
@@ -247,18 +248,24 @@ module tt_um_GOL #(
                 end
 
             end else if (state == SDECIDE) begin
-                if (game_map[cell_index] != 2'b0) begin
+                game_map_history <= {game_map_history[13:0], current_cell_state};
+
+                if (cell_index[5:3] == 3'b0) begin
+                    row0[cell_index[2:0]] <= current_cell_state;
+                end
+
+                if (current_cell_state != 2'b0) begin
                     if (neighbor_count == 4'd2)
-                        modi_map[cell_index] <= 2'b10;      // make it green if there are two neighbors
+                        game_map[cell_index] <= 2'b10;      // make it green if there are two neighbors
                     else if (neighbor_count == 4'd3)
-                        modi_map[cell_index] <= 2'b01;      // make it red if there are three neighbors (i think its more likely to die)
+                        game_map[cell_index] <= 2'b01;      // make it red if there are three neighbors (i think its more likely to die)
                     else
-                        modi_map[cell_index] <= 2'b00;
+                        game_map[cell_index] <= 2'b00;
                 end else begin
                     if (neighbor_count == 4'd3)
-                        modi_map[cell_index] <= 2'b11;      // make it blue if it just got revived
+                        game_map[cell_index] <= 2'b11;      // make it blue if it just got revived
                     else
-                        modi_map[cell_index] <= 2'b00;
+                        game_map[cell_index] <= 2'b00;
                 end
 
                 if (cell_index == 6'd63) begin
@@ -270,7 +277,7 @@ module tt_um_GOL #(
                 end
 
             end else if (state == SCOPY) begin
-                game_map[cell_index] <= modi_map[cell_index];
+                // game_map[cell_index] <= modi_map[cell_index];
                 counter              <= 21'd0;
                 state                <= SWRITE;
 
