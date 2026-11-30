@@ -32242,7 +32242,7 @@
             "cell_src": "top.v:19.15-28.6",
             "module": "tt_um_GOL",
             "module_hdlname": "tt_um_GOL",
-            "module_src": "project.v:10.1-294.10"
+            "module_src": "project.v:10.1-290.10"
           },
           "port_directions": {
           },
@@ -32262,7 +32262,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -32292,7 +32292,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -32347,7 +32347,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -32455,7 +32455,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -32485,7 +32485,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -32515,7 +32515,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -32543,7 +32543,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:280.39-280.56|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:276.39-276.56|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -32585,7 +32585,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:280.39-280.56|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:276.39-276.56|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -32627,7 +32627,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:280.39-280.56|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:276.39-276.56|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -32749,7 +32749,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -32779,7 +32779,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -32834,7 +32834,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -32939,7 +32939,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -32969,7 +32969,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -32999,7 +32999,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -33054,7 +33054,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -33107,7 +33107,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -33151,7 +33151,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -33204,7 +33204,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -33246,7 +33246,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -33340,7 +33340,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -33395,7 +33395,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -33450,7 +33450,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -33505,7 +33505,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -33558,7 +33558,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -33600,7 +33600,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -33789,7 +33789,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:158.41-158.54|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:157.41-157.54|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -33831,7 +33831,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:158.41-158.54|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:157.41-157.54|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -33873,7 +33873,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:158.41-158.54|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:157.41-157.54|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -34017,7 +34017,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -34072,7 +34072,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -34127,7 +34127,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -34254,7 +34254,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -34284,7 +34284,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -34362,7 +34362,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -34406,7 +34406,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -34459,7 +34459,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -34503,7 +34503,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -34558,7 +34558,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -34611,7 +34611,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -34655,7 +34655,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -34708,7 +34708,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -34752,7 +34752,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -34807,7 +34807,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -34862,7 +34862,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -34915,7 +34915,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -34982,7 +34982,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -36190,7 +36190,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
           },
           "port_directions": {
             "CLK": "input",
@@ -36218,7 +36218,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -37258,7 +37258,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -37288,7 +37288,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -37390,7 +37390,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -37445,7 +37445,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:83.170-83.229"
           },
           "port_directions": {
             "CE": "input",
@@ -37597,7 +37597,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
           },
           "port_directions": {
             "CLK": "input",
@@ -37625,7 +37625,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
           },
           "port_directions": {
             "CLK": "input",
@@ -37653,7 +37653,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:69.162-69.213"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:69.162-69.213"
           },
           "port_directions": {
             "CLK": "input",
@@ -37681,7 +37681,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:69.162-69.213"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:69.162-69.213"
           },
           "port_directions": {
             "CLK": "input",
@@ -37709,7 +37709,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:69.162-69.213"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:69.162-69.213"
           },
           "port_directions": {
             "CLK": "input",
@@ -37737,7 +37737,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
           },
           "port_directions": {
             "CLK": "input",
@@ -37765,7 +37765,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
           },
           "port_directions": {
             "CLK": "input",
@@ -37793,7 +37793,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:69.162-69.213"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:69.162-69.213"
           },
           "port_directions": {
             "CLK": "input",
@@ -37821,7 +37821,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
           },
           "port_directions": {
             "CLK": "input",
@@ -37849,7 +37849,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
           },
           "port_directions": {
             "CLK": "input",
@@ -37877,7 +37877,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
           },
           "port_directions": {
             "CLK": "input",
@@ -37930,7 +37930,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
           },
           "port_directions": {
             "CLK": "input",
@@ -37958,7 +37958,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
           },
           "port_directions": {
             "CLK": "input",
@@ -37986,7 +37986,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
           },
           "port_directions": {
             "CLK": "input",
@@ -38014,7 +38014,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
           },
           "port_directions": {
             "CLK": "input",
@@ -38042,7 +38042,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
           },
           "port_directions": {
             "CLK": "input",
@@ -38070,7 +38070,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
           },
           "port_directions": {
             "CLK": "input",
@@ -38098,7 +38098,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:180.5-293.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
+            "src": "project.v:176.5-289.8|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/cells_map_trellis.v:68.164-68.215"
           },
           "port_directions": {
             "CLK": "input",
@@ -38456,7 +38456,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:289.21-289.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:285.21-285.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -38498,7 +38498,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:289.21-289.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:285.21-285.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -38540,7 +38540,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:289.21-289.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:285.21-285.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -38582,7 +38582,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:289.21-289.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:285.21-285.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -38624,7 +38624,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:289.21-289.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:285.21-285.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -38666,7 +38666,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:289.21-289.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:285.21-285.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -38708,7 +38708,7 @@
           },
           "attributes": {
             "module_not_derived": "00000000000000000000000000000001",
-            "src": "project.v:289.21-289.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
+            "src": "project.v:285.21-285.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4"
           },
           "port_directions": {
             "A0": "input",
@@ -39608,7 +39608,7 @@
           "bits": [ 9, 11, 13, 17, 21, 19 ],
           "attributes": {
             "hdlname": "game_of_life cell_index",
-            "src": "project.v:42.13-42.23"
+            "src": "project.v:41.13-41.23"
           }
         },
         "game_of_life.cell_index_TRELLIS_FF_Q_1_DI": {
@@ -39650,7 +39650,7 @@
           "bits": [ 22 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:280.39-280.56|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:276.39-276.56|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.cell_index_TRELLIS_FF_Q_5_DI_CCU2C_S0_CIN_CCU2C_COUT_CIN": {
@@ -39658,7 +39658,7 @@
           "bits": [ 24 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:280.39-280.56|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:276.39-276.56|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.cell_index_TRELLIS_FF_Q_5_DI_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S0": {
@@ -39704,7 +39704,7 @@
           "bits": [ 23 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:280.39-280.56|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:276.39-276.56|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.cell_index_TRELLIS_FF_Q_5_DI_CCU2C_S0_S1": {
@@ -39726,7 +39726,7 @@
           "bits": [ 33, 35, 38 ],
           "attributes": {
             "hdlname": "game_of_life check",
-            "src": "project.v:45.12-45.17"
+            "src": "project.v:44.12-44.17"
           }
         },
         "game_of_life.check_TRELLIS_FF_Q_1_DI": {
@@ -39766,7 +39766,7 @@
           "bits": [ 77, 75, 61, 64, 68, 69, 80, 89, 86, 84, 55, 53, 48, 142, 136, 134, 130, 127, 122, 46, 44 ],
           "attributes": {
             "hdlname": "game_of_life counter",
-            "src": "project.v:41.16-41.23"
+            "src": "project.v:40.16-40.23"
           }
         },
         "game_of_life.counter_TRELLIS_FF_Q_10_DI": {
@@ -39794,7 +39794,7 @@
           "bits": [ 57 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.counter_TRELLIS_FF_Q_11_DI_LUT4_Z_D_CCU2C_S1_S0": {
@@ -39824,7 +39824,7 @@
           "bits": [ 66 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.counter_TRELLIS_FF_Q_12_DI_LUT4_Z_D_CCU2C_S0_COUT_CCU2C_CIN_COUT": {
@@ -39832,7 +39832,7 @@
           "bits": [ 70 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.counter_TRELLIS_FF_Q_12_DI_LUT4_Z_D_CCU2C_S0_COUT_CCU2C_CIN_S0": {
@@ -39894,7 +39894,7 @@
           "bits": [ 87 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.counter_TRELLIS_FF_Q_16_DI_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_S0": {
@@ -39956,7 +39956,7 @@
           "bits": [ 101 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:158.41-158.54|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:157.41-157.54|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.counter_TRELLIS_FF_Q_16_DI_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_S1_LUT4_Z_C_CCU2C_S1_CIN_CCU2C_COUT_S0": {
@@ -39976,7 +39976,7 @@
           "bits": [ 102 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:158.41-158.54|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:157.41-157.54|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.counter_TRELLIS_FF_Q_16_DI_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_S1_LUT4_Z_C_CCU2C_S1_COUT_CCU2C_CIN_COUT": {
@@ -39984,7 +39984,7 @@
           "bits": [ 105 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:158.41-158.54|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:157.41-157.54|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.counter_TRELLIS_FF_Q_16_DI_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_S1_LUT4_Z_C_CCU2C_S1_COUT_CCU2C_CIN_S0": {
@@ -40028,7 +40028,7 @@
           "bits": [ 56 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.counter_TRELLIS_FF_Q_16_DI_LUT4_Z_D_CCU2C_S1_S0": {
@@ -40102,7 +40102,7 @@
           "bits": [ 65 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.counter_TRELLIS_FF_Q_2_DI_LUT4_Z_C_CCU2C_S1_S0": {
@@ -40130,7 +40130,7 @@
           "bits": [ 125 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.counter_TRELLIS_FF_Q_3_DI_LUT4_Z_D_CCU2C_S0_S1": {
@@ -40166,7 +40166,7 @@
           "bits": [ 124 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.counter_TRELLIS_FF_Q_5_DI_LUT4_Z_D_CCU2C_S0_S1": {
@@ -40196,7 +40196,7 @@
           "bits": [ 132 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.counter_TRELLIS_FF_Q_6_DI_LUT4_Z_D_CCU2C_S1_S0": {
@@ -40238,7 +40238,7 @@
           "bits": [ 137 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.counter_TRELLIS_FF_Q_9_DI_LUT4_Z_D_CCU2C_S1_S0": {
@@ -40268,7 +40268,7 @@
           "bits": [ 145 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:287.30-287.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:283.30-283.45|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.counter_TRELLIS_FF_Q_DI_LUT4_Z_D_CCU2C_S0_S1": {
@@ -40614,7 +40614,7 @@
           "bits": [ 219 ],
           "attributes": {
             "hdlname": "game_of_life last_rc",
-            "src": "project.v:49.6-49.13"
+            "src": "project.v:48.6-48.13"
           }
         },
         "game_of_life.last_rc_LUT4_D_Z": {
@@ -40630,7 +40630,7 @@
           "bits": [ 5 ],
           "attributes": {
             "hdlname": "game_of_life led_drive",
-            "src": "project.v:32.9-32.18"
+            "src": "project.v:33.9-33.18"
           }
         },
         "game_of_life.led_drive_TRELLIS_FF_Q_CE": {
@@ -40938,7 +40938,7 @@
           "bits": [ 243, 252, 251, 253 ],
           "attributes": {
             "hdlname": "game_of_life neighbor_count",
-            "src": "project.v:44.15-44.29"
+            "src": "project.v:43.15-43.29"
           }
         },
         "game_of_life.neighbor_count_TRELLIS_FF_Q_1_DI": {
@@ -41012,7 +41012,7 @@
           "bits": [ 290 ],
           "attributes": {
             "hdlname": "game_of_life rc_sync1",
-            "src": "project.v:47.9-47.17"
+            "src": "project.v:46.9-46.17"
           }
         },
         "game_of_life.rc_sync2": {
@@ -41020,7 +41020,7 @@
           "bits": [ 218 ],
           "attributes": {
             "hdlname": "game_of_life rc_sync2",
-            "src": "project.v:48.9-48.17"
+            "src": "project.v:47.9-47.17"
           }
         },
         "game_of_life.rng": {
@@ -41028,7 +41028,7 @@
           "bits": [ 269, 270, 271, 297, 301, 302, 303, 295, 293, 294, 291, 292, 296, 298, 304, 300 ],
           "attributes": {
             "hdlname": "game_of_life rng",
-            "src": "project.v:38.13-38.16"
+            "src": "project.v:37.13-37.16"
           }
         },
         "game_of_life.rng_TRELLIS_FF_Q_2_DI": {
@@ -41111,7 +41111,7 @@
           "bits": [ 307 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:289.21-289.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:285.21-285.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.state_TRELLIS_FF_Q_4_DI_LUT4_Z_C_CCU2C_COUT_CIN": {
@@ -41119,7 +41119,7 @@
           "bits": [ 315 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:289.21-289.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:285.21-285.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.state_TRELLIS_FF_Q_4_DI_LUT4_Z_C_CCU2C_COUT_CIN_CCU2C_COUT_CIN": {
@@ -41127,7 +41127,7 @@
           "bits": [ 318 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:289.21-289.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:285.21-285.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.state_TRELLIS_FF_Q_4_DI_LUT4_Z_C_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN": {
@@ -41135,7 +41135,7 @@
           "bits": [ 321 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:289.21-289.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:285.21-285.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.state_TRELLIS_FF_Q_4_DI_LUT4_Z_C_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN": {
@@ -41143,7 +41143,7 @@
           "bits": [ 324 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:289.21-289.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:285.21-285.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.state_TRELLIS_FF_Q_4_DI_LUT4_Z_C_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN": {
@@ -41151,7 +41151,7 @@
           "bits": [ 327 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:289.21-289.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:285.21-285.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.state_TRELLIS_FF_Q_4_DI_LUT4_Z_C_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN": {
@@ -41159,7 +41159,7 @@
           "bits": [ 330 ],
           "attributes": {
             "abc9_carry": "00000000000000000000000000000001",
-            "src": "project.v:289.21-289.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
+            "src": "project.v:285.21-285.43|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4|C:\\Users\\Madhav\\OneDrive\\Documents\\oss-cad-suite\\bin\\../share/yosys/lattice\\ccu2c_sim.vh:9.9-9.13"
           }
         },
         "game_of_life.state_TRELLIS_FF_Q_4_DI_LUT4_Z_C_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S0": {
