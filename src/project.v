@@ -8,7 +8,7 @@
 `default_nettype none
 
 module tt_um_GOL #(
-    parameter [20:0] WAIT_CYCLES = 21'd800_000  // 100 ms at 8 MHz (~10 FPS)
+    parameter [20:0] WAIT_CYCLES = 21'd1_000_000  // 125 ms at 8 MHz (~8 FPS)
 ) (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
