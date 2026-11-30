@@ -39,7 +39,7 @@ module tt_um_GOL #(
 	reg [2:0] state;			// Allow there to be many states
 
     reg [20:0] counter;         // 21 bit (2 097 152 state) counter!
-	reg [05:0] cell_index;		// make a register to hold the cell that we are modifying's index
+	reg [07:0] cell_index;		// make a register to hold the cell that we are modifying's index
 
     reg [3:0] neighbor_count;   // Register to hold the amount of neighbors.
 	reg [2:0] check;			// Keeps track of how many neighbors we've checked
@@ -69,43 +69,43 @@ module tt_um_GOL #(
 
     localparam CYCLE_LEN = 4'd10;
 
-    reg [1:0] game_map          [63:0];     // 8x8 Game of Life grid
-    reg [1:0] game_map_history  [14:0];     // holds the game_map's history for last few areas [(2W-1 bits)*2 bits for color].
-    reg [1:0] row0              [07:0];     // holds the game_map's row zero.
+    reg [1:0] game_map          [255:0];    // 16x16 Game of Life grid
+    reg [1:0] game_map_history  [30:0];     // holds the game_map's history for last few areas [(2W-1 bits)*2 bits for color].
+    reg [1:0] row0              [15:0];     // holds the game_map's row zero.
     reg [1:0] neighbor_state;               // the neighbor's state
 
     integer i;
 
     // Calculate the index of a neighbor, wrapping X and Y independently
-    function [5:0] neighbor_index;
-        input [5:0] center;
+    function [7:0] neighbor_index;
+        input [7:0] center;
         input [2:0] n;
 
-        reg [2:0] ox;
-        reg [2:0] oy;
-        reg [2:0] nx;
-        reg [2:0] ny;
+        reg [3:0] ox;
+        reg [3:0] oy;
+        reg [3:0] nx;
+        reg [3:0] ny;
 
         begin
-            ox = center[2:0];		// Its really cool because these bits are effectively x8, so we'll do that later
-            oy = center[5:3];		// But the Y (right) bits are just normal!
+            ox = center[3:0];		// Its really cool because these bits are effectively x16, so we'll do that later
+            oy = center[7:4];		// But the Y (right) bits are just normal!
 
             nx = ox;
             ny = oy;
 
             // Takes in numbers 0~7 and then converts them to what they correspond to, shifting x/y as required
             case (n)
-                3'd0: begin nx = ox - 3'd1; ny = oy - 3'd1; end
-                3'd1: begin nx = ox;        ny = oy - 3'd1; end
-                3'd2: begin nx = ox + 3'd1; ny = oy - 3'd1; end
-                3'd3: begin nx = ox - 3'd1; ny = oy;        end
-                3'd4: begin nx = ox + 3'd1; ny = oy;        end
-                3'd5: begin nx = ox - 3'd1; ny = oy + 3'd1; end
-                3'd6: begin nx = ox;        ny = oy + 3'd1; end
-                3'd7: begin nx = ox + 3'd1; ny = oy + 3'd1; end
+                3'd0: begin nx = ox - 4'd1; ny = oy - 4'd1; end
+                3'd1: begin nx = ox;        ny = oy - 4'd1; end
+                3'd2: begin nx = ox + 4'd1; ny = oy - 4'd1; end
+                3'd3: begin nx = ox - 4'd1; ny = oy;        end
+                3'd4: begin nx = ox + 4'd1; ny = oy;        end
+                3'd5: begin nx = ox - 4'd1; ny = oy + 4'd1; end
+                3'd6: begin nx = ox;        ny = oy + 4'd1; end
+                3'd7: begin nx = ox + 4'd1; ny = oy + 4'd1; end
             endcase
 
-            neighbor_index = {ny, nx};      // Concentrate y/x back into the index, really cheap multiplication by 8 lol
+            neighbor_index = {ny, nx};      // Concentrate y/x back into the index, really cheap multiplication by 16 lol
         end
     endfunction
 
@@ -164,14 +164,13 @@ module tt_um_GOL #(
         end
     endfunction
 
-    reg [23:0] px_color;
+    reg  [23:0] px_color;
     wire [10:0] write_result = write_color(px_color, counter[8:4], counter[3:0]);
 
-    wire [1:0] init_random = (rng[2:0] < 3'd3) ? 2'b11 : 2'b0;
     wire [1:0] current_cell_state = game_map[cell_index];
 
-    wire [5:0] nbr_idx       = neighbor_index(cell_index, check);
-    wire [3:0] history_index = cell_index[3:0] - nbr_idx[3:0] - 4'd1;   // subtracts just fine thanks to how 4-bits wrap around!
+    wire [7:0] nbr_idx       = neighbor_index(cell_index, check);
+    wire [4:0] history_index = cell_index[4:0] - nbr_idx[4:0] - 5'd1;   // subtracts just fine thanks to how 5-bits wrap around!
 
     /*  Simple thing that's much easier to look at then just an assign
         with a bajillion in line statements. This just lookes at the game_map
@@ -187,8 +186,8 @@ module tt_um_GOL #(
             default: px_color = black;
         endcase
 
-        if (cell_index[5:3] == 3'd7 && nbr_idx[5:3] == 3'd0)        // If the cell's y is 7 and the neighbor that we are looking at is looping around back to the top.
-            neighbor_state = row0[nbr_idx[2:0]];                    // then its just from the row0 copy we are holding on to.
+        if (cell_index[7:4] == 4'd15 && nbr_idx[7:4] == 4'd0)        // If the cell's y is 15 and the neighbor that we are looking at is looping around back to the top.
+            neighbor_state = row0[nbr_idx[3:0]];                    // then its just from the row0 copy we are holding on to.
         else if (nbr_idx < cell_index)                                  // if the neighbor we're looking at has already been modified
             neighbor_state = game_map_history[history_index];           // then extract the pair from the game map history
         else
@@ -208,13 +207,13 @@ module tt_um_GOL #(
         if (!rst_n) begin
             rng            <= 16'h0A0A;
             counter        <= 21'd0;
+            cell_index     <= 8'd0;
+            neighbor_count <= 4'd0;
             check          <= 3'd0;
             led_drive      <= 1'b0;
             rc_sync1       <= 1'b0;
             rc_sync2       <= 1'b0;
             last_rc        <= 1'b0;
-            cell_index     <= 6'd0;
-            neighbor_count <= 4'd0;
             
             // The only way to get out of the SRST state is to have a rising edge of the RC delay circuit.
             state          <= SRST;
@@ -222,17 +221,17 @@ module tt_um_GOL #(
         /* Start initialization on synchronized rising edge of RC delay */
         else if (!last_rc && rc_sync2) begin
             state      <= SINIT;
-            cell_index <= 6'd0;
+            cell_index <= 8'd0;
         end
         else begin
             if (state == SINIT) begin
-                game_map[cell_index] <= init_random;
+                game_map[cell_index] <= (rng[2:0] < 3'd3) ? 2'b11 : 2'b0;
 
-                if (cell_index == 6'd63) begin
-                    cell_index <= 6'd0;
+                if (cell_index == 8'd255) begin
+                    cell_index <= 8'd0;
                     state      <= SRUN;
                 end else begin
-                    cell_index <= cell_index + 6'd1;
+                    cell_index <= cell_index + 8'd1;
                 end
 
             end else if (state == SRUN) begin
@@ -252,11 +251,11 @@ module tt_um_GOL #(
 
             end else if (state == SDECIDE) begin
                 game_map_history[0] <= current_cell_state;
-                for (i = 1; i < 15; i = i + 1)
+                for (i = 1; i < 31; i = i + 1)
                     game_map_history[i] <= game_map_history[i - 1];
 
-                if (cell_index[5:3] == 3'b0)
-                    row0[cell_index[2:0]] <= current_cell_state;
+                if (cell_index[7:4] == 4'b0)
+                    row0[cell_index[3:0]] <= current_cell_state;
 
                 if (current_cell_state != 2'b0) begin
                     if (neighbor_count == 4'd2)
@@ -272,11 +271,11 @@ module tt_um_GOL #(
                         game_map[cell_index] <= 2'b00;
                 end
 
-                if (cell_index == 6'd63) begin
-                    cell_index <= 6'd0;
+                if (cell_index == 8'd255) begin
+                    cell_index <= 8'd0;
                     state      <= SCOPY;
                 end else begin
-                    cell_index <= cell_index + 6'd1;
+                    cell_index <= cell_index + 8'd1;
                     state      <= SRUN;
                 end
 
@@ -296,14 +295,14 @@ module tt_um_GOL #(
 
                 if (counter[8:4] == 5'd23 && write_result[10]) begin
                     // If the next bit of the color string is the 25th (remember 0 is 1)
-                    if (cell_index == 6'd63) begin
-                        // If its also the 64th LED, then go onto reset
-                        cell_index <= 6'd0;
+                    if (cell_index == 8'd255) begin
+                        // If its also the 256th LED, then go onto LED reset
+                        cell_index <= 8'd0;
                         counter    <= 21'd0;
                         state      <= SWAIT;
                     end else begin
                         // otherwise go to the next led!
-                        cell_index <= cell_index + 6'd1;
+                        cell_index <= cell_index + 8'd1;
                         state      <= SCOPY;
                     end
                 end
