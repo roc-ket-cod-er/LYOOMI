@@ -78,6 +78,7 @@ module tt_um_GOL #(
 
     reg [7:0] alive_count;                  // counts the amount alive
     reg [7:0] last_alive_count;             // counts the amount alive last time
+    reg [7:0] last2_alive_count;            // counts the amount alive last to last time
     reg [4:0] stagnant_counter;             // counts the frames for which no movement
 
     integer i;
@@ -216,6 +217,8 @@ module tt_um_GOL #(
             cell_index          <= 8'd0;
             alive_count         <= 8'd0;
             last_alive_count    <= 8'd0;
+            last2_alive_count   <= 8'd0;
+            stagnant_counter    <= 5'd0;
             neighbor_count      <= 4'd0;
             check               <= 3'd0;
             led_drive           <= 1'b0;
@@ -235,10 +238,12 @@ module tt_um_GOL #(
                 game_map[cell_index] <= (rng[2:0] < 3'd3) ? 2'b11 : 2'b0;
 
                 if (cell_index == 8'd255) begin
-                    cell_index      <= 8'd0;
-                    check          <= 3'd0;
-                    neighbor_count <= 4'd0;
-                    state          <= SCHECK;
+                    cell_index          <= 8'd0;
+                    check               <= 3'd0;
+                    neighbor_count      <= 4'd0;
+                    stagnant_counter    <= 5'd0;
+                    alive_count         <= 8'd0;
+                    state               <= SCHECK;
                 end else begin
                     cell_index <= cell_index + 8'd1;
                 end
@@ -307,9 +312,12 @@ module tt_um_GOL #(
                         cell_index <= 8'd0;
                         counter    <= 21'd0;
                         state      <= SWAIT;
+                        
+                        alive_count <= 8'd0;
                         last_alive_count <= alive_count;
+                        last2_alive_count <= last_alive_count;
 
-                        if (alive_count == last_alive_count) begin
+                        if (alive_count == last_alive_count || alive_count == last2_alive_count) begin
                             stagnant_counter <= stagnant_counter + 1;
                             if (stagnant_counter == 5'd31)
                                 state <= SINIT;
@@ -318,7 +326,6 @@ module tt_um_GOL #(
                         // otherwise go to the next led!
                         cell_index <= cell_index + 8'd1;
                         counter              <= 21'd0;
-                        state                <= SWRITE;
                     end
                 end
 
