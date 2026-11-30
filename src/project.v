@@ -203,7 +203,7 @@ module tt_um_GOL #(
             neighbor_count <= 4'd0;
             
             // The only way to get out of the SRST state is to have a rising edge of the RC delay circuit.
-            state          <= SRST;     
+            state          <= SRST;
         end
         /* Start initialization on synchronized rising edge of RC delay */
         else if (!last_rc && rc_sync2) begin
