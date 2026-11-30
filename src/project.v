@@ -7,6 +7,8 @@
 
 `default_nettype none
 
+
+/* code takes 8.85ms to render/output, waits for 125ms */
 module tt_um_GOL #(
     parameter [20:0] WAIT_CYCLES = 21'd1_000_000  // 125 ms at 8 MHz (~8 FPS)
 ) (
