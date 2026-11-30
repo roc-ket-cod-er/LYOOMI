@@ -74,10 +74,16 @@ module tb;
         begin
             for (py = 0; py < 8; py = py + 1) begin
                 for (px = 0; px < 8; px = px + 1) begin
-                    if (dut.game_map[px + py*8])
-                        $write("#");
-                    else
+                    if (dut.game_map[px + py*8] === 2'b10)
+                        $write("G");
+                    else if (dut.game_map[px + py*8] === 2'b01)
+                        $write("R");
+                    else if (dut.game_map[px + py*8] === 2'b11)
+                        $write("B");
+                    else if (dut.game_map[px + py*8] === 2'b00)
                         $write(".");
+                    else
+                        $write("X");
                 end
                 $display("");
             end
