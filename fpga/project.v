@@ -8,7 +8,7 @@
 `default_nettype none
 
 module tt_um_GOL #(
-    parameter [20:0] WAIT_CYCLES = 21'd1_200_000  // ~150 ms at 8 MHz (~6.7 FPS)
+    parameter [20:0] WAIT_CYCLES = 21'd800_000  // 100 ms at 8 MHz (~10 FPS)
 ) (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
@@ -171,7 +171,7 @@ module tt_um_GOL #(
     wire [1:0] current_cell_state = game_map[cell_index];
 
     wire [5:0] nbr_idx       = neighbor_index(cell_index, check);
-    wire [3:0] history_index = cell_index[3:0] - nbr_idx[3:0] - 4'd1;
+    wire [3:0] history_index = cell_index[3:0] - nbr_idx[3:0] - 4'd1;   // subtracts just fine thanks to how 4-bits wrap around!
 
     /*  Simple thing that's much easier to look at then just an assign
         with a bajillion in line statements. This just lookes at the game_map
