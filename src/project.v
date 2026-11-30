@@ -161,11 +161,16 @@ module tt_um_GOL #(
         end
     endfunction
 
-    wire [10:0] write_result;
-
     reg [23:0] px_color;
 
+    wire [10:0] write_result;
     assign write_result = write_color(px_color, counter[8:4], counter[3:0]);
+
+    /*  Simple thing that's much easier to look at then just an assign
+        with a bajillion in line statements. This just lookes at the game_map
+        at the said index and then makes px_color into a color depending upon
+        the value, which is used in the assign statement above for writing.
+    */
 
     always @(*) begin
         case (game_map[cell_index])
