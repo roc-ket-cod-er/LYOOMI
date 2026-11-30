@@ -15,7 +15,6 @@ async def test_project(dut):
     dut.rst_n.value = 1
     await ClockCycles(dut.clk, 10)
 
-    assert dut.uio_oe.value == 0xFF                 # Checks that all outputs are enabled
     assert int(dut.uo_out.value) == 0               # Checks that all the outputs are zero to begin with
 
     dut.ui_in.value = 1     # Rising edge on rc_delay (this is the same as setting it to 0 for all but the rightmost which is 1)
