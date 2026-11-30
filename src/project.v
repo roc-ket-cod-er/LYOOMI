@@ -21,19 +21,20 @@ module tt_um_GOL #(
     input  wire       clk,      // clock
     input  wire       rst_n     // reset_n - low to reset
 );
-    // Enable all IOs as inputs
-    assign uio_oe = 8'h0;
+    // Enable all IOs as inputs.
+    assign uio_oe  = 8'd0;
+    assign uio_out = 8'd0;
 
     // List all unused inputs to prevent warnings
     wire _unused = &{ena, ui_in[7:1], uio_in, 1'b0};
-
-    assign uo_out[7:1] = 7'd0;
-    assign uo_out      = 8'd0;
 
     wire rc_delay;
     reg led_drive;
 
     assign rc_delay = ui_in[0];
+
+    // drive outputs
+    assign uo_out[7:1] = 7'd0;
     assign uo_out[0] = led_drive;
 
 	/* Make registers */
