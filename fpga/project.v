@@ -7,8 +7,10 @@
 
 `default_nettype none
 
+
+/* code takes 8.85ms to render/output, waits for 125ms */
 module tt_um_GOL #(
-    parameter [20:0] WAIT_CYCLES = 21'd1_000_000  // 125 ms at 8 MHz (~8 FPS)
+    parameter [20:0] WAIT_CYCLES = 21'd1_000_000  // 125 ms at 8 MHz (~7.5 FPS)
 ) (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
@@ -19,14 +21,13 @@ module tt_um_GOL #(
     input  wire       clk,      // clock
     input  wire       rst_n     // reset_n - low to reset
 );
-    // Enable all IOs as outputs
-    assign uio_oe = 8'hFF;
+    // Enable all IOs as inputs
+    assign uio_oe = 8'h0;
 
     // List all unused inputs to prevent warnings
-    wire _unused = &{ena, ui_in[7:1], uio_in, 1'b0};
+    wire _unused = &{ena, ui_in[7:1], uio_in, uio_out, 1'b0};
 
     assign uo_out[7:1] = 7'd0;
-    assign uio_out[7:0] = 8'd0;
 
     wire rc_delay;
     reg led_drive;
@@ -53,14 +54,11 @@ module tt_um_GOL #(
     /* 3 X 4 */
     /* 5 6 7 */
 
-    localparam SRST    = 3'b000;
-    localparam SINIT   = 3'b001;
-    localparam SRUN    = 3'b010;
-    localparam SCOPY   = 3'b011;
-    localparam SCHECK  = 3'b100;
-    localparam SDECIDE = 3'b101;
-    localparam SWRITE  = 3'b110;
-    localparam SWAIT   = 3'b111;
+    localparam SINIT   = 3'b000;
+    localparam SCHECK  = 3'b001;
+    localparam SDECIDE = 3'b010;
+    localparam SWRITE  = 3'b011;
+    localparam SWAIT   = 3'b100;
 
     localparam green    = 24'h480826;   // Seafoam Teal     (G:48, R:08, B:26)
     localparam blue     = 24'h2A0C4E;   // Electric Cyan    (G:2A, R:0C, B:4E)
@@ -214,9 +212,6 @@ module tt_um_GOL #(
             rc_sync1       <= 1'b0;
             rc_sync2       <= 1'b0;
             last_rc        <= 1'b0;
-            
-            // The only way to get out of the SRST state is to have a rising edge of the RC delay circuit.
-            state          <= SRST;
         end
         /* Start initialization on synchronized rising edge of RC delay */
         else if (!last_rc && rc_sync2) begin
@@ -228,16 +223,13 @@ module tt_um_GOL #(
                 game_map[cell_index] <= (rng[2:0] < 3'd3) ? 2'b11 : 2'b0;
 
                 if (cell_index == 8'd255) begin
-                    cell_index <= 8'd0;
-                    state      <= SRUN;
+                    cell_index      <= 8'd0;
+                    check          <= 3'd0;
+                    neighbor_count <= 4'd0;
+                    state          <= SCHECK;
                 end else begin
                     cell_index <= cell_index + 8'd1;
                 end
-
-            end else if (state == SRUN) begin
-                check          <= 3'd0;
-                neighbor_count <= 4'd0;
-                state          <= SCHECK;
 
             end else if (state == SCHECK) begin
                 if (neighbor_state != 2'b0)
@@ -273,16 +265,14 @@ module tt_um_GOL #(
 
                 if (cell_index == 8'd255) begin
                     cell_index <= 8'd0;
-                    state      <= SCOPY;
+                    counter              <= 21'd0;
+                    state                <= SWRITE;
                 end else begin
                     cell_index <= cell_index + 8'd1;
-                    state      <= SRUN;
+                    check          <= 3'd0;
+                    neighbor_count <= 4'd0;
+                    state          <= SCHECK;
                 end
-
-            end else if (state == SCOPY) begin
-                // game_map[cell_index] <= modi_map[cell_index];
-                counter              <= 21'd0;
-                state                <= SWRITE;
 
             end else if (state == SWRITE) begin
                 // counter will always equal 21'd0 on the first loop.
@@ -303,7 +293,8 @@ module tt_um_GOL #(
                     end else begin
                         // otherwise go to the next led!
                         cell_index <= cell_index + 8'd1;
-                        state      <= SCOPY;
+                        counter              <= 21'd0;
+                        state                <= SWRITE;
                     end
                 end
 
@@ -311,8 +302,11 @@ module tt_um_GOL #(
                 led_drive <= 1'b0;
                 counter   <= counter + 21'd1;
 
-                if (counter >= WAIT_CYCLES)
-                    state <= SRUN;
+                if (counter >= WAIT_CYCLES) begin
+                    check          <= 3'd0;
+                    neighbor_count <= 4'd0;
+                    state          <= SCHECK;
+                end
             end
         end
     end
