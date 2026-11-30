@@ -75,8 +75,11 @@ module tt_um_GOL #(
 
     // holds the game_map's row zero.
     reg [1:0] row0 [7:0];
-    // holds the game_map's history for last few areas (2W-1 bits).
-    reg [1:0] game_map_history [14:0];
+    // holds the game_map's history for last few areas [(2W-1 bits)*2 bits for color].
+    reg game_map_history [29:0];
+
+    // the neighbor's state
+    reg [1:0] neighbor_state;
 
     // Calculate the index of a neighbor, wrapping X and Y independently
     function [5:0] neighbor_index;
@@ -177,6 +180,9 @@ module tt_um_GOL #(
     wire [1:0] current_cell_state;
     assign current_cell_state = game_map[cell_index];
 
+    wire [5:0] nbr_idx       = neighbor_index(cell_index, check);
+    wire [3:0] history_index = cell_index[3:0] - 
+
     /*  Simple thing that's much easier to look at then just an assign
         with a bajillion in line statements. This just lookes at the game_map
         at the said index and then makes px_color into a color depending upon
@@ -190,6 +196,8 @@ module tt_um_GOL #(
             2'b11 : px_color = blue;
             default: px_color = black;
         endcase
+
+
     end
 
     /* Main Clock Loop */
@@ -248,7 +256,7 @@ module tt_um_GOL #(
                 end
 
             end else if (state == SDECIDE) begin
-                game_map_history <= {game_map_history[13:0], current_cell_state};
+                game_map_history <= {game_map_history[27:0], current_cell_state};
 
                 if (cell_index[5:3] == 3'b0) begin
                     row0[cell_index[2:0]] <= current_cell_state;
