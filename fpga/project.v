@@ -21,18 +21,20 @@ module tt_um_GOL #(
     input  wire       clk,      // clock
     input  wire       rst_n     // reset_n - low to reset
 );
-    // Enable all IOs as inputs
-    assign uio_oe = 8'h0;
+    // Enable all IOs as inputs.
+    assign uio_oe  = 8'd0;
+    assign uio_out = 8'd0;
 
     // List all unused inputs to prevent warnings
-    wire _unused = &{ena, ui_in[7:1], uio_in, uio_out, 1'b0};
-
-    assign uo_out[7:1] = 7'd0;
+    wire _unused = &{ena, ui_in[7:1], uio_in, 1'b0};
 
     wire rc_delay;
     reg led_drive;
 
     assign rc_delay = ui_in[0];
+
+    // drive outputs
+    assign uo_out[7:1] = 7'd0;
     assign uo_out[0] = led_drive;
 
 	/* Make registers */
@@ -73,6 +75,11 @@ module tt_um_GOL #(
     reg [1:0] game_map_history  [30:0];     // holds the game_map's history for last few areas [(2W-1 bits)*2 bits for color].
     reg [1:0] row0              [15:0];     // holds the game_map's row zero.
     reg [1:0] neighbor_state;               // the neighbor's state
+
+    reg [7:0] alive_count;                  // counts the amount alive
+    reg [7:0] last_alive_count;             // counts the amount alive last time
+    reg [7:0] last2_alive_count;            // counts the amount alive last to last time
+    reg [4:0] stagnant_counter;             // counts the frames for which no movement
 
     integer i;
 
@@ -205,15 +212,19 @@ module tt_um_GOL #(
 
         /* Synchronous Reset */
         if (!rst_n) begin
-            rng            <= 16'h0A0A;
-            counter        <= 21'd0;
-            cell_index     <= 8'd0;
-            neighbor_count <= 4'd0;
-            check          <= 3'd0;
-            led_drive      <= 1'b0;
-            rc_sync1       <= 1'b0;
-            rc_sync2       <= 1'b0;
-            last_rc        <= 1'b0;
+            rng                 <= 16'h0A0A;
+            counter             <= 21'd0;
+            cell_index          <= 8'd0;
+            alive_count         <= 8'd0;
+            last_alive_count    <= 8'd0;
+            last2_alive_count   <= 8'd0;
+            stagnant_counter    <= 5'd0;
+            neighbor_count      <= 4'd0;
+            check               <= 3'd0;
+            led_drive           <= 1'b0;
+            rc_sync1            <= 1'b0;
+            rc_sync2            <= 1'b0;
+            last_rc             <= 1'b0;
 
             state <= SIDLE;
         end
@@ -227,10 +238,12 @@ module tt_um_GOL #(
                 game_map[cell_index] <= (rng[2:0] < 3'd3) ? 2'b11 : 2'b0;
 
                 if (cell_index == 8'd255) begin
-                    cell_index      <= 8'd0;
-                    check          <= 3'd0;
-                    neighbor_count <= 4'd0;
-                    state          <= SCHECK;
+                    cell_index          <= 8'd0;
+                    check               <= 3'd0;
+                    neighbor_count      <= 4'd0;
+                    stagnant_counter    <= 5'd0;
+                    alive_count         <= 8'd0;
+                    state               <= SCHECK;
                 end else begin
                     cell_index <= cell_index + 8'd1;
                 end
@@ -254,17 +267,22 @@ module tt_um_GOL #(
                     row0[cell_index[3:0]] <= current_cell_state;
 
                 if (current_cell_state != 2'b0) begin
-                    if (neighbor_count == 4'd2)
+                    if (neighbor_count == 4'd2) begin
                         game_map[cell_index] <= 2'b10;      // make it green if there are two neighbors
-                    else if (neighbor_count == 4'd3)
+                        alive_count <= alive_count + 1;
+                    end else if (neighbor_count == 4'd3) begin
                         game_map[cell_index] <= 2'b01;      // make it red if there are three neighbors (i think its more likely to die)
-                    else
+                        alive_count <= alive_count + 1;
+                    end else begin
                         game_map[cell_index] <= 2'b00;
+                    end
                 end else begin
-                    if (neighbor_count == 4'd3)
+                    if (neighbor_count == 4'd3) begin
                         game_map[cell_index] <= 2'b11;      // make it blue if it just got revived
-                    else
+                        alive_count <= alive_count + 1;
+                    end else begin
                         game_map[cell_index] <= 2'b00;
+                    end
                 end
 
                 if (cell_index == 8'd255) begin
@@ -291,14 +309,28 @@ module tt_um_GOL #(
                     // If the next bit of the color string is the 25th (remember 0 is 1)
                     if (cell_index == 8'd255) begin
                         // If its also the 256th LED, then go onto LED reset
-                        cell_index <= 8'd0;
-                        counter    <= 21'd0;
-                        state      <= SWAIT;
+                        cell_index        <= 8'd0;
+                        counter           <= 21'd0;
+                        alive_count       <= 8'd0;
+                        last_alive_count  <= alive_count;
+                        last2_alive_count <= last_alive_count;
+
+                        if (alive_count == last_alive_count || alive_count == last2_alive_count) begin
+                            if (stagnant_counter == 5'd31) begin
+                                stagnant_counter <= 5'd0;
+                                state            <= SINIT;
+                            end else begin
+                                stagnant_counter <= stagnant_counter + 5'd1;
+                                state            <= SWAIT;
+                            end
+                        end else begin
+                            stagnant_counter <= 5'd0;
+                            state            <= SWAIT;
+                        end
                     end else begin
                         // otherwise go to the next led!
                         cell_index <= cell_index + 8'd1;
-                        counter              <= 21'd0;
-                        state                <= SWRITE;
+                        counter    <= 21'd0;
                     end
                 end
 
