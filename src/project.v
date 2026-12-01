@@ -309,23 +309,28 @@ module tt_um_GOL #(
                     // If the next bit of the color string is the 25th (remember 0 is 1)
                     if (cell_index == 8'd255) begin
                         // If its also the 256th LED, then go onto LED reset
-                        cell_index <= 8'd0;
-                        counter    <= 21'd0;
-                        state      <= SWAIT;
-                        
-                        alive_count <= 8'd0;
-                        last_alive_count <= alive_count;
+                        cell_index        <= 8'd0;
+                        counter           <= 21'd0;
+                        alive_count       <= 8'd0;
+                        last_alive_count  <= alive_count;
                         last2_alive_count <= last_alive_count;
 
                         if (alive_count == last_alive_count || alive_count == last2_alive_count) begin
-                            stagnant_counter <= stagnant_counter + 1;
-                            if (stagnant_counter == 5'd31)
-                                state <= SINIT;
+                            if (stagnant_counter == 5'd31) begin
+                                stagnant_counter <= 5'd0;
+                                state            <= SINIT;
+                            end else begin
+                                stagnant_counter <= stagnant_counter + 5'd1;
+                                state            <= SWAIT;
+                            end
+                        end else begin
+                            stagnant_counter <= 5'd0;
+                            state            <= SWAIT;
                         end
                     end else begin
                         // otherwise go to the next led!
                         cell_index <= cell_index + 8'd1;
-                        counter              <= 21'd0;
+                        counter    <= 21'd0;
                     end
                 end
 
