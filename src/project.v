@@ -316,10 +316,6 @@ module tt_um_GOL #(
                         // If its also the 256th LED, then go onto LED reset
                         cell_index        <= 8'd0;
                         counter           <= 21'd0;
-                        alive_count       <= 8'd0;
-                        last_alive_count  <= alive_count;
-                        last2_alive_count <= last_alive_count;
-
                         state <= SRAW;
                     end else begin
                         // otherwise go to the next led!
@@ -329,6 +325,10 @@ module tt_um_GOL #(
                 end
 
             end else if (state == SRAW) begin
+                alive_count       <= 8'd0;
+                last_alive_count  <= alive_count;
+                last2_alive_count <= last_alive_count;
+                
                 if (alive_count == last_alive_count || alive_count == last2_alive_count) begin
                     if (stagnant_counter == 5'd31) begin
                         state <= SWAIT;
