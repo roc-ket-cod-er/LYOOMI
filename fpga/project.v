@@ -318,7 +318,7 @@ module tt_um_GOL #(
                         if (alive_count == last_alive_count || alive_count == last2_alive_count) begin
                             if (stagnant_counter == 5'd31) begin
                                 stagnant_counter <= 5'd0;
-                                state            <= SINIT;
+                                state            <= SWAIT;
                             end else begin
                                 stagnant_counter <= stagnant_counter + 5'd1;
                                 state            <= SWAIT;
