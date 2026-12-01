@@ -51,6 +51,8 @@ module tt_um_GOL #(
     reg rc_sync2;               // syncronization register
 	reg last_rc;				// hold the last rc state
 
+    reg started;
+
     // The neighbor map looks like this:
     /* 0 1 2 */
     /* 3 X 4 */
@@ -225,13 +227,15 @@ module tt_um_GOL #(
             rc_sync1            <= 1'b0;
             rc_sync2            <= 1'b0;
             last_rc             <= 1'b0;
+            started             <= 1'b0;
 
             state <= SIDLE;
         end
         /* Start initialization on synchronized rising edge of RC delay */
-        else if (!last_rc && rc_sync2) begin
+        else if (!last_rc && rc_sync2 && !started) begin
             state      <= SINIT;
             cell_index <= 8'd0;
+            started    <= 1'b1;
         end
         else begin
             if (state == SINIT) begin
@@ -317,8 +321,7 @@ module tt_um_GOL #(
 
                         if (alive_count == last_alive_count || alive_count == last2_alive_count) begin
                             if (stagnant_counter == 5'd31) begin
-                                stagnant_counter <= 5'd0;
-                                state            <= SWAIT;
+                                state <= SWAIT;
                             end else begin
                                 stagnant_counter <= stagnant_counter + 5'd1;
                                 state            <= SWAIT;
