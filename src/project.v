@@ -63,6 +63,7 @@ module tt_um_GOL #(
     localparam SDECIDE = 3'b010;
     localparam SWRITE  = 3'b011;
     localparam SWAIT   = 3'b100;
+    localparam SRAW    = 3'b101;    // reset after write
 
     localparam SIDLE   = 3'b111;
 
@@ -315,26 +316,29 @@ module tt_um_GOL #(
                         // If its also the 256th LED, then go onto LED reset
                         cell_index        <= 8'd0;
                         counter           <= 21'd0;
-                        alive_count       <= 8'd0;
-                        last_alive_count  <= alive_count;
-                        last2_alive_count <= last_alive_count;
-
-                        if (alive_count == last_alive_count || alive_count == last2_alive_count) begin
-                            if (stagnant_counter == 5'd31) begin
-                                state <= SWAIT;
-                            end else begin
-                                stagnant_counter <= stagnant_counter + 5'd1;
-                                state            <= SWAIT;
-                            end
-                        end else begin
-                            stagnant_counter <= 5'd0;
-                            state            <= SWAIT;
-                        end
+                        state <= SRAW;
                     end else begin
                         // otherwise go to the next led!
                         cell_index <= cell_index + 8'd1;
                         counter    <= 21'd0;
                     end
+                end
+
+            end else if (state == SRAW) begin
+                alive_count       <= 8'd0;
+                last_alive_count  <= alive_count;
+                last2_alive_count <= last_alive_count;
+                
+                if (alive_count == last_alive_count || alive_count == last2_alive_count) begin
+                    if (stagnant_counter == 5'd31) begin
+                        state <= SWAIT;
+                    end else begin
+                        stagnant_counter <= stagnant_counter + 5'd1;
+                        state            <= SWAIT;
+                    end
+                end else begin
+                    stagnant_counter <= 5'd0;
+                    state            <= SWAIT;
                 end
 
             end else if (state == SWAIT) begin
