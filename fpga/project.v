@@ -342,6 +342,8 @@ module tt_um_GOL #(
                     check          <= 3'd0;
                     neighbor_count <= 4'd0;
                     state          <= SCHECK;
+                    if (stagnant_counter == 5'd31)
+                        state <= SINIT;
                 end
             end
         end
