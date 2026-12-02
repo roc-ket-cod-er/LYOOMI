@@ -330,8 +330,12 @@ module tt_um_GOL #(
                 last2_alive_count <= last_alive_count;
                 
                 if (alive_count == last_alive_count || alive_count == last2_alive_count) begin
-                    stagnant_counter <= stagnant_counter + 5'd1;
-                    state            <= SWAIT;
+                    if (stagnant_counter == 5'd31) begin
+                        state <= SWAIT;
+                    end else begin
+                        stagnant_counter <= stagnant_counter + 5'd1;
+                        state            <= SWAIT;
+                    end
                 end else begin
                     stagnant_counter <= 5'd0;
                     state            <= SWAIT;
