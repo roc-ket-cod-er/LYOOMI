@@ -10,7 +10,7 @@
 
 /* code takes 8.74ms to render/output, waits for 125ms */
 module tt_um_GOL #(
-    parameter [20:0] WAIT_CYCLES = 21'd1_000_000  // 125 ms at 8 MHz (~7.5 FPS)
+    parameter [23:0] WAIT_CYCLES = 24'd1_000_000  // 125 ms at 8 MHz (~7.5 FPS)
 ) (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
@@ -27,6 +27,12 @@ module tt_um_GOL #(
 
     // List all unused inputs to prevent warnings
     wire _unused = &{ena, ui_in[7:2], uio_in, 1'b0};
+
+    /* Input map:
+    [0]     : RC Delay
+    [1]     : play/pause (play is high)
+    [2:3]   : brightness of LEDs
+    */ 
 
     wire rc_delay   = ui_in[0];
     wire play_raw   = ui_in[1];
@@ -75,15 +81,15 @@ module tt_um_GOL #(
 
     localparam SIDLE   = 3'b111;
 
-    localparam green_s  = 24'h480826;   // Seafoam Teal     (G:48, R:08, B:26)
+    /* localparam green_s  = 24'h480826;   // Seafoam Teal     (G:48, R:08, B:26)
     localparam blue_s   = 24'h2A0C4E;   // Electric Cyan    (G:2A, R:0C, B:4E)
-    localparam red_s    = 24'h0C2A52;   // Vivid Indigo     (G:0C, R:2A, B:52)
+    localparam red_s    = 24'h0C2A52;   // Vivid Indigo     (G:0C, R:2A, B:52) */
 
     // brighter versions
-    localparam green = 24'hA80028; // Bright Mint Emerald  (G:A8, R:00, B:28)
-    localparam blue  = 24'h3800D8; // Electric Sky Blue    (G:38, R:00, B:D8)
-    localparam red   = 24'h00A8B4; // Electric Purple      (G:00, R:A8, B:B4)
-    localparam black = 24'h000000; // Off
+    localparam raw_green = 24'hA80028;  // Bright Mint Emerald  (G:A8, R:00, B:28)
+    localparam raw_blue  = 24'h3800D8;  // Electric Sky Blue    (G:38, R:00, B:D8)
+    localparam raw_red   = 24'h00A8B4;  // Electric Purple      (G:00, R:A8, B:B4)
+    localparam black     = 24'h000000;  // Off
 
     localparam CYCLE_LEN = 4'd10;
 
@@ -186,6 +192,25 @@ module tt_um_GOL #(
             write_color = {write_bit(color[5'd23 - bit_id], bit_timer), bit_id};
         end
     endfunction
+
+    // dims colors
+    wire [23:0] green = {
+        raw_green[23:16] >> brightness,
+        raw_green[15:8] >> brightness,
+        raw_green[7:0] >> brightness
+    };
+
+    wire [23:0] red = {
+        raw_red[23:16] >> brightness,
+        raw_red[15:8] >> brightness,
+        raw_red[7:0] >> brightness
+    };
+
+    wire [23:0] blue = {
+        raw_blue[23:16] >> brightness,
+        raw_blue[15:8] >> brightness,
+        raw_blue[7:0] >> brightness
+    };
 
     reg  [23:0] px_color;
     wire [10:0] write_result = write_color(px_color, counter[8:4], counter[3:0]);
