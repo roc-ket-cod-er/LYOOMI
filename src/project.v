@@ -8,7 +8,7 @@
 `default_nettype none
 
 
-/* code takes 8.85ms to render/output, waits for 125ms */
+/* code takes 8.74ms to render/output, waits for 125ms */
 module tt_um_GOL #(
     parameter [20:0] WAIT_CYCLES = 21'd1_000_000  // 125 ms at 8 MHz (~7.5 FPS)
 ) (
@@ -274,17 +274,17 @@ module tt_um_GOL #(
                 if (current_cell_state != 2'b0) begin
                     if (neighbor_count == 4'd2) begin
                         game_map[cell_index] <= 2'b10;      // make it green if there are two neighbors
-                        alive_count <= alive_count + 1;
+                        alive_count <= alive_count + 8'd1;
                     end else if (neighbor_count == 4'd3) begin
                         game_map[cell_index] <= 2'b01;      // make it red if there are three neighbors (i think its more likely to die)
-                        alive_count <= alive_count + 1;
+                        alive_count <= alive_count + 8'd1;
                     end else begin
                         game_map[cell_index] <= 2'b00;
                     end
                 end else begin
                     if (neighbor_count == 4'd3) begin
                         game_map[cell_index] <= 2'b11;      // make it blue if it just got revived
-                        alive_count <= alive_count + 1;
+                        alive_count <= alive_count + 8'd1;
                     end else begin
                         game_map[cell_index] <= 2'b00;
                     end
@@ -330,12 +330,8 @@ module tt_um_GOL #(
                 last2_alive_count <= last_alive_count;
                 
                 if (alive_count == last_alive_count || alive_count == last2_alive_count) begin
-                    if (stagnant_counter == 5'd31) begin
-                        state <= SWAIT;
-                    end else begin
-                        stagnant_counter <= stagnant_counter + 5'd1;
-                        state            <= SWAIT;
-                    end
+                    stagnant_counter <= stagnant_counter + 5'd1;
+                    state            <= SWAIT;
                 end else begin
                     stagnant_counter <= 5'd0;
                     state            <= SWAIT;
