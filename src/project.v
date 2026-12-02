@@ -82,7 +82,7 @@ module tt_um_GOL #(
     localparam SWRITE  = 3'b011;
     localparam SWAIT   = 3'b100;
     localparam SRAW    = 3'b101;    // reset after write
-//  localparam xx      = 3'b110;
+    localparam SDIM    = 3'b110;
     localparam SIDLE   = 3'b111;
 
     /* localparam green_s  = 24'h480826;   // Seafoam Teal     (G:48, R:08, B:26)
@@ -416,6 +416,9 @@ module tt_um_GOL #(
                     if (stagnant_counter == 5'd31)
                         state <= SINIT;
                 end
+
+            end else if (state == SDIM) begin
+                ;
             end
         end
     end
