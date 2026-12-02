@@ -66,8 +66,8 @@ module tt_um_GOL #(
     reg [1:0] brightbuff;       // syncronization register
     reg [1:0] brightness;       // syncronization register
 
-    reg [1:0] speedbuff;       // syncronization register
-    reg [1:0] speed;       // syncronization register
+    reg [1:0] speedbuff;        // syncronization register
+    reg [1:0] speed;            // syncronization register
 
     reg started;
 
@@ -94,6 +94,12 @@ module tt_um_GOL #(
     localparam raw_blue  = 24'h3800D8;  // Electric Sky Blue    (G:38, R:00, B:D8)
     localparam raw_red   = 24'h00A8B4;  // Electric Purple      (G:00, R:A8, B:B4)
     localparam black     = 24'h000000;  // Off
+
+    localparam dead = 3'b000;       // dead
+    localparam jded = 3'b001;       // just died
+    localparam nei3 = 3'b010;       // three neighbors
+    localparam nei2 = 3'b011;       // two neighbors
+    localparam newb = 3'b100;       // new born
 
     localparam CYCLE_LEN = 4'd10;
 
@@ -229,9 +235,9 @@ module tt_um_GOL #(
 
     always @(*) begin
         case (current_cell_state)
-            3'b10 : px_color = green;
-            3'b01 : px_color = red;
-            3'b11 : px_color = blue;
+            nei2 : px_color = green;
+            nei3 : px_color = red;
+            newb : px_color = blue;
             default: px_color = black;
         endcase
 
@@ -294,7 +300,7 @@ module tt_um_GOL #(
         end
         else begin
             if (state == SINIT) begin
-                game_map[cell_index] <= (rng[2:0] < 3'd3) ? 3'b11 : 3'b0;
+                game_map[cell_index] <= (rng[2:0] < 3'd3) ? newb : dead;
 
                 if (cell_index == 8'd255) begin
                     cell_index          <= 8'd0;
@@ -308,7 +314,7 @@ module tt_um_GOL #(
                 end
 
             end else if (state == SCHECK) begin
-                if (neighbor_state != 3'b0)
+                if (neighbor_state != dead && neighbor_state != jded)
                     neighbor_count <= neighbor_count + 4'd1;
 
                 if (check == 3'd7) begin
@@ -325,22 +331,22 @@ module tt_um_GOL #(
                 if (cell_index[7:4] == 4'b0)
                     row0[cell_index[3:0]] <= current_cell_state;
 
-                if (current_cell_state != 3'b0) begin
+                if (current_cell_state != dead) begin
                     if (neighbor_count == 4'd2) begin
-                        game_map[cell_index] <= 3'b10;      // make it green if there are two neighbors
+                        game_map[cell_index] <= nei2;      // make it green if there are two neighbors
                         alive_count <= alive_count + 8'd1;
                     end else if (neighbor_count == 4'd3) begin
-                        game_map[cell_index] <= 3'b01;      // make it red if there are three neighbors (i think its more likely to die)
+                        game_map[cell_index] <= nei3;      // make it red if there are three neighbors (i think its more likely to die)
                         alive_count <= alive_count + 8'd1;
                     end else begin
-                        game_map[cell_index] <= 3'b00;
+                        game_map[cell_index] <= dead;
                     end
                 end else begin
                     if (neighbor_count == 4'd3) begin
-                        game_map[cell_index] <= 3'b11;      // make it blue if it just got revived
+                        game_map[cell_index] <= newb;      // make it blue if it just got revived
                         alive_count <= alive_count + 8'd1;
                     end else begin
-                        game_map[cell_index] <= 3'b00;
+                        game_map[cell_index] <= dead;
                     end
                 end
 
