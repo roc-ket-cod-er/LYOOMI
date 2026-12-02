@@ -17,8 +17,7 @@ async def test_project(dut):
 
     assert int(dut.uo_out.value) == 0               # Checks that all the outputs are zero to begin with
 
-    dut.ui_in.value = 1     # Rising edge on rc_delay (this is the same as setting it to 0 for all but the rightmost which is 1)
-                            # And this works perfectly because only the rightmost (0) bit needs to be toggled.
+    dut.ui_in.value = 3     # Rising edge on rightmost two pins (3 -> b11 -> b00000011) (rc_delay and play)
 
     saw_high = False
     saw_low_after_high = False

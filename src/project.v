@@ -26,12 +26,12 @@ module tt_um_GOL #(
     assign uio_out = 8'd0;
 
     // List all unused inputs to prevent warnings
-    wire _unused = &{ena, ui_in[7:1], uio_in, 1'b0};
+    wire _unused = &{ena, ui_in[7:2], uio_in, 1'b0};
 
-    wire rc_delay;
+    wire rc_delay = ui_in[0];
+    wire play_raw = ui_in[1];
+
     reg led_drive;
-
-    assign rc_delay = ui_in[0];
 
     // drive outputs
     assign uo_out[7:1] = 7'd0;
@@ -41,7 +41,7 @@ module tt_um_GOL #(
 	reg [15:0] rng;				// make a register as the random number generator at any point of time
 	reg [2:0] state;			// Allow there to be many states
 
-    reg [20:0] counter;         // 21 bit (2 097 152 state) counter!
+    reg [23:0] counter;         // 24 bit (16 777 216 state) counter!
 	reg [07:0] cell_index;		// make a register to hold the cell that we are modifying's index
 
     reg [3:0] neighbor_count;   // Register to hold the amount of neighbors.
@@ -210,13 +210,16 @@ module tt_um_GOL #(
         rc_sync2 <= rc_sync1;
         last_rc  <= rc_sync2;
 
+        playbuff <= play_raw;
+        play     <= playbuff;
+
         /* Update the LFSR RNG */
         rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
 
         /* Synchronous Reset */
         if (!rst_n) begin
             rng                 <= 16'h0A0A;
-            counter             <= 21'd0;
+            counter             <= 24'd0;
             cell_index          <= 8'd0;
             alive_count         <= 8'd0;
             last_alive_count    <= 8'd0;
@@ -292,7 +295,7 @@ module tt_um_GOL #(
 
                 if (cell_index == 8'd255) begin
                     cell_index <= 8'd0;
-                    counter              <= 21'd0;
+                    counter              <= 24'd0;
                     state                <= SWRITE;
                 end else begin
                     cell_index <= cell_index + 8'd1;
@@ -315,12 +318,12 @@ module tt_um_GOL #(
                     if (cell_index == 8'd255) begin
                         // If its also the 256th LED, then go onto LED reset
                         cell_index        <= 8'd0;
-                        counter           <= 21'd0;
+                        counter           <= 24'd0;
                         state <= SRAW;
                     end else begin
                         // otherwise go to the next led!
                         cell_index <= cell_index + 8'd1;
-                        counter    <= 21'd0;
+                        counter    <= 24'd0;
                     end
                 end
 
@@ -343,12 +346,15 @@ module tt_um_GOL #(
 
             end else if (state == SWAIT) begin
                 led_drive <= 1'b0;
-                counter   <= counter + 21'd1;
+                counter   <= counter + 24'd1;
 
                 if (counter >= WAIT_CYCLES) begin
                     check          <= 3'd0;
                     neighbor_count <= 4'd0;
-                    state          <= SCHECK;
+                    if (play)
+                        state <= SCHECK;
+                    else
+                        counter <= 24'd0;
                     if (stagnant_counter == 5'd31)
                         state <= SINIT;
                 end
