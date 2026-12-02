@@ -28,8 +28,10 @@ module tt_um_GOL #(
     // List all unused inputs to prevent warnings
     wire _unused = &{ena, ui_in[7:2], uio_in, 1'b0};
 
-    wire rc_delay = ui_in[0];
-    wire play_raw = ui_in[1];
+    wire rc_delay   = ui_in[0];
+    wire play_raw   = ui_in[1];
+
+    wire [0:1] bright_raw = ui_in[2:3];
 
     reg led_drive;
 
@@ -51,8 +53,11 @@ module tt_um_GOL #(
     reg rc_sync2;               // syncronization register
 	reg last_rc;				// hold the last rc state
 
-    reg playbuff;
-    reg play;
+    reg playbuff;               // syncronization register
+    reg play;                   // syncronization register
+
+    reg [1:0] brightbuff;       // syncronization register
+    reg [1:0] brightness;       // syncronization register
 
     reg started;
 
@@ -190,12 +195,6 @@ module tt_um_GOL #(
     wire [7:0] nbr_idx       = neighbor_index(cell_index, check);
     wire [4:0] history_index = cell_index[4:0] - nbr_idx[4:0] - 5'd1;   // subtracts just fine thanks to how 5-bits wrap around!
 
-    /*  Simple thing that's much easier to look at then just an assign
-        with a bajillion in line statements. This just lookes at the game_map
-        at the said index and then makes px_color into a color depending upon
-        the value, which is used in the assign statement above for writing.
-    */
-
     always @(*) begin
         case (current_cell_state)
             2'b10 : px_color = green;
@@ -221,6 +220,9 @@ module tt_um_GOL #(
         playbuff <= play_raw;
         play     <= playbuff;
 
+        brightbuff <= bright_raw;
+        brightness <= brightbuff;
+
         /* Update the LFSR RNG */
         rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
 
@@ -235,9 +237,13 @@ module tt_um_GOL #(
             stagnant_counter    <= 5'd0;
             neighbor_count      <= 4'd0;
             check               <= 3'd0;
-            led_drive           <= 1'b0;
+            brightbuff          <= 2'b0;
+            brightness          <= 2'b0;
             rc_sync1            <= 1'b0;
             rc_sync2            <= 1'b0;
+            playbuff            <= 1'b0;
+            play                <= 1'b0;
+            led_drive           <= 1'b0;
             last_rc             <= 1'b0;
             started             <= 1'b0;
 
