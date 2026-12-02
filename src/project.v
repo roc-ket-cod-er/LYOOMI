@@ -204,7 +204,7 @@ module tt_um_GOL #(
     endfunction
 
     // different speeds! higher speed = faster run
-    wire [23:0] cycles_to_wait = WAIT_CYCLES << speed;
+    wire [23:0] cycles_to_wait = WAIT_CYCLES >> speed;
 
     // dims colors
     wire [23:0] green = {
