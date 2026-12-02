@@ -37,7 +37,7 @@ module tt_um_GOL #(
     wire rc_delay   = ui_in[0];
     wire play_raw   = ui_in[1];
 
-    wire [0:1] bright_raw = ui_in[2:3];
+    wire [1:0] bright_raw = ui_in[3:2];
 
     reg led_drive;
 
