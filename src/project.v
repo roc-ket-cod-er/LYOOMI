@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
- // Code is optimized for the XL-0807RGBC-2812B.
+ // Code is optimized for the XL-0807RGBC-2812B-S.
 
 `default_nettype none
 
@@ -67,10 +67,15 @@ module tt_um_GOL #(
 
     localparam SIDLE   = 3'b111;
 
-    localparam green    = 24'h480826;   // Seafoam Teal     (G:48, R:08, B:26)
-    localparam blue     = 24'h2A0C4E;   // Electric Cyan    (G:2A, R:0C, B:4E)
-    localparam red      = 24'h0C2A52;   // Vivid Indigo     (G:0C, R:2A, B:52)
-    localparam black    = 24'h000000;   // Off
+    localparam green_s  = 24'h480826;   // Seafoam Teal     (G:48, R:08, B:26)
+    localparam blue_s   = 24'h2A0C4E;   // Electric Cyan    (G:2A, R:0C, B:4E)
+    localparam red_s    = 24'h0C2A52;   // Vivid Indigo     (G:0C, R:2A, B:52)
+
+    // brighter versions
+    localparam green = 24'hA80028; // Bright Mint Emerald  (G:A8, R:00, B:28)
+    localparam blue  = 24'h3800D8; // Electric Sky Blue    (G:38, R:00, B:D8)
+    localparam red   = 24'h00A8B4; // Electric Purple      (G:00, R:A8, B:B4)
+    localparam black = 24'h000000; // Off
 
     localparam CYCLE_LEN = 4'd10;
 
