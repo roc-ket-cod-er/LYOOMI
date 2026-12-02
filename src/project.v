@@ -51,6 +51,9 @@ module tt_um_GOL #(
     reg rc_sync2;               // syncronization register
 	reg last_rc;				// hold the last rc state
 
+    reg playbuff;
+    reg play;
+
     reg started;
 
     // The neighbor map looks like this:
