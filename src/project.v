@@ -82,7 +82,7 @@ module tt_um_GOL #(
     localparam SWRITE  = 3'b011;
     localparam SWAIT   = 3'b100;
     localparam SRAW    = 3'b101;    // reset after write
-
+//  localparam xx      = 3'b110;
     localparam SIDLE   = 3'b111;
 
     /* localparam green_s  = 24'h480826;   // Seafoam Teal     (G:48, R:08, B:26)
@@ -97,10 +97,10 @@ module tt_um_GOL #(
 
     localparam CYCLE_LEN = 4'd10;
 
-    reg [1:0] game_map          [255:0];    // 16x16 Game of Life grid
-    reg [1:0] game_map_history  [30:0];     // holds the game_map's history for last few areas [(2W-1 bits)*2 bits for color].
-    reg [1:0] row0              [15:0];     // holds the game_map's row zero.
-    reg [1:0] neighbor_state;               // the neighbor's state
+    reg [2:0] game_map          [255:0];    // 16x16 Game of Life grid
+    reg [2:0] game_map_history  [30:0];     // holds the game_map's history for last few areas [(2W-1 bits)*2 bits for color].
+    reg [2:0] row0              [15:0];     // holds the game_map's row zero.
+    reg [2:0] neighbor_state;               // the neighbor's state
 
     reg [7:0] alive_count;                  // counts the amount alive
     reg [7:0] last_alive_count;             // counts the amount alive last time
@@ -198,7 +198,7 @@ module tt_um_GOL #(
     endfunction
 
     // different speeds! higher speed = faster run
-    wire cycles_to_wait = WAIT_CYCLES << speed;
+    wire [23:0] cycles_to_wait = WAIT_CYCLES << speed;
 
     // dims colors
     wire [23:0] green = {
@@ -222,16 +222,16 @@ module tt_um_GOL #(
     reg  [23:0] px_color;
     wire [10:0] write_result = write_color(px_color, counter[8:4], counter[3:0]);
 
-    wire [1:0] current_cell_state = game_map[cell_index];
+    wire [2:0] current_cell_state = game_map[cell_index];
 
     wire [7:0] nbr_idx       = neighbor_index(cell_index, check);
     wire [4:0] history_index = cell_index[4:0] - nbr_idx[4:0] - 5'd1;   // subtracts just fine thanks to how 5-bits wrap around!
 
     always @(*) begin
         case (current_cell_state)
-            2'b10 : px_color = green;
-            2'b01 : px_color = red;
-            2'b11 : px_color = blue;
+            3'b10 : px_color = green;
+            3'b01 : px_color = red;
+            3'b11 : px_color = blue;
             default: px_color = black;
         endcase
 
@@ -294,7 +294,7 @@ module tt_um_GOL #(
         end
         else begin
             if (state == SINIT) begin
-                game_map[cell_index] <= (rng[2:0] < 3'd3) ? 2'b11 : 2'b0;
+                game_map[cell_index] <= (rng[2:0] < 3'd3) ? 3'b11 : 3'b0;
 
                 if (cell_index == 8'd255) begin
                     cell_index          <= 8'd0;
@@ -308,7 +308,7 @@ module tt_um_GOL #(
                 end
 
             end else if (state == SCHECK) begin
-                if (neighbor_state != 2'b0)
+                if (neighbor_state != 3'b0)
                     neighbor_count <= neighbor_count + 4'd1;
 
                 if (check == 3'd7) begin
@@ -325,22 +325,22 @@ module tt_um_GOL #(
                 if (cell_index[7:4] == 4'b0)
                     row0[cell_index[3:0]] <= current_cell_state;
 
-                if (current_cell_state != 2'b0) begin
+                if (current_cell_state != 3'b0) begin
                     if (neighbor_count == 4'd2) begin
-                        game_map[cell_index] <= 2'b10;      // make it green if there are two neighbors
+                        game_map[cell_index] <= 3'b10;      // make it green if there are two neighbors
                         alive_count <= alive_count + 8'd1;
                     end else if (neighbor_count == 4'd3) begin
-                        game_map[cell_index] <= 2'b01;      // make it red if there are three neighbors (i think its more likely to die)
+                        game_map[cell_index] <= 3'b01;      // make it red if there are three neighbors (i think its more likely to die)
                         alive_count <= alive_count + 8'd1;
                     end else begin
-                        game_map[cell_index] <= 2'b00;
+                        game_map[cell_index] <= 3'b00;
                     end
                 end else begin
                     if (neighbor_count == 4'd3) begin
-                        game_map[cell_index] <= 2'b11;      // make it blue if it just got revived
+                        game_map[cell_index] <= 3'b11;      // make it blue if it just got revived
                         alive_count <= alive_count + 8'd1;
                     end else begin
-                        game_map[cell_index] <= 2'b00;
+                        game_map[cell_index] <= 3'b00;
                     end
                 end
 
