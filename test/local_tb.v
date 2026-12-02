@@ -2,7 +2,7 @@
 
 /* run using `iverilog -o test/simulation.vvp src/project.v test/local_tb.v ; vvp test/simulation.vvp ; gtkwave test/wave.vcd` */
 
-/* LEDs are XL-0807RGBC-2812B */
+/* LEDs are XL-0807RGBC-2812B-S */
 
 `timescale 1ns/1ps
 
