@@ -8,9 +8,9 @@
 `default_nettype none
 
 
-/* code takes 8.74ms to render/output, waits for 125 ~ 1000ms */
+/* code takes 8.74ms to render/output, waits for 100 ~ 800ms */
 module tt_um_GOL #(
-    parameter [23:0] WAIT_CYCLES = 24'd8_000_000  // 1000 ms at 8 MHz (~7.5 FPS)
+    parameter [23:0] WAIT_CYCLES = 24'd6_400_000  // 800 ms at 8 MHz
 ) (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
@@ -26,7 +26,7 @@ module tt_um_GOL #(
     assign uio_out = 8'd0;
 
     // List all unused inputs to prevent warnings
-    wire _unused = &{ena, ui_in[7:2], uio_in, 1'b0};
+    wire _unused = &{ena, ui_in[7:6], uio_in, 1'b0};
 
     /* Input map:
     [0]     : RC Delay
