@@ -14,7 +14,8 @@ module tb;
     reg [7:0] ui_in = 0;
     reg [7:0] uio_in = 0;
 
-    reg rc_delay;
+    reg rc_delay = 0;
+    reg play = 0;
 
     wire [7:0] upper_result;
     wire [7:0] lower_result;
@@ -48,7 +49,11 @@ module tb;
 
     always #62.5 clk = ~clk;
 
-    always @(*) ui_in[0] = rc_delay;
+    always @(*) begin
+        ui_in[0] = rc_delay;
+        ui_in[1] = play;
+    end
+
     assign led_drive_signal = lower_result[0];
 
     task print_grid;
@@ -117,17 +122,21 @@ module tb;
     endtask
 
     always @(negedge clk) begin
+        // Reset reference tracking if the board re-initializes due to stagnation
+        if (dut.state == 3'b000) begin
+            reference_ready = 0;
+        end
         // Capture initial grid right after SINIT finishes cell 255 and enters SCHECK (3'b001)
-        if (!reference_ready && dut.state == 3'b001 && dut.cell_index == 8'd0 && dut.check == 3'd0) begin
+        else if (!reference_ready && dut.state == 3'b001 && dut.cell_index == 8'd0 && dut.check == 3'd0) begin
             for (i = 0; i < 256; i = i + 1)
-                expected_map[i] = (dut.game_map[i] != 2'b00);
+                expected_map[i] = (dut.game_map[i] != dut.dead);
 
             reference_ready = 1;
             $display("Initial 16x16 reference grid captured:");
             print_grid();
         end
         // Check right after SDECIDE finishes cell 255 and transitions into SWRITE (3'b011) at cell 0
-        else if (reference_ready && dut.state == 3'b011 && dut.cell_index == 8'd0 && dut.counter == 21'd0) begin
+        else if (reference_ready && dut.state == 3'b011 && dut.cell_index == 8'd0 && dut.counter == 24'd0) begin
             calculate_expected();
             compare_maps();
 
@@ -135,12 +144,6 @@ module tb;
                 expected_map[i] = next_expected[i];
 
             print_grid();
-        end
-
-        if (led_drive_signal) begin
-            // if ($realtime - last_high > 240 && $realtime < 1000000)
-            //     $display("Was low for %0.1f ns at %0.1f", $realtime - last_high - 125, $realtime);
-            last_high = $realtime;
         end
     end
 
@@ -150,6 +153,7 @@ module tb;
 
         rst_n = 0;
         rc_delay = 0;
+        play = 1;
         #4000;      // 4 us reset
 
         rst_n = 1;
