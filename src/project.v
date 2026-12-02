@@ -331,7 +331,8 @@ module tt_um_GOL #(
                 if (cell_index[7:4] == 4'b0)
                     row0[cell_index[3:0]] <= current_cell_state;
 
-                if (current_cell_state != dead) begin
+                if (current_cell_state != dead && current_cell_state != jded) begin
+                    /* if its alive */
                     if (neighbor_count == 4'd2) begin
                         game_map[cell_index] <= nei2;      // make it green if there are two neighbors
                         alive_count <= alive_count + 8'd1;
@@ -339,7 +340,7 @@ module tt_um_GOL #(
                         game_map[cell_index] <= nei3;      // make it red if there are three neighbors (i think its more likely to die)
                         alive_count <= alive_count + 8'd1;
                     end else begin
-                        game_map[cell_index] <= dead;
+                        game_map[cell_index] <= jded;
                     end
                 end else begin
                     if (neighbor_count == 4'd3) begin

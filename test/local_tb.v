@@ -56,14 +56,16 @@ module tb;
         begin
             for (py = 0; py < 16; py = py + 1) begin
                 for (px = 0; px < 16; px = px + 1) begin
-                    if (dut.game_map[px + py*16] === 2'b10)
+                    if (dut.game_map[px + py*16] === dut.nei2)
                         $write("G ");
-                    else if (dut.game_map[px + py*16] === 2'b01)
+                    else if (dut.game_map[px + py*16] === dut.nei3)
                         $write("R ");
-                    else if (dut.game_map[px + py*16] === 2'b11)
+                    else if (dut.game_map[px + py*16] === dut.newb)
                         $write("B ");
-                    else if (dut.game_map[px + py*16] === 2'b00)
+                    else if (dut.game_map[px + py*16] === dut.dead)
                         $write(". ");
+                    else if (dut.game_map[px + py*16] === dut.jded)
+                        $write("* ");
                     else
                         $write("X ");
                 end
@@ -100,8 +102,8 @@ module tb;
         begin
             errors = 0;
             for (i = 0; i < 256; i = i + 1) begin
-                if ((next_expected[i] !== 1'b0 && dut.game_map[i] === 2'b00) ||
-                    (next_expected[i] === 1'b0 && dut.game_map[i] !== 2'b00)) begin
+                if ((next_expected[i] !== 1'b0 && (dut.game_map[i] === dut.dead || dut.game_map[i] === dut.jded)) ||
+                    (next_expected[i] === 1'b0 && dut.game_map[i] !== dut.dead && dut.game_map[i] !== dut.jded)) begin
                     errors = errors + 1;
                     $display("ERROR at cell %0d: expected %b, got %b", i, next_expected[i], dut.game_map[i]);
                 end
