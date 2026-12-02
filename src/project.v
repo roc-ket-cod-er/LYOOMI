@@ -8,9 +8,9 @@
 `default_nettype none
 
 
-/* code takes 8.74ms to render/output, waits for 125ms */
+/* code takes 8.74ms to render/output, waits for 125 ~ 1000ms */
 module tt_um_GOL #(
-    parameter [23:0] WAIT_CYCLES = 24'd1_000_000  // 125 ms at 8 MHz (~7.5 FPS)
+    parameter [23:0] WAIT_CYCLES = 24'd8_000_000  // 1000 ms at 8 MHz (~7.5 FPS)
 ) (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
@@ -38,9 +38,10 @@ module tt_um_GOL #(
     wire play_raw   = ui_in[1];
 
     wire [1:0] bright_raw = ui_in[3:2];
+    wire [1:0] speed_raw  = ui_in[5:4];
+
 
     reg led_drive;
-
     // drive outputs
     assign uo_out[7:1] = 7'd0;
     assign uo_out[0] = led_drive;
@@ -64,6 +65,9 @@ module tt_um_GOL #(
 
     reg [1:0] brightbuff;       // syncronization register
     reg [1:0] brightness;       // syncronization register
+
+    reg [1:0] speedbuff;       // syncronization register
+    reg [1:0] speed;       // syncronization register
 
     reg started;
 
@@ -193,6 +197,9 @@ module tt_um_GOL #(
         end
     endfunction
 
+    // different speeds! higher speed = faster run
+    wire cycles_to_wait = WAIT_CYCLES << speed;
+
     // dims colors
     wire [23:0] green = {
         raw_green[23:16] >> brightness,
@@ -245,6 +252,9 @@ module tt_um_GOL #(
         playbuff <= play_raw;
         play     <= playbuff;
 
+        speedbuff <= speed_raw;
+        speed     <= speedbuff;
+
         brightbuff <= bright_raw;
         brightness <= brightbuff;
 
@@ -264,6 +274,8 @@ module tt_um_GOL #(
             check               <= 3'd0;
             brightbuff          <= 2'b0;
             brightness          <= 2'b0;
+            speedbuff           <= 2'b0;
+            speed               <= 2'b0;
             rc_sync1            <= 1'b0;
             rc_sync2            <= 1'b0;
             playbuff            <= 1'b0;
@@ -387,7 +399,7 @@ module tt_um_GOL #(
                 led_drive <= 1'b0;
                 counter   <= counter + 24'd1;
 
-                if (counter >= WAIT_CYCLES) begin
+                if (counter >= cycles_to_wait) begin
                     check          <= 3'd0;
                     neighbor_count <= 4'd0;
                     if (play)
