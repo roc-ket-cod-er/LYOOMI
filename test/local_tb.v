@@ -34,7 +34,7 @@ module tb;
 
     // Override WAIT_CYCLES for fast simulation (312.5 us wait between frames)
     tt_um_GOL #(
-        .WAIT_CYCLES(21'd2500)
+        .WAIT_CYCLES(24'd2500)
     ) dut (
         .ui_in(ui_in),
         .uio_in(uio_in),
