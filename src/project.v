@@ -21,18 +21,34 @@ module tt_um_GOL #(
     input  wire       clk,      // clock
     input  wire       rst_n     // reset_n - low to reset
 );
-    // Enable all IOs as inputs.
-    assign uio_oe  = 8'd0;
+    reg ready;
+
+    // Enable all IOs as inputs/high-z (and if any is later driven it will be low).
+    assign uio_oe[8]  = {7'd0, ready};
     assign uio_out = 8'd0;
 
     // List all unused inputs to prevent warnings
     wire _unused = &{ena, ui_in[7:6], uio_in, 1'b0};
 
     /* Input map:
+
+    // UI:
     [0]     : RC Delay
     [1]     : play/pause (play is high)
     [2:3]   : brightness of LEDs
-    */ 
+    [4:5]   : speed of simulation (00 = slowest [800ms], 11 = fastest[100ms])
+    [6:7]   : unused
+
+    // UIO:
+    [0]     : input sync
+    [1]     : unused
+    [2]     : unused
+    [3]     : unused
+    [4]     : unused
+    [5]     : unused
+    [6]     : unused
+    [7]     : unused
+    */
 
     wire rc_delay   = ui_in[0];
     wire play_raw   = ui_in[1];
