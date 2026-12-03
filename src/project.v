@@ -242,18 +242,8 @@ module tt_um_GOL #(
 
     // dims colors
     wire [23:0] green = dim_color(raw_green, {1'b0, brightness});
-
-    wire [23:0] red = {
-        raw_red[23:16] >> brightness,
-        raw_red[15:8] >> brightness,
-        raw_red[7:0] >> brightness
-    };
-
-    wire [23:0] blue = {
-        raw_blue[23:16] >> brightness,
-        raw_blue[15:8] >> brightness,
-        raw_blue[7:0] >> brightness
-    };
+    wire [23:0] red   = dim_color(raw_red,   {1'b0, brightness});
+    wire [23:0] blue  = dim_color(raw_blue,  {1'b0, brightness});
 
     reg  [23:0] px_color;
     wire [10:0] write_result = write_color(px_color, counter[8:4], counter[3:0]);
