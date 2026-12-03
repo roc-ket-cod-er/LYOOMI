@@ -103,10 +103,6 @@ module tt_um_GOL #(
     localparam SDIM    = 3'b110;
     localparam SIDLE   = 3'b111;
 
-    /* localparam green_s  = 24'h480826;   // Seafoam Teal     (G:48, R:08, B:26)
-    localparam blue_s   = 24'h2A0C4E;   // Electric Cyan    (G:2A, R:0C, B:4E)
-    localparam red_s    = 24'h0C2A52;   // Vivid Indigo     (G:0C, R:2A, B:52) */
-
     // brighter versions
     localparam raw_green = 24'hA80028;  // Bright Mint Emerald  (G:A8, R:00, B:28)
     localparam raw_blue  = 24'h3800D8;  // Electric Sky Blue    (G:38, R:00, B:D8)
