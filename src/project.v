@@ -224,20 +224,16 @@ module tt_um_GOL #(
     function dim_channel;
         input [7:0] channel;
         input [2:0] shift;
-        
-        begin
-            case (shift)
-                3'd0: dim_channel = channel;
-                3'd1: dim_channel = (channel >> 1) + (channel >> 2);
-                3'd2: dim_channel = (channel >> 1);
-                3'd3: dim_channel = (channel >> 2) + (channel >> 3);
-                3'd4: dim_channel = (channel >> 2);
-                3'd5: dim_channel = (channel >> 3) + (channel >> 4);
-                3'd6: dim_channel = (channel >> 3);
-                3'd7: dim_channel = (channel >> 4);
-            endcase
-        end
-        
+        case (shift)
+            3'd0: dim_channel = channel;                            // 100%
+            3'd1: dim_channel = (channel >> 1) + (channel >> 2);    // 75%
+            3'd2: dim_channel = (channel >> 1);                     // 50%
+            3'd3: dim_channel = (channel >> 2) + (channel >> 3);    // 37.5%
+            3'd4: dim_channel = (channel >> 2);                     // 25%
+            3'd5: dim_channel = (channel >> 3) + (channel >> 4);    // 18.75%
+            3'd6: dim_channel = (channel >> 3);                     // 12.5%
+            3'd7: dim_channel = (channel >> 4);                     // 6.25%
+        endcase
     endfunction
 
     function [23:0] dim_color;
@@ -245,9 +241,9 @@ module tt_um_GOL #(
         input [02:0] shift;
 
         dim_color = {
-            color[23:16] >> shift,
-            color[15:8] >> shift,
-            color[7:0] >> shift
+            dim_channel(color[23:16], shift),
+            dim_channel(color[15:8], shift),
+            dim_channel(color[7:0], shift)
         };
     endfunction
 
@@ -255,9 +251,9 @@ module tt_um_GOL #(
     wire [23:0] cycles_to_wait = WAIT_CYCLES >> speed;
 
     // dims colors
-    wire [23:0] green = dim_color(raw_green, {1'b0, brightness});
-    wire [23:0] red   = dim_color(raw_red,   {1'b0, brightness});
-    wire [23:0] blue  = dim_color(raw_blue,  {1'b0, brightness});
+    wire [23:0] green = dim_color(raw_green, brightness*2);
+    wire [23:0] red   = dim_color(raw_red,   brightness*2);
+    wire [23:0] blue  = dim_color(raw_blue,  brightness*2);
 
     reg  [23:0] px_color;
     wire [10:0] write_result = write_color(px_color, counter[8:4], counter[3:0]);
