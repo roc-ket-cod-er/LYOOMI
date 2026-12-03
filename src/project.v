@@ -7,7 +7,6 @@
 
 `default_nettype none
 
-
 /* code takes 8.74ms to render/output, waits for 100 ~ 800ms */
 module tt_um_GOL #(
     parameter [23:0] WAIT_CYCLES = 24'd6_400_000  // 800 ms at 8 MHz
@@ -50,11 +49,11 @@ module tt_um_GOL #(
     [7]     : unused
     */
 
-    wire       rc_delay   = ui_in[0];
-    wire       play_raw   = ui_in[1];
-    wire [1:0] bright_raw = ui_in[3:2];
-    wire [1:0] speed_raw  = ui_in[5:4];
-    wire       is_ready   = uio_in[0];
+    wire       rc_delay     = ui_in[0];
+    wire       play_raw     = ui_in[1];
+    wire [1:0] bright_raw   = ui_in[3:2];
+    wire [1:0] speed_raw    = ui_in[5:4];
+    wire       is_ready_raw = uio_in[0];
 
 
     reg led_drive;
@@ -78,6 +77,9 @@ module tt_um_GOL #(
 
     reg playbuff;               // syncronization register
     reg play;                   // syncronization register
+
+    reg is_ready_buff;          // syncronization register
+    reg is_ready;               // syncronization register
 
     reg [1:0] brightbuff;       // syncronization register
     reg [1:0] brightness;       // syncronization register
@@ -267,6 +269,7 @@ module tt_um_GOL #(
 
     /* Main Clock Loop */
     always @(posedge clk) begin
+        // Update syncronization registers
         rc_sync1 <= rc_delay;
         rc_sync2 <= rc_sync1;
         last_rc  <= rc_sync2;
@@ -279,6 +282,9 @@ module tt_um_GOL #(
 
         brightbuff <= bright_raw;
         brightness <= brightbuff;
+
+        is_ready_buff <= is_ready_raw;
+        is_ready <= is_ready_buff;
 
         /* Update the LFSR RNG */
         rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
