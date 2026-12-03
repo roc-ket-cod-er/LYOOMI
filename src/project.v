@@ -222,7 +222,21 @@ module tt_um_GOL #(
     endfunction
 
     function dim_channel;
-        ;
+        input [7:0] channel;
+        input [2:0] shift;
+        
+        begin
+            case (shift)
+                3'd0: dim_channel = channel;
+                3'd1: dim_channel = (channel >> 1) + (channel >> 2);
+                3'd2: dim_channel = (channel >> 1);
+                3'd3: dim_channel = (channel >> 2) + (channel >> 3);
+                3'd4: dim_channel = (channel >> 2);
+                3'd5: dim_channel = (channel >> 3) + (channel >> 4);
+                3'd6: dim_channel = (channel >> 3);
+                3'd7: dim_channel = (channel >> 4);
+            endcase
+        end
         
     endfunction
 
