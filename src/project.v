@@ -221,15 +221,27 @@ module tt_um_GOL #(
         end
     endfunction
 
+    function dim_channel;
+        ;
+        
+    endfunction
+
+    function [23:0] dim_color;
+        input [23:0] color;
+        input [02:0] shift;
+
+        dim_color = {
+            color[23:16] >> shift,
+            color[15:8] >> shift,
+            color[7:0] >> shift
+        };
+    endfunction
+
     // different speeds! higher speed = faster run
     wire [23:0] cycles_to_wait = WAIT_CYCLES >> speed;
 
     // dims colors
-    wire [23:0] green = {
-        raw_green[23:16] >> brightness,
-        raw_green[15:8] >> brightness,
-        raw_green[7:0] >> brightness
-    };
+    wire [23:0] green = dim_color(raw_green, {1'b0, brightness});
 
     wire [23:0] red = {
         raw_red[23:16] >> brightness,
@@ -376,8 +388,8 @@ module tt_um_GOL #(
 
                 if (cell_index == 8'd255) begin
                     cell_index <= 8'd0;
-                    counter              <= 24'd0;
-                    state                <= SWRITE;
+                    counter    <= 24'd0;
+                    state      <= SWRITE;
                 end else begin
                     cell_index <= cell_index + 8'd1;
                     check          <= 3'd0;
