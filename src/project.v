@@ -221,7 +221,7 @@ module tt_um_GOL #(
         end
     endfunction
 
-    function dim_channel;
+    function [7:0] dim_channel;
         input [7:0] channel;
         input [2:0] shift;
         case (shift)
@@ -251,9 +251,9 @@ module tt_um_GOL #(
     wire [23:0] cycles_to_wait = WAIT_CYCLES >> speed;
 
     // dims colors
-    wire [23:0] green = dim_color(raw_green, brightness*2);
-    wire [23:0] red   = dim_color(raw_red,   brightness*2);
-    wire [23:0] blue  = dim_color(raw_blue,  brightness*2);
+    wire [23:0] green = dim_color(raw_green, {brightness, 1'd0});
+    wire [23:0] red   = dim_color(raw_red,   {brightness, 1'd0});
+    wire [23:0] blue  = dim_color(raw_blue,  {brightness, 1'd0});
 
     reg  [23:0] px_color;
     wire [10:0] write_result = write_color(px_color, counter[8:4], counter[3:0]);
