@@ -7,7 +7,7 @@
 
 `default_nettype none
 
-/* code takes 8.74ms to render/output, waits for 100 ~ 800ms resulting in  9.2 ~ 1.2 fps*/
+/* code takes 8.74ms to render/output, waits for 100 ~ 800ms resulting in  9.2 ~ 1.2 fps (not including the 8 dimming steps) */
 module tt_um_GOL #(
     parameter [23:0] WAIT_CYCLES = 24'd6_400_000  // 800 ms at 8 MHz
 ) (
@@ -20,10 +20,10 @@ module tt_um_GOL #(
     input  wire       clk,      // clock
     input  wire       rst_n     // reset_n - low to reset
 );
-    reg ready;
+    reg ready; // high: high-z; low: 0;
 
     // Enable all IOs as inputs/high-z (and if any is later driven it will be low).
-    assign uio_oe  = {7'd0, ready};
+    assign uio_oe  = {7'd0, ~ready};
     assign uio_out = 8'd0;
 
     // List all unused inputs to prevent warnings
@@ -67,6 +67,7 @@ module tt_um_GOL #(
 
     reg [23:0] counter;         // 24 bit (16 777 216 state) counter!
 	reg [07:0] cell_index;		// make a register to hold the cell that we are modifying's index
+    reg [02:0] dim_amount;      // register holds how much the leds have been dimmed
 
     reg [3:0] neighbor_count;   // Register to hold the amount of neighbors.
 	reg [2:0] check;			// Keeps track of how many neighbors we've checked
@@ -307,6 +308,7 @@ module tt_um_GOL #(
             last2_alive_count   <= 8'd0;
             stagnant_counter    <= 5'd0;
             neighbor_count      <= 4'd0;
+            dim_amount          <= 3'd0;
             check               <= 3'd0;
             brightbuff          <= 2'b0;
             brightness          <= 2'b0;
@@ -383,6 +385,7 @@ module tt_um_GOL #(
                 end
 
                 if (cell_index == 8'd255) begin
+                    dim_amount <= 3'd0;
                     cell_index <= 8'd0;
                     counter    <= 24'd0;
                     state      <= SWRITE;
