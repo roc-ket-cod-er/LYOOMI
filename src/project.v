@@ -423,7 +423,10 @@ module tt_um_GOL #(
                 led_drive <= 1'b0;
                 counter   <= counter + 24'd1;
 
-                if (counter >= cycles_to_wait) begin
+                if (counter >= cycles_to_wait)
+                    ready <= 1'b1;
+
+                if (is_ready) begin
                     check          <= 3'd0;
                     neighbor_count <= 4'd0;
                     if (play)
