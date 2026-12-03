@@ -24,11 +24,11 @@ module tt_um_GOL #(
     reg ready;
 
     // Enable all IOs as inputs/high-z (and if any is later driven it will be low).
-    assign uio_oe[8]  = {7'd0, ready};
+    assign uio_oe  = {7'd0, ready};
     assign uio_out = 8'd0;
 
     // List all unused inputs to prevent warnings
-    wire _unused = &{ena, ui_in[7:6], uio_in, 1'b0};
+    wire _unused = &{ena, ui_in[7:6], uio_in[7:1], 1'b0};
 
     /* Input map:
 
@@ -50,11 +50,11 @@ module tt_um_GOL #(
     [7]     : unused
     */
 
-    wire rc_delay   = ui_in[0];
-    wire play_raw   = ui_in[1];
-
+    wire       rc_delay   = ui_in[0];
+    wire       play_raw   = ui_in[1];
     wire [1:0] bright_raw = ui_in[3:2];
     wire [1:0] speed_raw  = ui_in[5:4];
+    wire       is_ready   = uio_in[0];
 
 
     reg led_drive;
@@ -305,6 +305,7 @@ module tt_um_GOL #(
             led_drive           <= 1'b0;
             last_rc             <= 1'b0;
             started             <= 1'b0;
+            ready               <= 1'b0;
 
             state <= SIDLE;
         end
