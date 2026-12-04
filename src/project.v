@@ -194,13 +194,12 @@ module tt_um_GOL #(
             if (bit_timer == 3'd0) begin
                 read_bit = 5'b0;
             end else begin
-                if (bit_timer >= (readhi1))     // if its 750 ns or more (typ will be 1000 ns, so 250 ns buffer)
+                if (bit_timer >= readhi1)     // if its 750 ns or more (typ will be 1000 ns, so 250 ns buffer)
                     read_bit = {1'b1, 1'b1, bit_timer + 4'd1};
                 else                            // if its less than 750 ns (typ will be 375, so 375 ns bufffer)
                     read_bit = {1'b1, 1'b0, bit_timer + 4'd1};
             end
         end
-
     endfunction
 
 
