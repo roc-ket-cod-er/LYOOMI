@@ -438,8 +438,15 @@ module tt_um_GOL #(
                 led_drive <= 1'b0;
                 counter   <= counter + 24'd1;
 
-                if (counter >= cycles_to_wait)
-                    ready <= 1'b1;
+                if (counter >= cycles_to_wait >> 3)
+                    if (dim_amount == 3'd7) begin
+                        ready <= 1'b1;
+                    end else begin
+                        dim_amount <= dim_amount + 3'd1;
+                        cell_index <= 8'd0;
+                        counter    <= 24'd0;
+                        state      <= SWRITE;
+                    end
 
                 if (is_ready) begin
                     ready          <= 1'b0;
@@ -449,12 +456,10 @@ module tt_um_GOL #(
                         state <= SCHECK;
                     else
                         counter <= 24'd0;
+                        
                     if (stagnant_counter == 5'd31)
                         state <= SINIT;
                 end
-
-            end else if (state == SDIM) begin
-                ;
             end
         end
     end
