@@ -31,7 +31,8 @@ module tb;
     reg [23:0] shift_reg = 24'd0;
     integer bit_cnt = 0;
     integer led_cnt = 0;
-    integer frame_cnt = 0;
+    integer gen_cnt = 0;
+    integer step_cnt = 0;
     realtime t_rise = 0;
     realtime t_fall = 0;
     realtime high_width = 0;
@@ -59,22 +60,22 @@ module tb;
     always #62.5 clk = ~clk;
 
     always @(*) begin
-        ui_in[0] = rc_delay;
-        ui_in[1] = play;
-        uio_in[0] = 1'b1; // Keep is_ready high so SWAIT advances after 8 dimming steps
+        ui_in[0]  = rc_delay;
+        ui_in[1]  = play;
+        uio_in[0] = ~oe[0]; // Open-drain wired-AND pull-up: goes high only when DUT sets ready=1 (oe[0]=0)
     end
 
     assign led_drive_signal = lower_result[0];
 
     // -------------------------------------------------------------------------
-    // WS2812B Wire Decoder & TrueColor Terminal Renderer (Pure ASCII)
+    // WS2812B Wire Decoder & TrueColor Terminal Renderer
     // -------------------------------------------------------------------------
     task print_led_strip;
         integer px, py;
         reg [23:0] grb;
         reg [7:0] r, g, b;
         begin
-            $display("=== LATCHED LED GEN %0d | DIM STEP %0d ===", frame_cnt / 8, frame_cnt % 8);
+            $display("=== LATCHED LED GEN %0d | DIM STEP %0d ===", gen_cnt, step_cnt);
             for (py = 0; py < 16; py = py + 1) begin
                 for (px = 0; px < 16; px = px + 1) begin
                     grb = led_strip[px + py*16];
@@ -85,7 +86,6 @@ module tb;
                     if (grb == 24'h000000) begin
                         $write("\033[38;2;70;70;70m. \033[0m");
                     end else begin
-                        // 24-bit ANSI background color with 2 spaces (no Unicode needed)
                         $write("\033[48;2;%0d;%0d;%0dm  \033[0m", r, g, b);
                     end
                 end
@@ -119,14 +119,18 @@ module tb;
     end
 
     // Detect WS2812B Reset Latch (> 100 us low time)
-    always @(negedge led_drive_signal)begin : reset_detector
+    always @(negedge led_drive_signal) begin : reset_detector
         #100000;
         if (led_drive_signal == 1'b0 && (led_cnt > 0 || bit_cnt > 0)) begin
             if (led_cnt != 256 || bit_cnt != 0) begin
                 $display("WARNING: Incomplete frame latched! Received %0d LEDs and %0d leftover bits.", led_cnt, bit_cnt);
             end
             print_led_strip();
-            frame_cnt = frame_cnt + 1;
+            step_cnt = step_cnt + 1;
+            if (step_cnt == 8) begin
+                step_cnt = 0;
+                gen_cnt = gen_cnt + 1;
+            end
             led_cnt = 0;
             bit_cnt = 0;
             shift_reg = 24'd0;
@@ -175,22 +179,23 @@ module tb;
             end
 
             if (errors == 0)
-                $display("PASS: All 256 cells match!");
+                $display("PASS: Generation %0d matches all 256 cells!", gen_cnt);
             else
-                $display("FAIL: %0d mismatches!", errors);
+                $display("FAIL: %0d mismatches in Generation %0d!", errors, gen_cnt);
         end
     endtask
 
     always @(negedge clk) begin
         if (dut.state == 3'b000) begin
             reference_ready = 0;
+            step_cnt = 0;
         end
         else if (!reference_ready && dut.state == 3'b001 && dut.cell_index == 8'd0 && dut.check == 3'd0) begin
             for (i = 0; i < 256; i = i + 1)
                 expected_map[i] = (dut.game_map[i] != dut.dead);
             reference_ready = 1;
         end
-        else if (reference_ready && dut.state == 3'b011 && dut.cell_index == 8'd0 && dut.counter == 24'd0) begin
+        else if (reference_ready && dut.state == 3'b011 && dut.cell_index == 8'd0 && dut.counter == 24'd0 && dut.dim_amount == 3'd0) begin
             calculate_expected();
             compare_maps();
             for (i = 0; i < 256; i = i + 1)
@@ -214,7 +219,7 @@ module tb;
         #6000;      // 6 us RC delay
         rc_delay = 1;
 
-        #100000000; // 100 ms (~4 full generations, 32 dimming sub-frames)
+        #300000000; // 300 ms
         $finish;
     end
 endmodule
