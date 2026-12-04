@@ -43,9 +43,9 @@ module tb;
     integer i;
     integer errors;
 
-    // 16000 cycles -> (16000 >> 3) = 2000 cycles = 250 us per dimming step (> 200 us WS2812B Treset)
+    // 40 000 wait cycles, of which 22528 are writing and the rest 17472 are waiting, which is 2184 cycles in between each, or 273 µs.
     tt_um_GOL #(
-        .WAIT_CYCLES(24'd16000)
+        .WAIT_CYCLES(24'd40_000)
     ) dut (
         .ui_in(ui_in),
         .uio_in(uio_in),
