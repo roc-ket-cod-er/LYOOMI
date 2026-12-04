@@ -132,12 +132,18 @@ module tt_um_GOL #(
     reg [2:0] row0              [15:0];     // holds the game_map's row zero.
     reg [2:0] neighbor_state;               // the neighbor's state
 
+    reg       top_input         [15:0];
+    reg       bottom_input      [15:0];
+    reg       left_input        [17:0];
+    reg       right_input       [17:0];
+
     reg [7:0] alive_count;                  // counts the amount alive
     reg [7:0] last_alive_count;             // counts the amount alive last time
     reg [7:0] last2_alive_count;            // counts the amount alive last to last time
     reg [4:0] stagnant_counter;             // counts the frames for which no movement
 
     integer i;
+    integer j;
 
     // Calculate the index of a neighbor, wrapping X and Y independently
     function [7:0] neighbor_index;
