@@ -143,10 +143,10 @@ module tt_um_GOL #(
     reg row0             [15:0];     // holds the game_map's row zero.
     reg neighbor_state;              // the neighbor's state
 
-    reg up_data     [15:0];
-    reg down_data   [15:0];
-    reg left_data   [17:0];
-    reg right_data  [17:0];
+    reg [15:0] up_data;
+    reg [15:0] down_data;
+    reg [15:0] left_data;
+    reg [15:0] right_data;
 
     reg [7:0] alive_count;                  // counts the amount alive
     reg [7:0] last_alive_count;             // counts the amount alive last time
