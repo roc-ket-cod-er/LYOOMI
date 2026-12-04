@@ -36,12 +36,13 @@ module tt_um_GOL #(
     [1]     : play/pause (play is high)
     [2:3]   : brightness of LEDs
     [4:5]   : speed of simulation (00 = slowest [800ms], 11 = fastest[100ms])
-    [6:7]   : unused
+    [6]     : data input from left
+    [7]     : data input from right
 
     // UIO:
     [0]     : input sync
-    [1]     : unused
-    [2]     : unused
+    [1]     : data input from above
+    [2]     : data input from below
     [3]     : unused
     [4]     : unused
     [5]     : unused
@@ -138,14 +139,14 @@ module tt_um_GOL #(
 
     reg [2:0] game_map    [255:0];    // 16x16 Game of Life grid
 
-    reg  game_map_history [30:0];     // holds the game_map's history for last few areas (2W-1 bits).
-    reg  row0             [15:0];     // holds the game_map's row zero.
-    reg  neighbor_state;              // the neighbor's state
+    reg game_map_history [30:0];     // holds the game_map's history for last few areas (2W-1 bits).
+    reg row0             [15:0];     // holds the game_map's row zero.
+    reg neighbor_state;              // the neighbor's state
 
-    reg  top_input        [15:0];
-    reg  bottom_input     [15:0];
-    reg  left_input       [17:0];
-    reg  right_input      [17:0];
+    reg top_input        [15:0];
+    reg bottom_input     [15:0];
+    reg left_input       [17:0];
+    reg right_input      [17:0];
 
     reg [7:0] alive_count;                  // counts the amount alive
     reg [7:0] last_alive_count;             // counts the amount alive last time
