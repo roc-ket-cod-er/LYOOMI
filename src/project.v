@@ -127,15 +127,16 @@ module tt_um_GOL #(
 
     localparam readhi1 = 4'd5;      // 750 ns high (6 cycles)
 
-    reg [2:0] game_map          [255:0];    // 16x16 Game of Life grid
-    reg [2:0] game_map_history  [30:0];     // holds the game_map's history for last few areas [(2W-1 bits)*2 bits for color].
-    reg [2:0] row0              [15:0];     // holds the game_map's row zero.
-    reg [2:0] neighbor_state;               // the neighbor's state
+    reg [2:0] game_map    [255:0];    // 16x16 Game of Life grid
 
-    reg       top_input         [15:0];
-    reg       bottom_input      [15:0];
-    reg       left_input        [17:0];
-    reg       right_input       [17:0];
+    reg  game_map_history [30:0];     // holds the game_map's history for last few areas (2W-1 bits).
+    reg  row0             [15:0];     // holds the game_map's row zero.
+    reg  neighbor_state;              // the neighbor's state
+
+    reg  top_input        [15:0];
+    reg  bottom_input     [15:0];
+    reg  left_input       [17:0];
+    reg  right_input      [17:0];
 
     reg [7:0] alive_count;                  // counts the amount alive
     reg [7:0] last_alive_count;             // counts the amount alive last time
@@ -313,7 +314,7 @@ module tt_um_GOL #(
         else if (nbr_idx < cell_index)                                  // if the neighbor we're looking at has already been modified
             neighbor_state = game_map_history[history_index];           // then extract the pair from the game map history
         else
-            neighbor_state = game_map[nbr_idx];         // otherwise if its an unedited square just do normal stuff
+            neighbor_state = (game_map[nbr_idx] == dead) ? 1'b0 : 1'b1;         // otherwise if its an unedited square just do normal stuff
     end
 
     /* Main Clock Loop */
@@ -399,14 +400,14 @@ module tt_um_GOL #(
                 end
 
             end else if (state == SDECIDE) begin
-                game_map_history[0] <= current_cell_state;
+                game_map_history[0] <= (current_cell_state == dead) ? 1'b0 : 1'b0;
                 for (i = 1; i < 31; i = i + 1)
                     game_map_history[i] <= game_map_history[i - 1];
 
                 if (cell_index[7:4] == 4'b0)
-                    row0[cell_index[3:0]] <= current_cell_state;
+                    row0[cell_index[3:0]] <= (current_cell_state == dead) ? 1'b0 : 1'b0;
 
-                if (is_alive(current_cell_state)) begin
+                if (current_cell_state == dead) begin
                     /* if its alive */
                     if (neighbor_count == 4'd2) begin
                         game_map[cell_index] <= nei2;      // make it green if there are two neighbors
