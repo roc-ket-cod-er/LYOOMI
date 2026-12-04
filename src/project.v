@@ -100,12 +100,12 @@ module tt_um_GOL #(
     localparam SDECIDE = 3'b010;
     localparam SWRITE  = 3'b011;
     localparam SWAIT   = 3'b100;
-    // localparam SRAW    = 3'b101;
-    localparam SDIM    = 3'b110;
+    localparam SCOMMS  = 3'b101;
+    // localparam SXXX    = 3'b110;
     localparam SIDLE   = 3'b111;
 
     // brighter versions
-    localparam white     = 24'hFFFFFF;  // max brightness white
+    localparam raw_white = 24'hFFFFFF;  // max brightness white
     localparam raw_green = 24'hA80028;  // Bright Mint Emerald  (G:A8, R:00, B:28)
     localparam raw_blue  = 24'h3800D8;  // Electric Sky Blue    (G:38, R:00, B:D8)
     localparam raw_red   = 24'h00A8B4;  // Electric Purple      (G:00, R:A8, B:B4)
@@ -252,6 +252,7 @@ module tt_um_GOL #(
     wire [23:0] green = dim_color(raw_green, {brightness, 1'd0});
     wire [23:0] red   = dim_color(raw_red,   {brightness, 1'd0});
     wire [23:0] blue  = dim_color(raw_blue,  {brightness, 1'd0});
+    wire [23:0] white = dim_color(raw_white, {brightness, 1'd0});
 
     reg  [23:0] px_color;
     wire [10:0] write_result = write_color(px_color, counter[8:4], counter[3:0]);
