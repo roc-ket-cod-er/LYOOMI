@@ -100,11 +100,12 @@ module tt_um_GOL #(
     localparam SDECIDE = 3'b010;
     localparam SWRITE  = 3'b011;
     localparam SWAIT   = 3'b100;
-    localparam SRAW    = 3'b101;    // reset after write
+    // localparam SRAW    = 3'b101;
     localparam SDIM    = 3'b110;
     localparam SIDLE   = 3'b111;
 
     // brighter versions
+    localparam white     = 24'hFFFFFF;  // max brightness white
     localparam raw_green = 24'hA80028;  // Bright Mint Emerald  (G:A8, R:00, B:28)
     localparam raw_blue  = 24'h3800D8;  // Electric Sky Blue    (G:38, R:00, B:D8)
     localparam raw_red   = 24'h00A8B4;  // Electric Purple      (G:00, R:A8, B:B4)
@@ -262,9 +263,10 @@ module tt_um_GOL #(
 
     always @(*) begin
         case (current_cell_state)
-            nei2 : px_color = green;
-            nei3 : px_color = red;
-            newb : px_color = blue;
+            nei2: px_color = green;
+            nei3: px_color = red;
+            newb: px_color = dim_color(blue, 3'd7-dim_amount);
+            jded: px_color = dim_color(white, dim_amount);
             default: px_color = black;
         endcase
 
@@ -409,31 +411,27 @@ module tt_um_GOL #(
                     // If the next bit of the color string is the 25th (remember 0 is 1)
                     if (cell_index == 8'd255) begin
                         // If its also the 256th LED, then go onto LED reset
-                        cell_index        <= 8'd0;
-                        counter           <= 24'd0;
-                        state <= SRAW;
+                        cell_index  <= 8'd0;
+                        counter     <= 24'd0;
+                        state       <= SWAIT;
+
+                        if (dim_amount == 0) begin
+                            alive_count       <= 8'd0;
+                            last_alive_count  <= alive_count;
+                            last2_alive_count <= last_alive_count;
+                            
+                            if (alive_count == last_alive_count || alive_count == last2_alive_count) begin
+                                if (stagnant_counter != 5'd31)
+                                    stagnant_counter <= stagnant_counter + 5'd1;
+                            end else begin
+                                stagnant_counter <= 5'd0;
+                            end
+                        end
                     end else begin
                         // otherwise go to the next led!
                         cell_index <= cell_index + 8'd1;
                         counter    <= 24'd0;
                     end
-                end
-
-            end else if (state == SRAW) begin
-                alive_count       <= 8'd0;
-                last_alive_count  <= alive_count;
-                last2_alive_count <= last_alive_count;
-                
-                if (alive_count == last_alive_count || alive_count == last2_alive_count) begin
-                    if (stagnant_counter == 5'd31) begin
-                        state <= SWAIT;
-                    end else begin
-                        stagnant_counter <= stagnant_counter + 5'd1;
-                        state            <= SWAIT;
-                    end
-                end else begin
-                    stagnant_counter <= 5'd0;
-                    state            <= SWAIT;
                 end
 
             end else if (state == SWAIT) begin
