@@ -143,7 +143,7 @@ module tt_um_GOL #(
     reg row0             [15:0];     // holds the game_map's row zero.
     reg neighbor_state;              // the neighbor's state
 
-    reg up_data    [15:0];
+    reg up_data     [15:0];
     reg down_data   [15:0];
     reg left_data   [17:0];
     reg right_data  [17:0];
@@ -462,7 +462,7 @@ module tt_um_GOL #(
                     if (cell_index == 8'd255) begin
                         // If its also the 256th LED, then go onto LED reset
                         cell_index  <= 8'd0;
-                        counter     <= 24'd0;
+                        counter     <= 24'd2816;    // compenstates for the 11 * 256 cycles it takes to write.
                         state       <= SWAIT;
 
                         if (dim_amount == 0) begin
