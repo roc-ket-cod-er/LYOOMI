@@ -480,15 +480,12 @@ module tt_um_GOL #(
                         state      <= SWRITE;
                     end
 
-                if (is_ready) begin
+                if (is_ready && play) begin
                     ready          <= 1'b0;
                     check          <= 3'd0;
                     neighbor_count <= 4'd0;
-                    if (play)
-                        state <= SCHECK;
-                    else
-                        counter <= 24'd0;
-                        
+                    state <= SCHECK;
+                    
                     if (stagnant_counter == 5'd31)
                         state <= SINIT;
                 end
