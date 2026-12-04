@@ -274,15 +274,6 @@ module tt_um_GOL #(
         };
     endfunction
 
-    function is_alive;
-        input [2:0] cell_state;
-
-        if (cell_state == dead || cell_state == jded)
-            is_alive = 1'b0;
-        else
-            is_alive = 1'b1;
-    endfunction
-
     // different speeds! higher speed = faster run
     wire [23:0] cycles_to_wait = WAIT_CYCLES >> speed;
 
@@ -390,7 +381,7 @@ module tt_um_GOL #(
                 end
 
             end else if (state == SCHECK) begin
-                if (is_alive(neighbor_state))
+                if (neighbor_state)
                     neighbor_count <= neighbor_count + 4'd1;
 
                 if (check == 3'd7) begin
@@ -400,14 +391,14 @@ module tt_um_GOL #(
                 end
 
             end else if (state == SDECIDE) begin
-                game_map_history[0] <= (current_cell_state == dead) ? 1'b0 : 1'b0;
+                game_map_history[0] <= (current_cell_state != dead);
                 for (i = 1; i < 31; i = i + 1)
                     game_map_history[i] <= game_map_history[i - 1];
 
                 if (cell_index[7:4] == 4'b0)
-                    row0[cell_index[3:0]] <= (current_cell_state == dead) ? 1'b0 : 1'b0;
+                    row0[cell_index[3:0]] <= (current_cell_state != dead);
 
-                if (current_cell_state == dead) begin
+                if (current_cell_state != dead) begin
                     /* if its alive */
                     if (neighbor_count == 4'd2) begin
                         game_map[cell_index] <= nei2;      // make it green if there are two neighbors
@@ -416,7 +407,7 @@ module tt_um_GOL #(
                         game_map[cell_index] <= nei3;      // make it red if there are three neighbors (i think its more likely to die)
                         alive_count <= alive_count + 8'd1;
                     end else begin
-                        game_map[cell_index] <= jded;
+                        game_map[cell_index] <= dead;
                     end
                 end else begin
                     if (neighbor_count == 4'd3) begin
