@@ -125,6 +125,8 @@ module tt_um_GOL #(
     localparam hi1  = 4'd7;         // 1000 ns high
     localparam low1 = CYCLE_LEN;    // 375 ns low
 
+    localparam readhi1 = 4'd5;      // 750 ns high (6 cycles)
+
     reg [2:0] game_map          [255:0];    // 16x16 Game of Life grid
     reg [2:0] game_map_history  [30:0];     // holds the game_map's history for last few areas [(2W-1 bits)*2 bits for color].
     reg [2:0] row0              [15:0];     // holds the game_map's row zero.
@@ -181,12 +183,22 @@ module tt_um_GOL #(
             bit_done = 1'b0;
     endfunction
 
+    /* returns {bit_done[5], value[4], next_bit_timer[3:0]} */
     function [5:0] read_bit;
         input       value_to_read;
         input [3:0] bit_timer;
 
         if (value_to_read) begin
-            ;
+            read_bit = {2'b00, bit_timer + 4'd1};
+        end else begin
+            if (bit_timer == 3'd0) begin
+                read_bit = 5'b0;
+            end else begin
+                if (bit_timer >= (readhi1))     // if its 750 ns or more (typ will be 1000 ns, so 250 ns buffer)
+                    read_bit = {1'b1, 1'b1, bit_timer + 4'd1};
+                else                            // if its less than 750 ns (typ will be 375, so 375 ns bufffer)
+                    read_bit = {1'b1, 1'b0, bit_timer + 4'd1};
+            end
         end
 
     endfunction
@@ -257,7 +269,7 @@ module tt_um_GOL #(
     endfunction
 
     function is_alive;
-        input [1:0] cell_state;
+        input [2:0] cell_state;
 
         if (cell_state == dead || cell_state == jded)
             is_alive = 1'b0;
