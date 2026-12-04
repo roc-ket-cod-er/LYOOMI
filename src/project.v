@@ -352,6 +352,8 @@ module tt_um_GOL #(
             rc_sync2            <= 1'b0;
             playbuff            <= 1'b0;
             play                <= 1'b0;
+            is_ready_buff       <= 1'b0;
+            is_ready            <= 1'b0;
             led_drive           <= 1'b0;
             last_rc             <= 1'b0;
             started             <= 1'b0;
