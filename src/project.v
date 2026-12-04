@@ -27,7 +27,7 @@ module tt_um_GOL #(
     assign uio_out = 8'd0;
 
     // List all unused inputs to prevent warnings
-    wire _unused = &{ena, ui_in[7:6], uio_in[7:1], 1'b0};
+    wire _unused = &{ena, uio_in[7:3], 1'b0};
 
     /* Input map:
 
@@ -55,6 +55,10 @@ module tt_um_GOL #(
     wire [1:0] speed_raw    = ui_in[5:4];
     wire       is_ready_raw = uio_in[0];
 
+    wire left_pin_raw  = ui_in[6];
+    wire right_pin_raw = ui_in[7];
+    wire up_pin_raw    = uio_in[1];
+    wire down_pin_raw  = uio_in[2];
 
     reg led_drive;
     // drive outputs
@@ -62,6 +66,11 @@ module tt_um_GOL #(
     assign uo_out[0] = led_drive;
 
 	/* Make registers */
+    reg [3:0] left_bit_counter;
+    reg [3:0] right_bit_counter;
+    reg [3:0] up_bit_counter;
+    reg [3:0] down_bit_counter;
+
 	reg [15:0] rng;				// make a register as the random number generator at any point of time
 	reg [2:0] state;			// Allow there to be many states
 
@@ -209,7 +218,6 @@ module tt_um_GOL #(
         end
     endfunction
 
-
     function [5:0] write_bit;
         input       bit_to_write;
         input [3:0] bit_timer;
@@ -291,6 +299,8 @@ module tt_um_GOL #(
     wire [7:0] nbr_idx       = neighbor_index(cell_index, check);
     wire [4:0] history_index = cell_index[4:0] - nbr_idx[4:0] - 5'd1;   // subtracts just fine thanks to how 5-bits wrap around!
 
+    wire from_above = read_bit();
+
     always @(*) begin
         case (current_cell_state)
             nei2: px_color = green;
@@ -340,6 +350,10 @@ module tt_um_GOL #(
             last2_alive_count   <= 8'd0;
             stagnant_counter    <= 5'd0;
             neighbor_count      <= 4'd0;
+            left_bit_counter    <= 4'd0;
+            right_bit_counter   <= 4'd0;
+            up_bit_counter      <= 4'd0;
+            down_bit_counter    <= 4'd0;
             dim_amount          <= 3'd0;
             check               <= 3'd0;
             brightbuff          <= 2'b0;
