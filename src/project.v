@@ -442,6 +442,7 @@ module tt_um_GOL #(
                     ready <= 1'b1;
 
                 if (is_ready) begin
+                    ready          <= 1'b0;
                     check          <= 3'd0;
                     neighbor_count <= 4'd0;
                     if (play)
