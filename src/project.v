@@ -137,16 +137,16 @@ module tt_um_GOL #(
 
     localparam readhi1 = 4'd5;      // 750 ns high (6 cycles)
 
-    reg [2:0] game_map    [255:0];    // 16x16 Game of Life grid
+    reg [2:0] game_map   [255:0];    // 16x16 Game of Life grid
 
     reg game_map_history [30:0];     // holds the game_map's history for last few areas (2W-1 bits).
     reg row0             [15:0];     // holds the game_map's row zero.
     reg neighbor_state;              // the neighbor's state
 
-    reg top_input        [15:0];
-    reg bottom_input     [15:0];
-    reg left_input       [17:0];
-    reg right_input      [17:0];
+    reg up_data    [15:0];
+    reg down_data   [15:0];
+    reg left_data   [17:0];
+    reg right_data  [17:0];
 
     reg [7:0] alive_count;                  // counts the amount alive
     reg [7:0] last_alive_count;             // counts the amount alive last time
@@ -300,7 +300,10 @@ module tt_um_GOL #(
     wire [7:0] nbr_idx       = neighbor_index(cell_index, check);
     wire [4:0] history_index = cell_index[4:0] - nbr_idx[4:0] - 5'd1;   // subtracts just fine thanks to how 5-bits wrap around!
 
-    wire from_above = read_bit();
+    wire [5:0] from_up = read_bit(up_data, up_bit_counter);
+    wire [5:0] from_down = read_bit(down_data, down_bit_counter);
+    wire [5:0] from_left = read_bit(left_data, left_bit_counter);
+    wire [5:0] from_right = read_bit(right_data, right_bit_counter);
 
     always @(*) begin
         case (current_cell_state)
