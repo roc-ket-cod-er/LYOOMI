@@ -119,6 +119,12 @@ module tt_um_GOL #(
 
     localparam CYCLE_LEN = 4'd10;
 
+    localparam hi0  = 4'd2;         // 375 ns high
+    localparam low0 = CYCLE_LEN;    // 1000 ns low
+
+    localparam hi1  = 4'd7;         // 1000 ns high
+    localparam low1 = CYCLE_LEN;    // 375 ns low
+
     reg [2:0] game_map          [255:0];    // 16x16 Game of Life grid
     reg [2:0] game_map_history  [30:0];     // holds the game_map's history for last few areas [(2W-1 bits)*2 bits for color].
     reg [2:0] row0              [15:0];     // holds the game_map's row zero.
@@ -175,15 +181,20 @@ module tt_um_GOL #(
             bit_done = 1'b0;
     endfunction
 
+    function [5:0] read_bit;
+        input       value_to_read;
+        input [3:0] bit_timer;
+
+        if (value_to_read) begin
+            ;
+        end
+
+    endfunction
+
+
     function [5:0] write_bit;
         input       bit_to_write;
         input [3:0] bit_timer;
-
-        localparam hi0  = 4'd2;
-        localparam low0 = CYCLE_LEN;
-
-        localparam hi1  = 4'd7;
-        localparam low1 = CYCLE_LEN;
 
         if (bit_to_write) begin
             if (bit_timer <= hi1) begin
@@ -243,6 +254,15 @@ module tt_um_GOL #(
             dim_channel(color[15:8], shift),
             dim_channel(color[7:0], shift)
         };
+    endfunction
+
+    function is_alive;
+        input [1:0] cell_state;
+
+        if (cell_state == dead || cell_state == jded)
+            is_alive = 1'b0;
+        else
+            is_alive = 1'b1;
     endfunction
 
     // different speeds! higher speed = faster run
@@ -350,7 +370,7 @@ module tt_um_GOL #(
                 end
 
             end else if (state == SCHECK) begin
-                if (neighbor_state != dead && neighbor_state != jded)
+                if (is_alive(neighbor_state))
                     neighbor_count <= neighbor_count + 4'd1;
 
                 if (check == 3'd7) begin
@@ -367,7 +387,7 @@ module tt_um_GOL #(
                 if (cell_index[7:4] == 4'b0)
                     row0[cell_index[3:0]] <= current_cell_state;
 
-                if (current_cell_state != dead && current_cell_state != jded) begin
+                if (is_alive(current_cell_state)) begin
                     /* if its alive */
                     if (neighbor_count == 4'd2) begin
                         game_map[cell_index] <= nei2;      // make it green if there are two neighbors
