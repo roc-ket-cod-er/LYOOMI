@@ -614,7 +614,16 @@ module tt_um_GOL #(
                 end
 
                 /* reading */
+                rx_timer <= rx_result[3:0];
 
+                if (rx_result[5]) begin
+                    case (transfdir)
+                        2'd0: down_data  <= {rx_result[4], down_data [14:0]};
+                        2'd1: up_data    <= {rx_result[4], up_data   [14:0]};
+                        2'd2: right_data <= {rx_result[4], right_data[14:0]};
+                        2'd3: left_data  <= {rx_result[4], left_data [14:0]};
+                    endcase
+                end
             end
         end
     end
