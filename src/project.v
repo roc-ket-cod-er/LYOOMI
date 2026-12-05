@@ -351,22 +351,18 @@ module tt_um_GOL #(
             2'd0: begin
                 tx_cell_index = {4'd00, tx_bit_index};    // top row, so y=00
                 active_rx_pin = down_pin;
-                up_pin_out    = active_tx_pin;
 
             end 2'd1: begin 
                 tx_cell_index = {4'd15, tx_bit_index};    // bottom row, so y=15
                 active_rx_pin = up_pin;
-                down_pin_out  = active_tx_pin;
 
             end 2'd2: begin
                 tx_cell_index = {tx_bit_index, 4'd00};    // leftmost row, so x=00
                 active_rx_pin = right_pin;
-                left_pin_out  = active_tx_pin;
                 
             end 2'd3: begin
                 tx_cell_index = {tx_bit_index, 4'd15};    // rightmost row so x=15
                 active_rx_pin = left_pin;
-                right_pin_out = active_tx_pin;
             end
         endcase
 
@@ -607,6 +603,18 @@ module tt_um_GOL #(
             end else if (state == SCOMMS) begin
                 tx_timer <= tx_result[3:0];
                 
+                up_pin_out    <= 1'b0;
+                down_pin_out  <= 1'b0;
+                left_pin_out  <= 1'b0;
+                right_pin_out <= 1'b0;
+
+                case (transfdir)
+                    // recall from the neighbor index function that the format is {y, x}
+                    2'd0: up_pin_out    = active_tx_pin;
+                    2'd1: down_pin_out  = active_tx_pin;
+                    2'd2: left_pin_out  = active_tx_pin;
+                    2'd3: right_pin_out = active_tx_pin;
+                endcase
             end
         end
     end
