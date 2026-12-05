@@ -453,7 +453,6 @@ module tt_um_GOL #(
             play                    <= 1'b0;
             is_ready_buff           <= 1'b0;
             is_ready                <= 1'b0;
-            led_drive               <= 1'b0;
             up_pin_out              <= 1'b0;
             down_pin_out            <= 1'b0;
             left_pin_out            <= 1'b0;
@@ -461,6 +460,15 @@ module tt_um_GOL #(
             last_rc                 <= 1'b0;
             started                 <= 1'b0;
             ready                   <= 1'b0;
+            led_drive               <= 1'b0;
+            up_pin_buff             <= 1'b0;
+            down_pin_buff           <= 1'b0;
+            left_pin_buff           <= 1'b0;
+            right_pin_buff          <= 1'b0;
+            up_pin                  <= 1'b0;
+            down_pin                <= 1'b0;
+            left_pin                <= 1'b0;
+            right_pin               <= 1'b0;
 
             state <= SIDLE;
         end
