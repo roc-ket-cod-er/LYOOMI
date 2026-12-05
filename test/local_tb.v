@@ -43,9 +43,9 @@ module tb;
     integer i;
     integer errors;
 
-    // 40 000 wait cycles, of which 22528 are writing and the rest 17472 are waiting, which is 2184 cycles in between each, or 273 µs.
+    // 70 000 wait cycles, of which 67 584 are writing (8448 µs) and the rest 2416 are waiting (273 µs).
     tt_um_GOL #(
-        .WAIT_CYCLES(24'd40_000)
+        .WAIT_CYCLES(24'd70_000)
     ) dut (
         .ui_in(ui_in),
         .uio_in(uio_in),

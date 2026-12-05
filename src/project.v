@@ -448,6 +448,7 @@ module tt_um_GOL #(
                     state          <= SCHECK;
                 end
 
+            // takes ~8448 µs per write, plus minimum 200 µs wait
             end else if (state == SWRITE) begin
                 // counter will always equal 21'd0 on the first loop.
                 // counter[8:4]  -> LED data bit index (0..23, GRB MSB first)
@@ -462,7 +463,7 @@ module tt_um_GOL #(
                     if (cell_index == 8'd255) begin
                         // If its also the 256th LED, then go onto LED reset
                         cell_index  <= 8'd0;
-                        counter     <= 24'd2816;    // compenstates for the 11 * 256 cycles it takes to write.
+                        counter     <= 24'd67_584;    // compenstates for the 11 cycles per bit, 24 bits per led, and then 256 LEDs: 11 * 24 * 256
                         state       <= SWAIT;
 
                         if (dim_amount == 0) begin
