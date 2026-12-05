@@ -593,6 +593,8 @@ module tt_um_GOL #(
                     // give the signals some times to clear syncronization registers
                     if (transfdir == 2'd3)
                         state <= SCHECK;
+                    else
+                        counter <= 24'd100;
                     transfdir <= transfdir + 2'd1;
 
                 // only run if the counter hasn't been set to zero for waiting
