@@ -332,15 +332,9 @@ module tt_um_GOL #(
     wire [7:0] nbr_idx       = neighbor_index(cell_index, check);
     wire [4:0] history_index = cell_index[4:0] - nbr_idx[4:0] - 5'd1;
 
-    wire [5:0] from_up = read_bit(up_pin, up_bit_read_counter);
-    wire [5:0] from_down = read_bit(down_pin, down_bit_read_counter);
-    wire [5:0] from_left = read_bit(left_pin, left_bit_read_counter);
-    wire [5:0] from_right = read_bit(right_pin, right_bit_read_counter);
-
-    wire [5:0] up_write_result = write_bit(up_to_write, up_bit_write_counter);
-    wire [5:0] down_write_result = write_bit(down_to_write, down_bit_write_counter);
-    wire [5:0] left_write_result = write_bit(left_to_write, left_bit_write_counter);
-    wire [5:0] right_write_result = write_bit(right_to_write, right_bit_write_counter);
+    wire tx_bit_value = (game_map[tx_cell_index != dead]);
+    wire [5:0] rx_result = read_bit(active_rx_pin, rx_timer);
+    wire [5:0] tx_result = write_bit(tx_bit_val, tx_timer);
 
     always @(*) begin
         case (current_cell_state)
