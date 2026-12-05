@@ -83,11 +83,11 @@ module tb;
                     r = grb[15:8];
                     b = grb[7:0];
 
-                    if (grb == 24'h000000) begin
-                        $write("\033[38;2;70;70;70m. \033[0m");
-                    end else begin
+                    // if (grb == 24'h000000) begin
+                    //     $write("\033[38;2;70;70;70m. \033[0m");
+                    // end else begin
                         $write("\033[48;2;%0d;%0d;%0dm  \033[0m", r, g, b);
-                    end
+                    // end
                 end
                 $display("");
             end
