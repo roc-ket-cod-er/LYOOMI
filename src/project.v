@@ -163,7 +163,6 @@ module tt_um_GOL #(
     reg [4:0] stagnant_counter;             // counts the frames for which no movement
 
     integer i;
-    integer j;
 
     // Calculate the index of a neighbor, wrapping X and Y independently
     function [7:0] neighbor_index;
@@ -522,13 +521,23 @@ module tt_um_GOL #(
                     end
 
                 if (is_ready && play) begin
+                    state          <= SCOMMS;
                     ready          <= 1'b0;
                     check          <= 3'd0;
                     neighbor_count <= 4'd0;
-                    state <= SCHECK;
+
+                    up_bit_counter <= 4'd0;
+                    down_bit_counter <= 4'd0;
+                    left_bit_counter <= 4'd0;
+                    right_bit_counter <= 4'd0;
+
+                    up_data <= 16'd0;
+                    down_data <= 16'd0;
+                    left_data <= 16'd0;
+                    right_data <= 16'd0;
                     
-                    if (stagnant_counter == 5'd31)
-                        state <= SINIT;
+                    // if (stagnant_counter == 5'd31)
+                    //     state <= SINIT;
                 end
             
             end else if (state == SCOMMS) begin
@@ -549,6 +558,15 @@ module tt_um_GOL #(
                 if (from_right[5]) begin
                     right_data <= {right_data[14:0], from_right[4]};
                 end
+
+                if (up_bit_counter == 4'd15)
+                    up_data <= 16'd0;
+                if (down_bit_counter == 4'd15)
+                    down_data <= 16'd0;
+                if (left_bit_counter == 4'd15)
+                    left_data <= 16'd0;
+                if (right_bit_counter == 4'd15)
+                    right_data <= 16'd0;
             end
         end
     end
