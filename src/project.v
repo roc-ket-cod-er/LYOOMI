@@ -20,7 +20,7 @@ module tt_um_GOL #(
     input  wire       clk,      // clock
     input  wire       rst_n     // reset_n - low to reset
 );
-    reg ready; // high: high-z; low: 0;
+    reg ready;  // high: high-z; low: 0;
 
     // Enable all IOs as inputs/high-z (and if any is later driven it will be low).
     assign uio_oe  = {7'd0, ~ready};
@@ -67,11 +67,6 @@ module tt_um_GOL #(
     assign uo_out[0] = led_drive;
 
 	/* Make registers */
-    reg [3:0] left_bit_counter;
-    reg [3:0] right_bit_counter;
-    reg [3:0] up_bit_counter;
-    reg [3:0] down_bit_counter;
-
 	reg [15:0] rng;				// make a register as the random number generator at any point of time
 	reg [2:0] state;			// Allow there to be many states
 
@@ -142,6 +137,11 @@ module tt_um_GOL #(
     reg game_map_history [30:0];     // holds the game_map's history for last few areas (2W-1 bits).
     reg row0             [15:0];     // holds the game_map's row zero.
     reg neighbor_state;              // the neighbor's state
+    
+    reg [3:0] left_bit_counter;
+    reg [3:0] right_bit_counter;
+    reg [3:0] up_bit_counter;
+    reg [3:0] down_bit_counter;
 
     reg [15:0] up_data;
     reg [15:0] down_data;
@@ -314,12 +314,12 @@ module tt_um_GOL #(
             default: px_color = black;
         endcase
 
-        if (cell_index[7:4] == 4'd15 && nbr_idx[7:4] == 4'd0)        // If the cell's y is 15 and the neighbor that we are looking at is looping around back to the top.
+        if (cell_index[7:4] == 4'd15 && nbr_idx[7:4] == 4'd0)       // If the cell's y is 15 and the neighbor that we are looking at is looping around back to the top.
             neighbor_state = row0[nbr_idx[3:0]];                    // then its just from the row0 copy we are holding on to.
         else if (nbr_idx < cell_index)                                  // if the neighbor we're looking at has already been modified
             neighbor_state = game_map_history[history_index];           // then extract the pair from the game map history
         else
-            neighbor_state = (game_map[nbr_idx] == dead) ? 1'b0 : 1'b1;         // otherwise if its an unedited square just do normal stuff
+            neighbor_state = (game_map[nbr_idx] == dead) ? 1'b0 : 1'b1;     // otherwise if its an unedited square just do normal stuff
     end
 
     /* Main Clock Loop */
@@ -508,6 +508,9 @@ module tt_um_GOL #(
                     if (stagnant_counter == 5'd31)
                         state <= SINIT;
                 end
+            
+            end else if (state == SCOMMS) begin
+                if (1) ;
             end
         end
     end
