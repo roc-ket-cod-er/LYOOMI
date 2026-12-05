@@ -540,6 +540,15 @@ module tt_um_GOL #(
                 if (from_up[5]) begin
                     up_data = {up_data[14:0], from_up[4]};
                 end
+                if (from_down[5]) begin
+                    down_data = {down_data[14:0], from_down[4]};
+                end
+                if (from_left[5]) begin
+                    left_data = {left_data[14:0], from_left[4]};
+                end
+                if (from_right[5]) begin
+                    right_data = {right_data[14:0], from_right[4]};
+                end
             end
         end
     end
