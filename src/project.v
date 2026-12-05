@@ -589,7 +589,6 @@ module tt_um_GOL #(
             end else if (state == SCOMMS) begin
                 /* writing */
                 tx_timer <= tx_result[3:0];
-                tx_bit_index <= tx_bit_index + 4'b1;
 
                 up_pin_out    <= 1'b0;
                 down_pin_out  <= 1'b0;
@@ -605,6 +604,7 @@ module tt_um_GOL #(
                 endcase
 
                 if (tx_result[5]) begin
+                    tx_bit_index <= tx_bit_index + 4'b1;
                     if (tx_bit_index == 4'd15) begin
                         transfdir <= transfdir + 2'd1;
                         if (transfdir == 2'd3) begin
@@ -618,10 +618,10 @@ module tt_um_GOL #(
 
                 if (rx_result[5]) begin
                     case (transfdir)
-                        2'd0: down_data  <= {rx_result[4], down_data [14:0]};
-                        2'd1: up_data    <= {rx_result[4], up_data   [14:0]};
-                        2'd2: right_data <= {rx_result[4], right_data[14:0]};
-                        2'd3: left_data  <= {rx_result[4], left_data [14:0]};
+                        2'd0: down_data  <= {rx_result[4], down_data [15:1]};       // inputs the new bit at the index 15
+                        2'd1: up_data    <= {rx_result[4], up_data   [15:1]};       // inputs the new bit at the index 15
+                        2'd2: right_data <= {rx_result[4], right_data[15:1]};       // inputs the new bit at the index 15
+                        2'd3: left_data  <= {rx_result[4], left_data [15:1]};       // inputs the new bit at the index 15
                     endcase
                 end
             end
