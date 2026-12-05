@@ -380,10 +380,13 @@ module tt_um_GOL #(
         else if (cell_index[3:0] == 4'd15 && nbr_idx[3:0] == 4'd0)
             neighbor_state = right_data[nbr_idx[7:4]];
 
-        else if (nbr_idx < cell_index)                                  // if the neighbor we're looking at has already been modified
-            neighbor_state = game_map_history[history_index];           // then extract the pair from the game map history
+        // if its before (already modified)
+        else if (nbr_idx < cell_index)
+            neighbor_state = game_map_history[history_index];
+
+        // otherwise if its a normal square just do normal stuff
         else
-            neighbor_state = (game_map[nbr_idx] == dead) ? 1'b0 : 1'b1;     // otherwise if its an unedited square just do normal stuff
+            neighbor_state = (game_map[nbr_idx] == dead) ? 1'b0 : 1'b1;
     end
 
     // Update syncronization registers
