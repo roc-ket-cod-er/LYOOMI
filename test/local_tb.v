@@ -14,9 +14,10 @@ module tb;
 
     reg rc_delay = 0;
     reg play = 0;
+    reg [1:0] play_speed = 2'b11;
 
-    wire [7:0] upper_result;
-    wire [7:0] lower_result;
+    wire [7:0] uio_out;
+    wire [7:0] uo_out;
     wire [7:0] oe;
 
     wire led_drive_signal;
@@ -29,10 +30,12 @@ module tb;
     // WS2812B Behavioral LED Strip Receiver state
     reg [23:0] led_strip [255:0]; // Stored as {G[7:0], R[7:0], B[7:0]}
     reg [23:0] shift_reg = 24'd0;
+
     integer bit_cnt = 0;
     integer led_cnt = 0;
     integer gen_cnt = 0;
     integer step_cnt = 0;
+
     realtime t_rise = 0;
     realtime t_fall = 0;
     realtime high_width = 0;
@@ -43,29 +46,27 @@ module tb;
     integer i;
     integer errors;
 
-    // 70 000 wait cycles, of which 67 584 are writing (8448 µs) and the rest 2416 are waiting (273 µs).
-    tt_um_GOL #(
-        .WAIT_CYCLES(24'd70_000)
-    ) dut (
+    tt_um_GOL dut (
         .ui_in(ui_in),
         .uio_in(uio_in),
-        .uio_out(upper_result),
+        .uio_out(uio_out),
         .uio_oe(oe),
         .ena(1'b1),
         .clk(clk),
         .rst_n(rst_n),
-        .uo_out(lower_result)
+        .uo_out(uo_out)
     );
 
     always #62.5 clk = ~clk;
 
     always @(*) begin
-        ui_in[0]  = rc_delay;
-        ui_in[1]  = play;
-        uio_in[0] = ~oe[0]; // Open-drain wired-AND pull-up: goes high only when DUT sets ready=1 (oe[0]=0)
+        ui_in[0]   = rc_delay;
+        ui_in[1]   = play;
+        uio_in[0]  = ~oe[0]; // Open-drain wired-AND pull-up: goes high only when DUT sets ready=1 (oe[0]=0)
+        ui_in[5:4] = play_speed;
     end
 
-    assign led_drive_signal = lower_result[0];
+    assign led_drive_signal = uo_out[0];
 
     // -------------------------------------------------------------------------
     // WS2812B Wire Decoder & TrueColor Terminal Renderer
