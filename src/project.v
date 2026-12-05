@@ -175,7 +175,6 @@ module tt_um_GOL #(
     reg [7:0] tx_cell_index;    // the index for which cell this bit belongs to (in relation to the game map)
 
     reg active_rx_pin;           // holds the value of the active rx pin
-    reg active_tx_pin;           // this value drives the active tx pin
     reg [1:0] transfdir;         // tells us which way we are transmitting from (0 -> up, 1 -> down, 2 -> left, 3 -> right)
 
     reg [15:0] up_data;
@@ -602,7 +601,7 @@ module tt_um_GOL #(
             
             end else if (state == SCOMMS) begin
                 tx_timer <= tx_result[3:0];
-                
+
                 up_pin_out    <= 1'b0;
                 down_pin_out  <= 1'b0;
                 left_pin_out  <= 1'b0;
@@ -610,10 +609,10 @@ module tt_um_GOL #(
 
                 case (transfdir)
                     // recall from the neighbor index function that the format is {y, x}
-                    2'd0: up_pin_out    = active_tx_pin;
-                    2'd1: down_pin_out  = active_tx_pin;
-                    2'd2: left_pin_out  = active_tx_pin;
-                    2'd3: right_pin_out = active_tx_pin;
+                    2'd0: up_pin_out    = tx_result[4];
+                    2'd1: down_pin_out  = tx_result[4];
+                    2'd2: left_pin_out  = tx_result[4];
+                    2'd3: right_pin_out = tx_result[4];
                 endcase
             end
         end
