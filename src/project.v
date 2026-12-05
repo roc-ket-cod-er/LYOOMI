@@ -183,6 +183,11 @@ module tt_um_GOL #(
     reg [15:0] left_data;
     reg [15:0] right_data;
 
+    reg up_to_write;
+    reg down_to_write;
+    reg left_to_write;
+    reg right_to_write;
+
     reg [7:0] alive_count;                  // counts the amount alive
     reg [7:0] last_alive_count;             // counts the amount alive last time
     reg [7:0] last2_alive_count;            // counts the amount alive last to last time
@@ -340,6 +345,11 @@ module tt_um_GOL #(
     wire [5:0] from_left = read_bit(left_pin, left_bit_read_counter);
     wire [5:0] from_right = read_bit(right_pin, right_bit_read_counter);
 
+    wire [5:0] up_write_result = write_bit(up_to_write, up_bit_write_counter);
+    wire [5:0] down_write_result = write_bit(down_to_write, down_bit_write_counter);
+    wire [5:0] left_write_result = write_bit(left_to_write, left_bit_write_counter);
+    wire [5:0] right_write_result = write_bit(right_to_write, right_bit_write_counter);
+
     always @(*) begin
         case (current_cell_state)
             nei2: px_color = green;
@@ -358,7 +368,7 @@ module tt_um_GOL #(
     end
 
     // Update syncronization registers
-    always @(posedge clk) begin
+    always @(posedge clk) begin : syncronization
         rc_sync1 <= rc_delay;
         rc_sync2 <= rc_sync1;
         last_rc  <= rc_sync2;
@@ -387,7 +397,7 @@ module tt_um_GOL #(
     end
 
     /* Main Clock Loop */
-    always @(posedge clk) begin
+    always @(posedge clk) begin : mainloop
         /* Update the LFSR RNG */
         rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
 
@@ -422,6 +432,10 @@ module tt_um_GOL #(
             is_ready_buff           <= 1'b0;
             is_ready                <= 1'b0;
             led_drive               <= 1'b0;
+            up_pin_out              <= 1'b0;
+            down_pin_out            <= 1'b0;
+            left_pin_out            <= 1'b0;
+            right_pin_out           <= 1'b0;
             last_rc                 <= 1'b0;
             started                 <= 1'b0;
             ready                   <= 1'b0;
@@ -597,7 +611,6 @@ module tt_um_GOL #(
                     left_data <= 16'd0;
                 if (right_bit_read_counter == 4'd15)
                     right_data <= 16'd0;
-
                 
             end
         end
