@@ -259,6 +259,7 @@ module tt_um_GOL #(
         end
     endfunction
 
+    /* returns ([5]: done_bit) ([4]: drive_value) ([3:0]: bit timer) */
     function [5:0] write_bit;
         input       bit_to_write;
         input [3:0] bit_timer;
@@ -436,6 +437,10 @@ module tt_um_GOL #(
             down_pin_out            <= 1'b0;
             left_pin_out            <= 1'b0;
             right_pin_out           <= 1'b0;
+            up_to_write             <= 1'b0;
+            down_to_write           <= 1'b0;
+            left_to_write           <= 1'b0;
+            right_to_write          <= 1'b0;
             last_rc                 <= 1'b0;
             started                 <= 1'b0;
             ready                   <= 1'b0;
@@ -611,7 +616,6 @@ module tt_um_GOL #(
                     left_data <= 16'd0;
                 if (right_bit_read_counter == 4'd15)
                     right_data <= 16'd0;
-                
             end
         end
     end
