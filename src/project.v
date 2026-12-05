@@ -168,15 +168,8 @@ module tt_um_GOL #(
     reg left_pin_buff;
     reg right_pin_buff;
     
-    reg [3:0] left_bit_read_counter;
-    reg [3:0] right_bit_read_counter;
-    reg [3:0] up_bit_read_counter;
-    reg [3:0] down_bit_read_counter;
-
-    reg [3:0] left_bit_write_counter;
-    reg [3:0] right_bit_write_counter;
-    reg [3:0] up_bit_write_counter;
-    reg [3:0] down_bit_write_counter;
+    reg [3:0] rx_timer;
+    reg [3:0] tx_timer;
 
     reg [15:0] up_data;
     reg [15:0] down_data;
@@ -336,7 +329,7 @@ module tt_um_GOL #(
     wire [2:0] current_cell_state = game_map[cell_index];
 
     wire [7:0] nbr_idx       = neighbor_index(cell_index, check);
-    wire [4:0] history_index = cell_index[4:0] - nbr_idx[4:0] - 5'd1;   // subtracts just fine thanks to how 5-bits wrap around!
+    wire [4:0] history_index = cell_index[4:0] - nbr_idx[4:0] - 5'd1;
 
     wire [5:0] from_up = read_bit(up_pin, up_bit_read_counter);
     wire [5:0] from_down = read_bit(down_pin, down_bit_read_counter);
