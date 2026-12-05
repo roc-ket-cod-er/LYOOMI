@@ -174,7 +174,8 @@ module tt_um_GOL #(
     reg [3:0] tx_bit_index;     // the index for which bit is being sent rn
     reg [7:0] tx_cell_index;    // the index for which cell this bit belongs to (in relation to the game map)
 
-    reg active_rx_pin;           // holds the value of the active rx pin, opposite to the transfdir (some would say its the transtdir)
+    reg active_rx_pin;           // holds the value of the active rx pin
+    reg active_tx_pin;           // this value drives the active tx pin
     reg [1:0] transfdir;         // tells us which way we are transmitting from (0 -> up, 1 -> down, 2 -> left, 3 -> right)
 
     reg [15:0] up_data;
@@ -332,9 +333,9 @@ module tt_um_GOL #(
     wire [7:0] nbr_idx       = neighbor_index(cell_index, check);
     wire [4:0] history_index = cell_index[4:0] - nbr_idx[4:0] - 5'd1;
 
-    wire tx_bit_value = (game_map[tx_cell_index != dead]);
+    wire tx_bit_value = (game_map[tx_cell_index] != dead);
     wire [5:0] rx_result = read_bit(active_rx_pin, rx_timer);
-    wire [5:0] tx_result = write_bit(tx_bit_val, tx_timer);
+    wire [5:0] tx_result = write_bit(tx_bit_value, tx_timer);
 
     always @(*) begin
         case (current_cell_state)
@@ -350,18 +351,22 @@ module tt_um_GOL #(
             2'd0: begin
                 tx_cell_index = {4'd00, tx_bit_index};    // top row, so y=00
                 active_rx_pin = down_pin;
+                up_pin_out    = active_tx_pin;
 
             end 2'd1: begin 
                 tx_cell_index = {4'd15, tx_bit_index};    // bottom row, so y=15
                 active_rx_pin = up_pin;
+                down_pin_out  = active_tx_pin;
 
             end 2'd2: begin
                 tx_cell_index = {tx_bit_index, 4'd00};    // leftmost row, so x=00
                 active_rx_pin = right_pin;
+                left_pin_out  = active_tx_pin;
                 
             end 2'd3: begin
                 tx_cell_index = {tx_bit_index, 4'd15};    // rightmost row so x=15
                 active_rx_pin = left_pin;
+                right_pin_out = active_tx_pin;
             end
         endcase
 
@@ -411,6 +416,10 @@ module tt_um_GOL #(
         if (!rst_n) begin
             rng                     <= 16'h0A0A;
             counter                 <= 24'd0;
+            up_data                 <= 16'd0;
+            down_data               <= 16'd0;
+            left_data               <= 16'd0;
+            right_data              <= 16'd0;
             cell_index              <= 8'd0;
             alive_count             <= 8'd0;
             last_alive_count        <= 8'd0;
@@ -421,10 +430,10 @@ module tt_um_GOL #(
             right_bit_read_counter  <= 4'd0;
             up_bit_read_counter     <= 4'd0;
             down_bit_read_counter   <= 4'd0;
-            left_bit_write_counter  <= 4'd0;
-            right_bit_write_counter <= 4'd0;
-            up_bit_write_counter    <= 4'd0;
-            down_bit_write_counter  <= 4'd0;
+            rx_timer                <= 4'd0;
+            tx_timer                <= 4'd0;
+            tx_bit_index            <= 4'd0;
+            transfdir               <= 2'd0;
             dim_amount              <= 3'd0;
             check                   <= 3'd0;
             brightbuff              <= 2'b0;
@@ -574,6 +583,7 @@ module tt_um_GOL #(
                         state      <= SWRITE;
                     end
 
+                // only is_ready needs to be checked because that pin is controlled by ready and is_ready will never go high unless released by `ready`
                 if (is_ready && play) begin
                     state          <= SCOMMS;
                     ready          <= 1'b0;
@@ -595,32 +605,8 @@ module tt_um_GOL #(
                 end
             
             end else if (state == SCOMMS) begin
-                up_bit_read_counter <= from_up[3:0];
-                down_bit_read_counter <= from_down[3:0];
-                left_bit_read_counter <= from_left[3:0];
-                right_bit_read_counter <= from_right[3:0];
-
-                if (from_up[5]) begin
-                    up_data <= {up_data[14:0], from_up[4]};
-                end
-                if (from_down[5]) begin
-                    down_data <= {down_data[14:0], from_down[4]};
-                end
-                if (from_left[5]) begin
-                    left_data <= {left_data[14:0], from_left[4]};
-                end
-                if (from_right[5]) begin
-                    right_data <= {right_data[14:0], from_right[4]};
-                end
-
-                if (up_bit_read_counter == 4'd15)
-                    up_data <= 16'd0;
-                if (down_bit_read_counter == 4'd15)
-                    down_data <= 16'd0;
-                if (left_bit_read_counter == 4'd15)
-                    left_data <= 16'd0;
-                if (right_bit_read_counter == 4'd15)
-                    right_data <= 16'd0;
+                tx_timer <= tx_result[3:0];
+                
             end
         end
     end
