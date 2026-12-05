@@ -421,10 +421,6 @@ module tt_um_GOL #(
             last2_alive_count       <= 8'd0;
             stagnant_counter        <= 5'd0;
             neighbor_count          <= 4'd0;
-            left_bit_read_counter   <= 4'd0;
-            right_bit_read_counter  <= 4'd0;
-            up_bit_read_counter     <= 4'd0;
-            down_bit_read_counter   <= 4'd0;
             rx_timer                <= 4'd0;
             tx_timer                <= 4'd0;
             tx_bit_index            <= 4'd0;
@@ -446,10 +442,6 @@ module tt_um_GOL #(
             down_pin_out            <= 1'b0;
             left_pin_out            <= 1'b0;
             right_pin_out           <= 1'b0;
-            up_to_write             <= 1'b0;
-            down_to_write           <= 1'b0;
-            left_to_write           <= 1'b0;
-            right_to_write          <= 1'b0;
             last_rc                 <= 1'b0;
             started                 <= 1'b0;
             ready                   <= 1'b0;
@@ -585,11 +577,6 @@ module tt_um_GOL #(
                     check          <= 3'd0;
                     neighbor_count <= 4'd0;
 
-                    up_bit_read_counter <= 4'd0;
-                    down_bit_read_counter <= 4'd0;
-                    left_bit_read_counter <= 4'd0;
-                    right_bit_read_counter <= 4'd0;
-
                     up_data <= 16'd0;
                     down_data <= 16'd0;
                     left_data <= 16'd0;
@@ -600,7 +587,9 @@ module tt_um_GOL #(
                 end
             
             end else if (state == SCOMMS) begin
+                /* writing */
                 tx_timer <= tx_result[3:0];
+                tx_bit_index <= tx_bit_index + 4'b1;
 
                 up_pin_out    <= 1'b0;
                 down_pin_out  <= 1'b0;
@@ -617,11 +606,15 @@ module tt_um_GOL #(
 
                 if (tx_result[5]) begin
                     if (tx_bit_index == 4'd15) begin
-                        ;
-                    end else begin
-                        tx_bit_index <= tx_bit_index + 4'b1;
+                        transfdir <= transfdir + 2'd1;
+                        if (transfdir == 2'd3) begin
+                            state <= SCHECK;
+                        end
                     end
                 end
+
+                /* reading */
+
             end
         end
     end
