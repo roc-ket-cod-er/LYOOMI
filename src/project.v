@@ -156,7 +156,6 @@ module tt_um_GOL #(
     reg [2:0] game_map   [255:0];    // 16x16 Game of Life grid
 
     reg game_map_history [30:0];     // holds the game_map's history for last few areas (2W-1 bits).
-    reg row0             [15:0];     // holds the game_map's row zero.
     reg neighbor_state;              // the neighbor's state
 
     reg up_pin;
@@ -336,6 +335,9 @@ module tt_um_GOL #(
     wire [5:0] rx_result = read_bit(active_rx_pin, rx_timer);
     wire [5:0] tx_result = write_bit(tx_bit_value, tx_timer);
 
+    // helper wires
+    wire same_row = cell_index[7:4] == nbr_idx[7:4];
+
     always @(*) begin
         case (current_cell_state)
             nei2: px_color = green;
@@ -365,8 +367,22 @@ module tt_um_GOL #(
             end
         endcase
 
-        if (cell_index[7:4] == 4'd15 && nbr_idx[7:4] == 4'd0)       // If the cell's y is 15 and the neighbor that we are looking at is looping around back to the top.
-            neighbor_state = row0[nbr_idx[3:0]];                    // then its just from the row0 copy we are holding on to.
+        // looking down from bottom row
+        if (cell_index[7:4] == 4'd15 && nbr_idx[7:4] == 4'd0)
+            neighbor_state = down_data[nbr_idx[3:0]];
+
+        // looking up from top row
+        else if (cell_index[7:4] == 4'd0 && nbr_idx[7:4] == 4'd15)
+            neighbor_state = up_data[nbr_idx[3:0]];
+
+        // looking left from leftmost row
+        else if (same_row && cell_index[3:0] == 4'd0 && nbr_idx[3:0] == 4'd15)
+            neighbor_state = left_data[nbr_idx[7:4]];
+
+        // looking right from the rightmost row
+        else if (same_row && cell_index[3:0] == 4'd15 && nbr_idx[3:0] == 4'd0)
+            neighbor_state = right_data[nbr_idx[7:4]];
+
         else if (nbr_idx < cell_index)                                  // if the neighbor we're looking at has already been modified
             neighbor_state = game_map_history[history_index];           // then extract the pair from the game map history
         else
@@ -483,9 +499,6 @@ module tt_um_GOL #(
                 game_map_history[0] <= (current_cell_state != dead);
                 for (i = 1; i < 31; i = i + 1)
                     game_map_history[i] <= game_map_history[i - 1];
-
-                if (cell_index[7:4] == 4'b0)
-                    row0[cell_index[3:0]] <= (current_cell_state != dead);
 
                 if (current_cell_state != dead) begin
                     /* if its alive */
