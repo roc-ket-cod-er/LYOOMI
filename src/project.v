@@ -147,10 +147,15 @@ module tt_um_GOL #(
     reg left_pin_buff;
     reg right_pin_buff;
     
-    reg [3:0] left_bit_counter;
-    reg [3:0] right_bit_counter;
-    reg [3:0] up_bit_counter;
-    reg [3:0] down_bit_counter;
+    reg [3:0] left_bit_read_counter;
+    reg [3:0] right_bit_read_counter;
+    reg [3:0] up_bit_read_counter;
+    reg [3:0] down_bit_read_counter;
+
+    reg [3:0] left_bit_write_counter;
+    reg [3:0] right_bit_write_counter;
+    reg [3:0] up_bit_write_counter;
+    reg [3:0] down_bit_write_counter;
 
     reg [15:0] up_data;
     reg [15:0] down_data;
@@ -309,10 +314,10 @@ module tt_um_GOL #(
     wire [7:0] nbr_idx       = neighbor_index(cell_index, check);
     wire [4:0] history_index = cell_index[4:0] - nbr_idx[4:0] - 5'd1;   // subtracts just fine thanks to how 5-bits wrap around!
 
-    wire [5:0] from_up = read_bit(up_pin, up_bit_counter);
-    wire [5:0] from_down = read_bit(down_pin, down_bit_counter);
-    wire [5:0] from_left = read_bit(left_pin, left_bit_counter);
-    wire [5:0] from_right = read_bit(right_pin, right_bit_counter);
+    wire [5:0] from_up = read_bit(up_pin, up_bit_read_counter);
+    wire [5:0] from_down = read_bit(down_pin, down_bit_read_counter);
+    wire [5:0] from_left = read_bit(left_pin, left_bit_read_counter);
+    wire [5:0] from_right = read_bit(right_pin, right_bit_read_counter);
 
     always @(*) begin
         case (current_cell_state)
@@ -367,34 +372,38 @@ module tt_um_GOL #(
 
         /* Synchronous Reset */
         if (!rst_n) begin
-            rng                 <= 16'h0A0A;
-            counter             <= 24'd0;
-            cell_index          <= 8'd0;
-            alive_count         <= 8'd0;
-            last_alive_count    <= 8'd0;
-            last2_alive_count   <= 8'd0;
-            stagnant_counter    <= 5'd0;
-            neighbor_count      <= 4'd0;
-            left_bit_counter    <= 4'd0;
-            right_bit_counter   <= 4'd0;
-            up_bit_counter      <= 4'd0;
-            down_bit_counter    <= 4'd0;
-            dim_amount          <= 3'd0;
-            check               <= 3'd0;
-            brightbuff          <= 2'b0;
-            brightness          <= 2'b0;
-            speedbuff           <= 2'b0;
-            speed               <= 2'b0;
-            rc_sync1            <= 1'b0;
-            rc_sync2            <= 1'b0;
-            playbuff            <= 1'b0;
-            play                <= 1'b0;
-            is_ready_buff       <= 1'b0;
-            is_ready            <= 1'b0;
-            led_drive           <= 1'b0;
-            last_rc             <= 1'b0;
-            started             <= 1'b0;
-            ready               <= 1'b0;
+            rng                     <= 16'h0A0A;
+            counter                 <= 24'd0;
+            cell_index              <= 8'd0;
+            alive_count             <= 8'd0;
+            last_alive_count        <= 8'd0;
+            last2_alive_count       <= 8'd0;
+            stagnant_counter        <= 5'd0;
+            neighbor_count          <= 4'd0;
+            left_bit_read_counter   <= 4'd0;
+            right_bit_read_counter  <= 4'd0;
+            up_bit_read_counter     <= 4'd0;
+            down_bit_read_counter   <= 4'd0;
+            left_bit_write_counter  <= 4'd0;
+            right_bit_write_counter <= 4'd0;
+            up_bit_write_counter    <= 4'd0;
+            down_bit_write_counter  <= 4'd0;
+            dim_amount              <= 3'd0;
+            check                   <= 3'd0;
+            brightbuff              <= 2'b0;
+            brightness              <= 2'b0;
+            speedbuff               <= 2'b0;
+            speed                   <= 2'b0;
+            rc_sync1                <= 1'b0;
+            rc_sync2                <= 1'b0;
+            playbuff                <= 1'b0;
+            play                    <= 1'b0;
+            is_ready_buff           <= 1'b0;
+            is_ready                <= 1'b0;
+            led_drive               <= 1'b0;
+            last_rc                 <= 1'b0;
+            started                 <= 1'b0;
+            ready                   <= 1'b0;
 
             state <= SIDLE;
         end
@@ -526,10 +535,10 @@ module tt_um_GOL #(
                     check          <= 3'd0;
                     neighbor_count <= 4'd0;
 
-                    up_bit_counter <= 4'd0;
-                    down_bit_counter <= 4'd0;
-                    left_bit_counter <= 4'd0;
-                    right_bit_counter <= 4'd0;
+                    up_bit_read_counter <= 4'd0;
+                    down_bit_read_counter <= 4'd0;
+                    left_bit_read_counter <= 4'd0;
+                    right_bit_read_counter <= 4'd0;
 
                     up_data <= 16'd0;
                     down_data <= 16'd0;
@@ -541,10 +550,10 @@ module tt_um_GOL #(
                 end
             
             end else if (state == SCOMMS) begin
-                up_bit_counter <= from_up[3:0];
-                down_bit_counter <= from_down[3:0];
-                left_bit_counter <= from_left[3:0];
-                right_bit_counter <= from_right[3:0];
+                up_bit_read_counter <= from_up[3:0];
+                down_bit_read_counter <= from_down[3:0];
+                left_bit_read_counter <= from_left[3:0];
+                right_bit_read_counter <= from_right[3:0];
 
                 if (from_up[5]) begin
                     up_data <= {up_data[14:0], from_up[4]};
@@ -559,14 +568,16 @@ module tt_um_GOL #(
                     right_data <= {right_data[14:0], from_right[4]};
                 end
 
-                if (up_bit_counter == 4'd15)
+                if (up_bit_read_counter == 4'd15)
                     up_data <= 16'd0;
-                if (down_bit_counter == 4'd15)
+                if (down_bit_read_counter == 4'd15)
                     down_data <= 16'd0;
-                if (left_bit_counter == 4'd15)
+                if (left_bit_read_counter == 4'd15)
                     left_data <= 16'd0;
-                if (right_bit_counter == 4'd15)
+                if (right_bit_read_counter == 4'd15)
                     right_data <= 16'd0;
+
+                
             end
         end
     end
