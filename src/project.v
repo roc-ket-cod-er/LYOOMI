@@ -335,9 +335,6 @@ module tt_um_GOL #(
     wire [5:0] rx_result = read_bit(active_rx_pin, rx_timer);
     wire [5:0] tx_result = write_bit(tx_bit_value, tx_timer);
 
-    // helper wires
-    wire same_row = cell_index[7:4] == nbr_idx[7:4];
-
     always @(*) begin
         case (current_cell_state)
             nei2: px_color = green;
@@ -376,11 +373,11 @@ module tt_um_GOL #(
             neighbor_state = up_data[nbr_idx[3:0]];
 
         // looking left from leftmost row
-        else if (same_row && cell_index[3:0] == 4'd0 && nbr_idx[3:0] == 4'd15)
+        else if (cell_index[3:0] == 4'd0 && nbr_idx[3:0] == 4'd15)
             neighbor_state = left_data[nbr_idx[7:4]];
 
         // looking right from the rightmost row
-        else if (same_row && cell_index[3:0] == 4'd15 && nbr_idx[3:0] == 4'd0)
+        else if (cell_index[3:0] == 4'd15 && nbr_idx[3:0] == 4'd0)
             neighbor_state = right_data[nbr_idx[7:4]];
 
         else if (nbr_idx < cell_index)                                  // if the neighbor we're looking at has already been modified
