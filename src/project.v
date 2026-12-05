@@ -573,6 +573,7 @@ module tt_um_GOL #(
                 // only is_ready needs to be checked because that pin is controlled by ready and is_ready will never go high unless released by `ready`
                 if (is_ready && play) begin
                     state          <= SCOMMS;
+                    counter        <= 24'd100;
                     ready          <= 1'b0;
                     check          <= 3'd0;
                     neighbor_count <= 4'd0;
@@ -587,33 +588,40 @@ module tt_um_GOL #(
                 end
             
             end else if (state == SCOMMS) begin
-                /* writing */
-                tx_timer <= tx_result[3:0];
+                counter <= counter + 24'd1;
+                if (counter == 24'd5) begin
+                    // give the signals some times to clear syncronization registers
+                    if (transfdir == 2'd3)
+                        state <= SCHECK;
+                    transfdir <= transfdir + 2'd1;
 
-                up_pin_out    <= 1'b0;
-                down_pin_out  <= 1'b0;
-                left_pin_out  <= 1'b0;
-                right_pin_out <= 1'b0;
+                // only run if the counter hasn't been set to zero for waiting
+                end else if (counter > 24'd99) begin
+                    /* writing */
+                    tx_timer <= tx_result[3:0];
 
-                case (transfdir)
-                    // recall from the neighbor index function that the format is {y, x}
-                    2'd0: up_pin_out    <= tx_result[4];
-                    2'd1: down_pin_out  <= tx_result[4];
-                    2'd2: left_pin_out  <= tx_result[4];
-                    2'd3: right_pin_out <= tx_result[4];
-                endcase
+                    up_pin_out    <= 1'b0;
+                    down_pin_out  <= 1'b0;
+                    left_pin_out  <= 1'b0;
+                    right_pin_out <= 1'b0;
 
-                if (tx_result[5]) begin
-                    tx_bit_index <= tx_bit_index + 4'b1;
-                    if (tx_bit_index == 4'd15) begin
-                        transfdir <= transfdir + 2'd1;
-                        if (transfdir == 2'd3) begin
-                            state <= SCHECK;
+                    case (transfdir)
+                        // recall from the neighbor index function that the format is {y, x}
+                        2'd0: up_pin_out    <= tx_result[4];
+                        2'd1: down_pin_out  <= tx_result[4];
+                        2'd2: left_pin_out  <= tx_result[4];
+                        2'd3: right_pin_out <= tx_result[4];
+                    endcase
+
+                    if (tx_result[5]) begin
+                        tx_bit_index <= tx_bit_index + 4'b1;
+                        if (tx_bit_index == 4'd15) begin
+                            counter <= 24'd0;
                         end
                     end
                 end
 
-                /* reading */
+                /* reading (always runns)*/
                 rx_timer <= rx_result[3:0];
 
                 if (rx_result[5]) begin
