@@ -300,10 +300,10 @@ module tt_um_GOL #(
     wire [7:0] nbr_idx       = neighbor_index(cell_index, check);
     wire [4:0] history_index = cell_index[4:0] - nbr_idx[4:0] - 5'd1;   // subtracts just fine thanks to how 5-bits wrap around!
 
-    wire [5:0] from_up = read_bit(up_data, up_bit_counter);
-    wire [5:0] from_down = read_bit(down_data, down_bit_counter);
-    wire [5:0] from_left = read_bit(left_data, left_bit_counter);
-    wire [5:0] from_right = read_bit(right_data, right_bit_counter);
+    wire [5:0] from_up = read_bit(up_pin_raw, up_bit_counter);
+    wire [5:0] from_down = read_bit(down_pin_raw, down_bit_counter);
+    wire [5:0] from_left = read_bit(left_pin_raw, left_bit_counter);
+    wire [5:0] from_right = read_bit(right_pin_raw, right_bit_counter);
 
     always @(*) begin
         case (current_cell_state)
