@@ -353,10 +353,22 @@ module tt_um_GOL #(
 
         case (transfdir)
             // recall from the neighbor index function that the format is {y, x}
-            2'd0: tx_cell_index = {4'd00, tx_bit_index};    // top row, so y=00
-            2'd1: tx_cell_index = {4'd15, tx_bit_index};    // bottom row, so y=15
-            2'd2: tx_cell_index = {tx_bit_index, 4'd00};    // leftmost row, so x=00
-            2'd3: tx_cell_index = {tx_bit_index, 4'd15};    // rightmost row so x=15
+            2'd0: begin
+                tx_cell_index = {4'd00, tx_bit_index};    // top row, so y=00
+                active_rx_pin = down_pin;
+
+            end 2'd1: begin 
+                tx_cell_index = {4'd15, tx_bit_index};    // bottom row, so y=15
+                active_rx_pin = up_pin;
+
+            end 2'd2: begin
+                tx_cell_index = {tx_bit_index, 4'd00};    // leftmost row, so x=00
+                active_rx_pin = right_pin;
+                
+            end 2'd3: begin
+                tx_cell_index = {tx_bit_index, 4'd15};    // rightmost row so x=15
+                active_rx_pin = left_pin;
+            end
         endcase
 
         if (cell_index[7:4] == 4'd15 && nbr_idx[7:4] == 4'd0)       // If the cell's y is 15 and the neighbor that we are looking at is looping around back to the top.
