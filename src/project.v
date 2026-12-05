@@ -389,39 +389,39 @@ module tt_um_GOL #(
             neighbor_state = (game_map[nbr_idx] == dead) ? 1'b0 : 1'b1;
     end
 
-    // Update syncronization registers
-    always @(posedge clk) begin : syncronization
-        rc_sync1 <= rc_delay;
-        rc_sync2 <= rc_sync1;
-        last_rc  <= rc_sync2;
-
-        playbuff <= play_raw;
-        play     <= playbuff;
-
-        speedbuff <= speed_raw;
-        speed     <= speedbuff;
-
-        brightbuff <= bright_raw;
-        brightness <= brightbuff;
-
-        is_ready_buff <= is_ready_raw;
-        is_ready <= is_ready_buff;
-
-        up_pin_buff <= up_pin_raw;
-        down_pin_buff <= down_pin_raw;
-        left_pin_buff <= left_pin_raw;
-        right_pin_buff <= right_pin_raw;
-
-        up_pin <= up_pin_buff;
-        down_pin <= down_pin_buff;
-        left_pin <= left_pin_buff;
-        right_pin <= right_pin_buff;
-    end
-
     /* Main Clock Loop */
     always @(posedge clk) begin : mainloop
         /* Update the LFSR RNG */
         rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
+
+        // Update syncronization registers
+        begin : syncronization
+            rc_sync1 <= rc_delay;
+            rc_sync2 <= rc_sync1;
+            last_rc  <= rc_sync2;
+
+            playbuff <= play_raw;
+            play     <= playbuff;
+
+            speedbuff <= speed_raw;
+            speed     <= speedbuff;
+
+            brightbuff <= bright_raw;
+            brightness <= brightbuff;
+
+            is_ready_buff <= is_ready_raw;
+            is_ready <= is_ready_buff;
+
+            up_pin_buff <= up_pin_raw;
+            down_pin_buff <= down_pin_raw;
+            left_pin_buff <= left_pin_raw;
+            right_pin_buff <= right_pin_raw;
+
+            up_pin <= up_pin_buff;
+            down_pin <= down_pin_buff;
+            left_pin <= left_pin_buff;
+            right_pin <= right_pin_buff;
+        end
 
         /* Synchronous Reset */
         if (!rst_n) begin
