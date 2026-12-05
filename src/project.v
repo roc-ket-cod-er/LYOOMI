@@ -23,13 +23,13 @@ module tt_um_GOL #(
     reg ready;  // high: high-z; low: 0;
 
     // Enable all IOs as inputs/high-z (and if any is later driven it will be low).
-    assign uio_oe  = {7'd0, ~ready};
-    assign uio_out = 8'd0;
+    assign uio_oe  = {1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, ~ready};
+    assign uio_out = {1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0};
 
     // List all unused inputs to prevent warnings
     wire _unused = &{ena, uio_in[7:3], 1'b0};
 
-    /* Input map:
+    /* IO map:
 
     // UI:
     [0]     : RC Delay
@@ -48,6 +48,17 @@ module tt_um_GOL #(
     [5]     : unused
     [6]     : unused
     [7]     : unused
+
+    // UO:
+    [0]     : LED drive
+    [1]     : data output for above
+    [2]     : data output for below
+    [3]     : data output for left
+    [4]     : data output for right
+    [5]     : unused
+    [6]     : unused
+    [7]     : unused
+
     */
 
     wire       rc_delay     = ui_in[0];
@@ -56,15 +67,25 @@ module tt_um_GOL #(
     wire [1:0] speed_raw    = ui_in[5:4];
     wire       is_ready_raw = uio_in[0];
 
-    wire left_pin_raw  = ui_in[6];
-    wire right_pin_raw = ui_in[7];
     wire up_pin_raw    = uio_in[1];
     wire down_pin_raw  = uio_in[2];
+    wire left_pin_raw  = ui_in[6];
+    wire right_pin_raw = ui_in[7];
 
     reg led_drive;
+    reg up_pin_out;
+    reg down_pin_out;
+    reg left_pin_out;
+    reg right_pin_out;
+
     // drive outputs
-    assign uo_out[7:1] = 7'd0;
     assign uo_out[0] = led_drive;
+    assign uo_out[1] = up_pin_out;
+    assign uo_out[2] = down_pin_out;
+    assign uo_out[3] = left_pin_out;
+    assign uo_out[4] = right_pin_out;
+
+    assign uo_out[7:5] = 3'b000;
 
 	/* Make registers */
 	reg [15:0] rng;				// make a register as the random number generator at any point of time
