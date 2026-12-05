@@ -609,11 +609,19 @@ module tt_um_GOL #(
 
                 case (transfdir)
                     // recall from the neighbor index function that the format is {y, x}
-                    2'd0: up_pin_out    = tx_result[4];
-                    2'd1: down_pin_out  = tx_result[4];
-                    2'd2: left_pin_out  = tx_result[4];
-                    2'd3: right_pin_out = tx_result[4];
+                    2'd0: up_pin_out    <= tx_result[4];
+                    2'd1: down_pin_out  <= tx_result[4];
+                    2'd2: left_pin_out  <= tx_result[4];
+                    2'd3: right_pin_out <= tx_result[4];
                 endcase
+
+                if (tx_result[5]) begin
+                    if (tx_bit_index == 4'd15) begin
+                        ;
+                    end else begin
+                        tx_bit_index <= tx_bit_index + 4'b1;
+                    end
+                end
             end
         end
     end
