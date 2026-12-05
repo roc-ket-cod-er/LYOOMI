@@ -632,13 +632,12 @@ module tt_um_GOL #(
                     else
                         counter <= 24'd100;
                     transfdir <= transfdir + 2'd1;
-                    
+                    tx_bit_index <= 5'd0;
 
                 // only run if the counter hasn't been set to zero for waiting
                 end else if (counter > 24'd99) begin
                     /* writing */
                     tx_timer <= tx_result[3:0];
-                    tx_bit_index <= 5'd0;
 
                     up_pin_out    <= 1'b0;
                     down_pin_out  <= 1'b0;
@@ -668,8 +667,8 @@ module tt_um_GOL #(
                     case (transfdir)
                         2'd0: down_data  <= {rx_result[4], down_data [15:1]};       // inputs the new bit at the index 15
                         2'd1: up_data    <= {rx_result[4], up_data   [15:1]};       // inputs the new bit at the index 15
-                        2'd2: right_data <= {rx_result[4], right_data[15:1]};       // inputs the new bit at the index 15
-                        2'd3: left_data  <= {rx_result[4], left_data [15:1]};       // inputs the new bit at the index 15
+                        2'd2: right_data <= {rx_result[4], right_data[17:1]};       // inputs the new bit at the index 15
+                        2'd3: left_data  <= {rx_result[4], left_data [17:1]};       // inputs the new bit at the index 15
                     endcase
                 end
             end
