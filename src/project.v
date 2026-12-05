@@ -137,6 +137,15 @@ module tt_um_GOL #(
     reg game_map_history [30:0];     // holds the game_map's history for last few areas (2W-1 bits).
     reg row0             [15:0];     // holds the game_map's row zero.
     reg neighbor_state;              // the neighbor's state
+
+    reg up_pin;
+    reg down_pin;
+    reg left_pin;
+    reg right_pin;
+    reg up_pin_buff;
+    reg down_pin_buff;
+    reg left_pin_buff;
+    reg right_pin_buff;
     
     reg [3:0] left_bit_counter;
     reg [3:0] right_bit_counter;
@@ -200,6 +209,7 @@ module tt_um_GOL #(
             bit_done = 1'b0;
     endfunction
 
+    /* input of value_to_read and [3:0] bit_timer */
     /* returns {bit_done[5], value[4], next_bit_timer[3:0]} */
     function [5:0] read_bit;
         input       value_to_read;
@@ -300,10 +310,10 @@ module tt_um_GOL #(
     wire [7:0] nbr_idx       = neighbor_index(cell_index, check);
     wire [4:0] history_index = cell_index[4:0] - nbr_idx[4:0] - 5'd1;   // subtracts just fine thanks to how 5-bits wrap around!
 
-    wire [5:0] from_up = read_bit(up_pin_raw, up_bit_counter);
-    wire [5:0] from_down = read_bit(down_pin_raw, down_bit_counter);
-    wire [5:0] from_left = read_bit(left_pin_raw, left_bit_counter);
-    wire [5:0] from_right = read_bit(right_pin_raw, right_bit_counter);
+    wire [5:0] from_up = read_bit(up_pin, up_bit_counter);
+    wire [5:0] from_down = read_bit(down_pin, down_bit_counter);
+    wire [5:0] from_left = read_bit(left_pin, left_bit_counter);
+    wire [5:0] from_right = read_bit(right_pin, right_bit_counter);
 
     always @(*) begin
         case (current_cell_state)
@@ -322,9 +332,8 @@ module tt_um_GOL #(
             neighbor_state = (game_map[nbr_idx] == dead) ? 1'b0 : 1'b1;     // otherwise if its an unedited square just do normal stuff
     end
 
-    /* Main Clock Loop */
+    // Update syncronization registers
     always @(posedge clk) begin
-        // Update syncronization registers
         rc_sync1 <= rc_delay;
         rc_sync2 <= rc_sync1;
         last_rc  <= rc_sync2;
@@ -341,6 +350,19 @@ module tt_um_GOL #(
         is_ready_buff <= is_ready_raw;
         is_ready <= is_ready_buff;
 
+        up_pin_buff <= up_pin_raw;
+        down_pin_buff <= down_pin_raw;
+        left_pin_buff <= left_pin_raw;
+        right_pin_buff <= right_pin_raw;
+
+        up_pin <= up_pin_buff;
+        down_pin <= down_pin_buff;
+        left_pin <= left_pin_buff;
+        right_pin <= right_pin_buff;
+    end
+
+    /* Main Clock Loop */
+    always @(posedge clk) begin
         /* Update the LFSR RNG */
         rng <= {rng[14:0], rng[15] ^ rng[13] ^ rng[12] ^ rng[10]};
 
@@ -510,7 +532,14 @@ module tt_um_GOL #(
                 end
             
             end else if (state == SCOMMS) begin
-                if (1) ;
+                up_bit_counter <= from_up[3:0];
+                down_bit_counter <= from_down[3:0];
+                left_bit_counter <= from_left[3:0];
+                right_bit_counter <= from_right[3:0];
+
+                if (from_up[5]) begin
+                    up_data = {up_data[14:0], from_up[4]};
+                end
             end
         end
     end
