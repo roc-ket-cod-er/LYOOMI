@@ -168,18 +168,19 @@ module tt_um_GOL #(
     reg left_pin_buff;
     reg right_pin_buff;
     
-    reg [3:0] rx_timer;
-    reg [3:0] tx_timer;
+    reg [3:0] rx_timer;     // replaces the old individual rx timers
+    reg [3:0] tx_timer;     // replaces the old tx timers
+
+    reg [3:0] tx_bit_index;     // the index for which bit is being sent rn
+    reg [7:0] tx_cell_index;    // the index for which cell this bit belongs to (in relation to the game map)
+
+    reg active_rx_pin;           // holds the value of the active rx pin, opposite to the transfdir (some would say its the transtdir)
+    reg [1:0] transfdir;         // tells us which way we are transmitting from (0 -> up, 1 -> down, 2 -> left, 3 -> right)
 
     reg [15:0] up_data;
     reg [15:0] down_data;
     reg [15:0] left_data;
     reg [15:0] right_data;
-
-    reg up_to_write;
-    reg down_to_write;
-    reg left_to_write;
-    reg right_to_write;
 
     reg [7:0] alive_count;                  // counts the amount alive
     reg [7:0] last_alive_count;             // counts the amount alive last time
@@ -348,6 +349,14 @@ module tt_um_GOL #(
             newb: px_color = dim_color(blue, 3'd7-dim_amount);
             jded: px_color = dim_color(white, dim_amount);
             default: px_color = black;
+        endcase
+
+        case (transfdir)
+            // recall from the neighbor index function that the format is {y, x}
+            2'd0: tx_cell_index = {4'd00, tx_bit_index};    // top row, so y=00
+            2'd1: tx_cell_index = {4'd15, tx_bit_index};    // bottom row, so y=15
+            2'd2: tx_cell_index = {tx_bit_index, 4'd00};    // leftmost row, so x=00
+            2'd3: tx_cell_index = {tx_bit_index, 4'd15};    // rightmost row so x=15
         endcase
 
         if (cell_index[7:4] == 4'd15 && nbr_idx[7:4] == 4'd0)       // If the cell's y is 15 and the neighbor that we are looking at is looping around back to the top.
