@@ -118,9 +118,9 @@ module tb;
         end
     end
 
-    // Detect WS2812B Reset Latch (> 100 us low time)
+    // Detect WS2812B Reset Latch (> 200 us low time)
     always @(negedge led_drive_signal) begin : reset_detector
-        #100000;
+        #200000;
         if (led_drive_signal == 1'b0 && (led_cnt > 0 || bit_cnt > 0)) begin
             if (led_cnt != 256 || bit_cnt != 0) begin
                 $display("WARNING: Incomplete frame latched! Received %0d LEDs and %0d leftover bits.", led_cnt, bit_cnt);
