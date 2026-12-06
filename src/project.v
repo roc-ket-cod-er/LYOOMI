@@ -154,7 +154,7 @@ module tt_um_GOL #(
 
     reg [1:0] game_map   [255:0];    // 16x16 Game of Life grid
 
-    reg game_map_history [30:0];     // holds the game_map's history for last few areas (2W-1 bits).
+    reg game_map_history [17:0];     // holds the game_map's history for last few areas (W+2 bits).
     reg neighbor_state;              // the neighbor's state
 
     reg up_pin;
