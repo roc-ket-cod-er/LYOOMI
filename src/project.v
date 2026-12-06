@@ -131,17 +131,16 @@ module tt_um_GOL #(
     localparam SIDLE   = 3'b111;
 
     // brighter versions
-    localparam raw_white = 24'hFFFFFF;  // max brightness white
+    // localparam raw_white = 24'hFFFFFF;  // max brightness white
     localparam raw_green = 24'hA80028;  // Bright Mint Emerald  (G:A8, R:00, B:28)
     localparam raw_blue  = 24'h3800D8;  // Electric Sky Blue    (G:38, R:00, B:D8)
     localparam raw_red   = 24'h00A8B4;  // Electric Purple      (G:00, R:A8, B:B4)
     localparam black     = 24'h000000;  // Off
 
-    localparam dead = 4'b0000;       // dead
-    localparam jded = 4'b0010;       // just died
-    localparam nei3 = 4'b0100;       // three neighbors
-    localparam nei2 = 4'b0011;       // two neighbors
-    localparam newb = 4'b1000;       // new born
+    localparam dead = 2'b00;       // dead
+    localparam newb = 2'b01;       // new born
+    localparam nei2 = 2'b10;       // two neighbors
+    localparam nei3 = 2'b11;       // three neighbors
 
     localparam CYCLE_LEN = 4'd10;
 
@@ -153,7 +152,7 @@ module tt_um_GOL #(
 
     localparam readhi1 = 4'd5;      // 750 ns high (6 cycles)
 
-    reg [3:0] game_map   [255:0];    // 16x16 Game of Life grid
+    reg [1:0] game_map   [255:0];    // 16x16 Game of Life grid
 
     reg game_map_history [30:0];     // holds the game_map's history for last few areas (2W-1 bits).
     reg neighbor_state;              // the neighbor's state
@@ -320,12 +319,12 @@ module tt_um_GOL #(
     wire [23:0] green = dim_color(raw_green, {brightness, 1'd0});
     wire [23:0] red   = dim_color(raw_red,   {brightness, 1'd0});
     wire [23:0] blue  = dim_color(raw_blue,  {brightness, 1'd0});
-    wire [23:0] white = dim_color(raw_white, {brightness, 1'd0});
+    // wire [23:0] white = dim_color(raw_white, {brightness, 1'd0});
 
     reg  [23:0] px_color;
     wire [10:0] write_result = write_color(px_color, counter[8:4], counter[3:0]);
 
-    wire [3:0] current_cell_state = game_map[cell_index];
+    wire [1:0] current_cell_state = game_map[cell_index];
 
     wire [7:0] nbr_idx       = neighbor_index(cell_index, check);
     wire [4:0] history_index = cell_index[4:0] - nbr_idx[4:0] - 5'd1;
@@ -347,7 +346,6 @@ module tt_um_GOL #(
             nei2: px_color = green;
             nei3: px_color = red;
             newb: px_color = dim_color(blue, 3'd7-dim_amount);
-            jded: px_color = dim_color(white, dim_amount);
             default: px_color = black;
         endcase
 
@@ -383,41 +381,43 @@ module tt_um_GOL #(
             end
         endcase
 
-        // looking left from leftmost row
-        if (left_wrap) begin
-            if (nbr_idx[7:4] == 4'd0 && down_wrap) begin
-                neighbor_state = left_data[17];
-            end else if (nbr_idx[7:4] == 4'd15 && up_wrap) begin
-                neighbor_state = left_data[0];
+        begin : set_neighbor_state
+            // looking left from leftmost row
+            if (left_wrap) begin
+                if (nbr_idx[7:4] == 4'd0 && down_wrap) begin
+                    neighbor_state = left_data[17];
+                end else if (nbr_idx[7:4] == 4'd15 && up_wrap) begin
+                    neighbor_state = left_data[0];
+                end else begin
+                    neighbor_state = left_data[{1'b0, nbr_idx[7:4]} + 5'd1];
+                end
+
+            // looking right from the rightmost row
+            end else if (right_wrap) begin
+                if (nbr_idx[7:4] == 4'd0 && down_wrap) begin
+                    neighbor_state = right_data[17];
+                end else if (nbr_idx[7:4] == 4'd15 && up_wrap) begin
+                    neighbor_state = right_data[0];
+                end else begin
+                    neighbor_state = right_data[{1'b0, nbr_idx[7:4]} + 5'd1];
+                end
+
+            // looking down from bottom row
+            end else if (down_wrap) begin
+                neighbor_state = down_data[nbr_idx[3:0]];
+
+            // looking up from top row
+            end else if (up_wrap) begin
+                neighbor_state = up_data[nbr_idx[3:0]];
+
+            // if its before (already modified)
+            end else if (nbr_idx < cell_index) begin
+                neighbor_state = game_map_history[history_index];
+
+            // otherwise if its a normal square just do normal stuff
             end else begin
-                neighbor_state = left_data[{1'b0, nbr_idx[7:4]} + 5'd1];
+                neighbor_state = (game_map[nbr_idx] == dead) ? 1'b0 : 1'b1;
             end
-
-        // looking right from the rightmost row
-        end else if (right_wrap) begin
-            if (nbr_idx[7:4] == 4'd0 && down_wrap) begin
-                neighbor_state = right_data[17];
-            end else if (nbr_idx[7:4] == 4'd15 && up_wrap) begin
-                neighbor_state = right_data[0];
-            end else begin
-                neighbor_state = right_data[{1'b0, nbr_idx[7:4]} + 5'd1];
-            end
-
-        // looking down from bottom row
-        end else if (down_wrap) begin
-            neighbor_state = down_data[nbr_idx[3:0]];
-
-        // looking up from top row
-        end else if (up_wrap) begin
-            neighbor_state = up_data[nbr_idx[3:0]];
-
-        // if its before (already modified)
-        end else if (nbr_idx < cell_index) begin
-            neighbor_state = game_map_history[history_index];
-
-        // otherwise if its a normal square just do normal stuff
-        end else begin
-            neighbor_state = (game_map[nbr_idx] == dead) ? 1'b0 : 1'b1;
         end
     end
 
