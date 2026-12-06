@@ -34,7 +34,7 @@ module tt_um_GOL #(
     // UI:
     [0]     : RC Delay
     [1]     : play/pause (play is high)
-    [2:3]   : brightness of LEDs
+    [2:3]   : brightness of LEDs (00 = brightest, 11 = dimmest)
     [4:5]   : speed of simulation (00 = slowest [800ms], 11 = fastest[100ms])
     [6]     : data input from left
     [7]     : data input from right
