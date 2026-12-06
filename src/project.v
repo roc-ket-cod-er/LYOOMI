@@ -520,7 +520,8 @@ module tt_um_GOL #(
                     neighbor_count      <= 4'd0;
                     stagnant_counter    <= 5'd0;
                     alive_count         <= 8'd0;
-                    state               <= SCHECK;
+                    state               <= SCOMMS;
+                    counter             <= 24'd100;
                 end else begin
                     cell_index <= cell_index + 8'd1;
                 end
