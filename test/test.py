@@ -15,22 +15,29 @@ async def test_project(dut):
     dut.rst_n.value = 1
     await ClockCycles(dut.clk, 10)
 
-    assert int(dut.uo_out.value) == 0               # Checks that all the outputs are zero to begin with
+    assert int(dut.uo_out.value) == 0
 
-    dut.ui_in.value = 3     # Rising edge on rightmost two pins (3 -> b11 -> b00000011) (rc_delay and play)
+    # play_speed = 2'b11 (bits [5:4]), play = 1 (bit 1), rc_delay = 1 (bit 0) -> 0x33
+    dut.ui_in.value = 0x33
 
     saw_high = False
     saw_low_after_high = False
 
-    # This code basically just checks if the output line pulses high and then back low within 10 000 µs (80 000) clock cycles #
-    for _ in range(80_000):
+    for _ in range(85_000):
+        # Emulate open-drain pull-up on uio_in[0] (~uio_oe[0])
+        try:
+            oe0 = int(dut.uio_oe.value) & 1
+        except ValueError:
+            oe0 = 1
+        dut.uio_in.value = 1 - oe0
+
         await ClockCycles(dut.clk, 1)
         try:
-            led_out = int(dut.uo_out.value) & 1         # `&1` is the opposite as last time, so we are only checking for whether the LED output is positive.
+            led_out = int(dut.uo_out.value) & 1
         except ValueError:
             continue
+
         if led_out == 1:
-            # this code checks if it ever goes high
             saw_high = True
         elif saw_high and led_out == 0:
             saw_low_after_high = True
