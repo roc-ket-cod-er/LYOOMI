@@ -324,7 +324,7 @@ module tt_um_GOL (
         input [23:0] colorB;
         input [03:0] shift;
 
-        dim_color = {
+        cross_fade_color = {
             cross_fade_channel(colorA[23:16], colorB[23:16], shift),
             cross_fade_channel(colorA[15:8], colorB[15:8], shift),
             cross_fade_channel(colorA[7:0], colorB[7:0], shift)
@@ -363,22 +363,22 @@ module tt_um_GOL (
     always @(*) begin
         case (current_cell_state)
             nei2: begin
-                if (last_map[cell_index] == green) begin
+                if (last_map[cell_index] == nei2) begin
                     px_color = green;
                 end else begin
                     px_color = cross_fade_color(
-                        green,
                         (last_cell_state == nei3) ? red : blue,
+                        green,
                         dim_amount
                     );
                 end
             end nei3: begin
-                if (last_map[cell_index] == red) begin
+                if (last_map[cell_index] == nei3) begin
                     px_color = red;
                 end else begin
                     px_color = cross_fade_color(
-                        red,
                         (last_cell_state == nei2) ? green : blue,
+                        red,
                         dim_amount
                     );
                 end
