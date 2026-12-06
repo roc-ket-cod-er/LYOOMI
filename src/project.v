@@ -137,11 +137,11 @@ module tt_um_GOL #(
     localparam raw_red   = 24'h00A8B4;  // Electric Purple      (G:00, R:A8, B:B4)
     localparam black     = 24'h000000;  // Off
 
-    localparam dead = 3'b000;       // dead
-    localparam jded = 3'b001;       // just died
-    localparam nei3 = 3'b010;       // three neighbors
-    localparam nei2 = 3'b011;       // two neighbors
-    localparam newb = 3'b100;       // new born
+    localparam dead = 4'b0000;       // dead
+    localparam jded = 4'b0010;       // just died
+    localparam nei3 = 4'b0100;       // three neighbors
+    localparam nei2 = 4'b0011;       // two neighbors
+    localparam newb = 4'b1000;       // new born
 
     localparam CYCLE_LEN = 4'd10;
 
@@ -153,7 +153,7 @@ module tt_um_GOL #(
 
     localparam readhi1 = 4'd5;      // 750 ns high (6 cycles)
 
-    reg [2:0] game_map   [255:0];    // 16x16 Game of Life grid
+    reg [3:0] game_map   [255:0];    // 16x16 Game of Life grid
 
     reg game_map_history [30:0];     // holds the game_map's history for last few areas (2W-1 bits).
     reg neighbor_state;              // the neighbor's state
@@ -325,7 +325,7 @@ module tt_um_GOL #(
     reg  [23:0] px_color;
     wire [10:0] write_result = write_color(px_color, counter[8:4], counter[3:0]);
 
-    wire [2:0] current_cell_state = game_map[cell_index];
+    wire [3:0] current_cell_state = game_map[cell_index];
 
     wire [7:0] nbr_idx       = neighbor_index(cell_index, check);
     wire [4:0] history_index = cell_index[4:0] - nbr_idx[4:0] - 5'd1;
@@ -512,7 +512,7 @@ module tt_um_GOL #(
         end
         else begin
             if (state == SINIT) begin
-                game_map[cell_index] <= (rng[2:0] < 3'd3) ? newb : dead;
+                game_map[cell_index] <= (rng[3:0] < 4'd2) ? newb : dead;
 
                 if (cell_index == 8'd255) begin
                     cell_index          <= 8'd0;
