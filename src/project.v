@@ -324,6 +324,7 @@ module tt_um_GOL #(
     wire [10:0] write_result = write_color(px_color, counter[8:4], counter[3:0]);
 
     wire [1:0] current_cell_state = game_map[cell_index];
+    wire [1:0] last_cell_state = last_map[cell_index];
 
     wire [7:0] nbr_idx       = neighbor_index(cell_index, check);
     wire [4:0] history_index = cell_index[4:0] - nbr_idx[4:0] - 5'd1;
@@ -346,10 +347,14 @@ module tt_um_GOL #(
             nei3: px_color = red;
             newb: px_color = dim_color(blue, 3'd7-dim_amount);
             dead: begin
-                if (last_map[cell_index] != dead)
+                if (last_map[cell_index] == dead)
                     px_color = black;
                 else
-                    px_color = dim_color(state_to_color(last_map[cell_index]), dim_amount);
+                    px_color = dim_color(
+                        (last_cell_state == nei2) ? green :
+                        (last_cell_state == nei3) ? red : blue,
+                        dim_amount
+                    );
             end
         endcase
 
