@@ -137,7 +137,7 @@ module tb;
             end
             print_led_strip();
             step_cnt = step_cnt + 1;
-            if (step_cnt == 8) begin
+            if (step_cnt == 16) begin
                 step_cnt = 0;
                 gen_cnt = gen_cnt + 1;
             end
