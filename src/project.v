@@ -171,7 +171,6 @@ module tt_um_GOL #(
     reg [3:0] tx_timer;     // replaces the old tx timers
 
     reg [4:0] tx_bit_index;     // the index for which bit is being sent rn
-    reg [7:0] tx_cell_index;    // the index for which cell this bit belongs to (in relation to the game map)
 
     reg active_rx_pin;           // holds the value of the active rx pin
     reg [1:0] transfdir;         // tells us which way we are transmitting from (0 -> up, 1 -> down, 2 -> left, 3 -> right)
@@ -331,12 +330,17 @@ module tt_um_GOL #(
     wire [7:0] nbr_idx       = neighbor_index(cell_index, check);
     wire [4:0] history_index = cell_index[4:0] - nbr_idx[4:0] - 5'd1;
 
-    reg tx_bit_value; // = (game_map[tx_cell_index] != dead);
+    reg tx_bit_value;
     wire [5:0] rx_result = read_bit(active_rx_pin, rx_timer);
     wire [5:0] tx_result = write_bit(tx_bit_value, tx_timer);
 
     // helpers
     wire [3:0] tx_row = tx_bit_index[3:0] - 4'd1;
+
+    wire up_wrap    = cell_index[7:4] == 4'd00 && nbr_idx[7:4] == 4'd15;
+    wire down_wrap  = cell_index[7:4] == 4'd15 && nbr_idx[7:4] == 4'd00;
+    wire left_wrap  = cell_index[3:0] == 4'd00 && nbr_idx[3:0] == 4'd15;
+    wire right_wrap = cell_index[3:0] == 4'd15 && nbr_idx[3:0] == 4'd00;
 
     always @(*) begin
         case (current_cell_state)
@@ -350,11 +354,11 @@ module tt_um_GOL #(
         case (transfdir)
             // recall from the neighbor index function that the format is {y, x}
             2'd0: begin
-                tx_bit_value = (game_map[{4'd00, tx_bit_index}] != dead);    // top row, so y=00
+                tx_bit_value = (game_map[{4'd00, tx_bit_index[3:0]}] != dead);    // top row, so y=00
                 active_rx_pin = down_pin;
 
             end 2'd1: begin 
-                tx_bit_value = (game_map[{4'd15, tx_bit_index}] != dead);    // bottom row, so y=15
+                tx_bit_value = (game_map[{4'd15, tx_bit_index[3:0]}] != dead);    // bottom row, so y=15
                 active_rx_pin = up_pin;
 
             end 2'd2: begin
@@ -365,7 +369,7 @@ module tt_um_GOL #(
                 else if (tx_bit_index == 5'd17)
                     tx_bit_value = down_data[0];
                 else
-                    tx_bit_value =  (game_map[{tx_row, 4'd00}] != dead);    // leftmost row, so x=00
+                    tx_bit_value = (game_map[{tx_row, 4'd00}] != dead);    // leftmost row, so x=00
                 
             end 2'd3: begin
                 active_rx_pin = left_pin;
@@ -375,33 +379,46 @@ module tt_um_GOL #(
                 else if (tx_bit_index == 5'd17)
                     tx_bit_value = down_data[15];
                 else
-                    tx_bit_value =  (game_map[{tx_row, 4'd15}] != dead);    // rightmost row, so x=15
+                    tx_bit_value = (game_map[{tx_row, 4'd15}] != dead);    // rightmost row, so x=15
             end
         endcase
 
         // looking left from leftmost row
-        if (cell_index[3:0] == 4'd0 && nbr_idx[3:0] == 4'd15)
-            neighbor_state = left_data[nbr_idx[7:4] + 4'd1];
+        if (left_wrap) begin
+            if (nbr_idx[7:4] == 4'd0 && down_wrap) begin
+                neighbor_state = left_data[17];
+            end else if (nbr_idx[7:4] == 4'd15 && up_wrap) begin
+                neighbor_state = left_data[0];
+            end else begin
+                neighbor_state = left_data[{1'b0, nbr_idx[7:4]} + 5'd1];
+            end
 
         // looking right from the rightmost row
-        else if (cell_index[3:0] == 4'd15 && nbr_idx[3:0] == 4'd0)
-            neighbor_state = right_data[nbr_idx[7:4] + 4'd1];
+        end else if (right_wrap) begin
+            if (nbr_idx[7:4] == 4'd0 && down_wrap) begin
+                neighbor_state = right_data[17];
+            end else if (nbr_idx[7:4] == 4'd15 && up_wrap) begin
+                neighbor_state = right_data[0];
+            end else begin
+                neighbor_state = right_data[{1'b0, nbr_idx[7:4]} + 5'd1];
+            end
 
         // looking down from bottom row
-        else if (cell_index[7:4] == 4'd15 && nbr_idx[7:4] == 4'd0)
+        end else if (down_wrap) begin
             neighbor_state = down_data[nbr_idx[3:0]];
 
         // looking up from top row
-        else if (cell_index[7:4] == 4'd0 && nbr_idx[7:4] == 4'd15)
+        end else if (up_wrap) begin
             neighbor_state = up_data[nbr_idx[3:0]];
 
         // if its before (already modified)
-        else if (nbr_idx < cell_index)
+        end else if (nbr_idx < cell_index) begin
             neighbor_state = game_map_history[history_index];
 
         // otherwise if its a normal square just do normal stuff
-        else
+        end else begin
             neighbor_state = (game_map[nbr_idx] == dead) ? 1'b0 : 1'b1;
+        end
     end
 
     /* Main Clock Loop */
@@ -442,10 +459,10 @@ module tt_um_GOL #(
         if (!rst_n) begin
             rng                 <= 16'h0A0A;
             counter             <= 24'd0;
-            up_data             <= 16'd0;
+            right_data          <= 18'd0;
+            left_data           <= 18'd0;
             down_data           <= 16'd0;
-            left_data           <= 16'd0;
-            right_data          <= 16'd0;
+            up_data             <= 16'd0;
             cell_index          <= 8'd0;
             alive_count         <= 8'd0;
             last_alive_count    <= 8'd0;
@@ -616,8 +633,8 @@ module tt_um_GOL #(
 
                     up_data <= 16'd0;
                     down_data <= 16'd0;
-                    left_data <= 16'd0;
-                    right_data <= 16'd0;
+                    left_data <= 18'd0;
+                    right_data <= 18'd0;
                     
                     // if (stagnant_counter == 5'd31)
                     //     state <= SINIT;
