@@ -57,12 +57,17 @@ module tb;
     reg play = 0;
     reg [1:0] play_speed = 2'b11;
 
-    reg up_data_in;
-    reg down_data_in;
-    reg left_data_in;
-    reg right_data_in;
+    wire led_drive_signal = uo_out[0];
 
-    wire led_drive_signal;
+    wire up_data_out = uo_out[1];
+    wire down_data_out = uo_out[2];
+    wire left_data_out = uo_out[3];
+    wire right_data_out = uo_out[4];
+
+    wire up_data_in = down_data_out;
+    wire down_data_in = up_data_out;
+    wire left_data_in = right_data_out;
+    wire right_data_in = left_data_out;
 
     always @(*) begin
         //            [7]           [6]          [5:4]     [3:2]   [1]    [0]
@@ -71,9 +76,6 @@ module tb;
         //        [7:3]    [2]          [1]        [0]
         uio_in = {5'd0, down_data_in, up_data_in, ~oe[0]};   // Open-drain wired-AND pull-up: goes high only when DUT sets ready=1 (oe[0]=0)
     end
-
-    assign led_drive_signal = uo_out[0];
-
 
     // -------------------------------------------------------------------------
     // WS2812B Wire Decoder & TrueColor Terminal Renderer
