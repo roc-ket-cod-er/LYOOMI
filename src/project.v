@@ -360,44 +360,46 @@ module tt_um_GOL (
     wire left_wrap  = cell_index[3:0] == 4'd00 && nbr_idx[3:0] == 4'd15;
     wire right_wrap = cell_index[3:0] == 4'd15 && nbr_idx[3:0] == 4'd00;
 
-    always @(*) begin
-        case (current_cell_state)
-            nei2: begin
-                if (last_map[cell_index] == nei2) begin
-                    px_color = green;
-                end else begin
-                    px_color = cross_fade_color(
-                        (last_cell_state == nei3) ? red : blue,
-                        green,
-                        dim_amount
-                    );
-                end
-            end nei3: begin
-                if (last_map[cell_index] == nei3) begin
-                    px_color = red;
-                end else begin
-                    px_color = cross_fade_color(
-                        (last_cell_state == nei2) ? green : blue,
-                        red,
-                        dim_amount
-                    );
-                end
-            end
+    reg [23:0] cross_fade_channelA;
+    reg [23:0] cross_fade_channelB;
+    
+    wire [23:0] red_green_cross_fade_result = cross_fade_color(
+                                                   cross_fade_channelA,
+                                                   cross_fade_channelB,
+                                                   dim_amount
+                                               );
 
-            newb: px_color = dim_color(blue, 4'd15-dim_amount);
-            
-            dead: begin
-                if (last_map[cell_index] == dead) begin
-                    px_color = black;
-                end else begin
-                    px_color = dim_color(
-                        (last_cell_state == nei2) ? green :
-                        (last_cell_state == nei3) ? red : blue,
-                        dim_amount
-                    );
-                end
+    always @(*) begin
+        if (current_cell_state == nei2) begin
+            if (last_map[cell_index] == nei2) begin
+                px_color = green;
+            end else begin
+                cross_fade_channelA = (last_cell_state == nei3) ? red : blue;
+                cross_fade_channelB = green;
+                px_color = red_green_cross_fade_result;
             end
-        endcase
+        end else if (current_cell_state == nei3) begin
+            if (last_map[cell_index] == nei3) begin
+                px_color = red;
+            end else begin
+                cross_fade_channelA = (last_cell_state == nei2) ? green : blue;
+                cross_fade_channelB = red;
+                px_color = red_green_cross_fade_result;
+            end
+        end else if (current_cell_state == newb) begin
+            px_color = dim_color(blue, 4'd15-dim_amount);
+        
+        end else if (current_cell_state == dead) begin
+            if (last_map[cell_index] == dead) begin
+                px_color = black;
+            end else begin
+                px_color = dim_color(
+                    (last_cell_state == nei2) ? green :
+                    (last_cell_state == nei3) ? red : blue,
+                    dim_amount
+                );
+            end
+        end
 
         case (transfdir)
             // recall from the neighbor index function that the format is {y, x}
