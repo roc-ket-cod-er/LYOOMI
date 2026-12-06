@@ -356,29 +356,6 @@ module tt_um_GOL (
     wire left_wrap  = cell_index[3:0] == 4'd00 && nbr_idx[3:0] == 4'd15;
     wire right_wrap = cell_index[3:0] == 4'd15 && nbr_idx[3:0] == 4'd00;
 
-    reg [23:0] cf_a;
-    reg [23:0] cf_b;
-    
-    wire [23:0] cf_gr_result = cross_fade_color(
-                                   cf_a,
-                                   cf_b,
-                                   dim_amount
-                               );
-
-    always @(*) begin : pick_cf_inputs
-        cf_a = 24'd0;
-        cf_b = 24'd0;
-        
-        if (current_cell_state == nei2) begin
-            cf_a = (last_cell_state == nei3) ? red : blue;
-            cf_b = green;
-
-        end else if (current_cell_state == nei3) begin
-            cf_a = (last_cell_state == nei2) ? green : blue;
-            cf_b = red;
-        end
-    end
-
     always @(*) begin
         begin : color_mixing
             px_color = 24'd0;
@@ -387,13 +364,21 @@ module tt_um_GOL (
                 if (last_map[cell_index] == nei2)
                     px_color = green;
                 else
-                    px_color = cf_gr_result;
+                    px_color = cross_fade_color(
+                        (last_cell_state == nei3) ? red : blue,
+                        green,
+                        dim_amount
+                    );
 
             end else if (current_cell_state == nei3) begin
                 if (last_map[cell_index] == nei3)
                     px_color = red;
                 else
-                    px_color = cf_gr_result;
+                    px_color = cross_fade_color(
+                        (last_cell_state == nei2) ? green : blue,
+                        red,
+                        dim_amount
+                    );
 
             end else if (current_cell_state == newb) begin
                 px_color = dim_color(blue, 4'd15-dim_amount);
