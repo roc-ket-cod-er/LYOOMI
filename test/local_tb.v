@@ -12,15 +12,9 @@ module tb;
     reg [7:0] ui_in = 0;
     reg [7:0] uio_in = 0;
 
-    reg rc_delay = 0;
-    reg play = 0;
-    reg [1:0] play_speed = 2'b11;
-
     wire [7:0] uio_out;
     wire [7:0] uo_out;
     wire [7:0] oe;
-
-    wire led_drive_signal;
 
     // Functional verification registers
     reg expected_map [255:0];
@@ -59,15 +53,27 @@ module tb;
 
     always #62.5 clk = ~clk;
 
+    reg rc_delay = 0;
+    reg play = 0;
+    reg [1:0] play_speed = 2'b11;
+
+    reg up_data_in;
+    reg down_data_in;
+    reg left_data_in;
+    reg right_data_in;
+
+    wire led_drive_signal;
+
     always @(*) begin
-        //        [7:6]    [5:4]     [3:2]   [1]    [0]
-        ui_in  = {2'b00, play_speed, 2'b00, play, rc_delay};
+        //            [7]           [6]          [5:4]     [3:2]   [1]    [0]
+        ui_in  = {left_data_in, right_data_in, play_speed, 2'b00, play, rc_delay};
 
         //        [7:3]    [2]          [1]        [0]
-        uio_in = {5'd0, down_dat_in, up_data_in, ~oe[0]};   // Open-drain wired-AND pull-up: goes high only when DUT sets ready=1 (oe[0]=0)
+        uio_in = {5'd0, down_data_in, up_data_in, ~oe[0]};   // Open-drain wired-AND pull-up: goes high only when DUT sets ready=1 (oe[0]=0)
     end
 
     assign led_drive_signal = uo_out[0];
+
 
     // -------------------------------------------------------------------------
     // WS2812B Wire Decoder & TrueColor Terminal Renderer
