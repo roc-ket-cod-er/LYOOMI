@@ -283,29 +283,6 @@ module tt_um_GOL (
         end
     endfunction
 
-    function [7:0] dim_channel;
-        input [7:0] channel;
-        input [3:0] shift;
-        case (shift)
-            4'd00: dim_channel = channel;
-            4'd01: dim_channel = (channel >> 1) + (channel >> 2) + (channel >> 3) + (channel >> 4);
-            4'd02: dim_channel = (channel >> 1) + (channel >> 2) + (channel >> 3);
-            4'd03: dim_channel = (channel >> 1) + (channel >> 2);
-            4'd04: dim_channel = (channel >> 1);
-            4'd05: dim_channel = (channel >> 2) + (channel >> 3) + (channel >> 4) + (channel >> 5);
-            4'd06: dim_channel = (channel >> 2) + (channel >> 3) + (channel >> 4);
-            4'd07: dim_channel = (channel >> 2) + (channel >> 3);
-            4'd08: dim_channel = (channel >> 2);
-            4'd09: dim_channel = (channel >> 3) + (channel >> 4) + (channel >> 5) + (channel >> 6);
-            4'd10: dim_channel = (channel >> 3) + (channel >> 4) + (channel >> 5);
-            4'd11: dim_channel = (channel >> 3) + (channel >> 4);
-            4'd12: dim_channel = (channel >> 3);
-            4'd13: dim_channel = (channel >> 4) + (channel >> 5) + (channel >> 6);
-            4'd14: dim_channel = (channel >> 4) + (channel >> 5);
-            4'd15: dim_channel = (channel >> 4);
-        endcase
-    endfunction
-
     function [7:0] cross_fade_channel;
         input [7:0] channelA;
         input [7:0] channelB;
@@ -336,9 +313,21 @@ module tt_um_GOL (
         input [03:0] shift;
 
         dim_color = {
-            dim_channel(color[23:16], shift),
-            dim_channel(color[15:8], shift),
-            dim_channel(color[7:0], shift)
+            cross_fade_channel(color[23:16], 8'd0, shift),
+            cross_fade_channel(color[15:8], 8'd0, shift),
+            cross_fade_channel(color[7:0], 8'd0, shift)
+        };
+    endfunction
+
+    function [23:0] cross_fade_color;
+        input [23:0] colorA;
+        input [23:0] colorB;
+        input [03:0] shift;
+
+        dim_color = {
+            cross_fade_channel(colorA[23:16], colorB[23:16], shift),
+            cross_fade_channel(colorA[15:8], colorB[15:8], shift),
+            cross_fade_channel(colorA[7:0], colorB[7:0], shift)
         };
     endfunction
 
