@@ -362,18 +362,40 @@ module tt_um_GOL (
 
     always @(*) begin
         case (current_cell_state)
-            nei2: px_color = green;
-            nei3: px_color = red;
+            nei2: begin
+                if (last_map[cell_index] == green) begin
+                    px_color = green;
+                end else begin
+                    px_color = cross_fade_color(
+                        green,
+                        (last_cell_state == nei3) ? red : blue,
+                        dim_amount
+                    );
+                end
+            end nei3: begin
+                if (last_map[cell_index] == red) begin
+                    px_color = red;
+                end else begin
+                    px_color = cross_fade_color(
+                        red,
+                        (last_cell_state == nei2) ? green : blue,
+                        dim_amount
+                    );
+                end
+            end
+
             newb: px_color = dim_color(blue, 4'd15-dim_amount);
+            
             dead: begin
-                if (last_map[cell_index] == dead)
+                if (last_map[cell_index] == dead) begin
                     px_color = black;
-                else
+                end else begin
                     px_color = dim_color(
                         (last_cell_state == nei2) ? green :
                         (last_cell_state == nei3) ? red : blue,
                         dim_amount
                     );
+                end
             end
         endcase
 
