@@ -365,28 +365,36 @@ module tt_um_GOL (
                                    dim_amount
                                );
 
+    always @(*) begin : pick_cf_inputs
+        cf_a = 24'd0;
+        cf_b = 24'd0;
+        
+        if (current_cell_state == nei2) begin
+            cf_a = (last_cell_state == nei3) ? red : blue;
+            cf_b = green;
+
+        end else if (current_cell_state == nei3) begin
+            cf_a = (last_cell_state == nei2) ? green : blue;
+            cf_b = red;
+        end
+    end
+
     always @(*) begin
         begin : color_mixing
             px_color = 24'd0;
-            cf_a = 24'd0;
-            cf_b = 24'd0;
 
             if (current_cell_state == nei2) begin
-                if (last_map[cell_index] == nei2) begin
+                if (last_map[cell_index] == nei2)
                     px_color = green;
-                end else begin
-                    cf_a = (last_cell_state == nei3) ? red : blue;
-                    cf_b = green;
+                else
                     px_color = cf_gr_result;
-                end
+
             end else if (current_cell_state == nei3) begin
-                if (last_map[cell_index] == nei3) begin
+                if (last_map[cell_index] == nei3)
                     px_color = red;
-                end else begin
-                    cf_a = (last_cell_state == nei2) ? green : blue;
-                    cf_b = red;
+                else
                     px_color = cf_gr_result;
-                end
+
             end else if (current_cell_state == newb) begin
                 px_color = dim_color(blue, 4'd15-dim_amount);
             
