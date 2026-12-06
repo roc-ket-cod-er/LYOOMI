@@ -7,7 +7,7 @@
 
 `default_nettype none
 
-/* code takes 8.74ms to calculate/output, waits for 150 ~ 1200ms resulting in 100 ~ 13 fps (including 16 dimming stages)*/
+/* code takes 8.74ms to calculate/output, waits for 150 / 300 / 600 / 1200ms resulting in 100 ~ 13 fps (including 16 dimming stages)*/
 module tt_um_GOL (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
