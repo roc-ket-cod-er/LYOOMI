@@ -7,10 +7,8 @@
 
 `default_nettype none
 
-/* code takes 8.74ms to render/output, waits for 100 ~ 800ms resulting in  9.2 ~ 1.2 fps (not including the 8 dimming steps) */
-module tt_um_GOL #(
-    parameter [23:0] WAIT_CYCLES = 24'd6_400_000  // 800 ms at 8 MHz
-) (
+/* code takes 8.74ms to calculate/output, waits for 150 ~ 1200ms resulting in 100 ~ 13 fps (including 16 dimming stages)*/
+module tt_um_GOL (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
     input  wire [7:0] uio_in,   // IOs: Input path
@@ -93,7 +91,7 @@ module tt_um_GOL #(
 
     reg [23:0] counter;         // 24 bit (16 777 216 state) counter!
 	reg [07:0] cell_index;		// make a register to hold the cell that we are modifying's index
-    reg [02:0] dim_amount;      // register holds how much the leds have been dimmed
+    reg [03:0] dim_amount;      // register holds how much the leds have been dimmed
 
     reg [3:0] neighbor_count;   // Register to hold the amount of neighbors.
 	reg [2:0] check;			// Keeps track of how many neighbors we've checked
@@ -287,22 +285,30 @@ module tt_um_GOL #(
 
     function [7:0] dim_channel;
         input [7:0] channel;
-        input [2:0] shift;
+        input [3:0] shift;
         case (shift)
-            3'd0: dim_channel = channel;                            // 100%
-            3'd1: dim_channel = (channel >> 1) + (channel >> 2);    // 75%
-            3'd2: dim_channel = (channel >> 1);                     // 50%
-            3'd3: dim_channel = (channel >> 2) + (channel >> 3);    // 37.5%
-            3'd4: dim_channel = (channel >> 2);                     // 25%
-            3'd5: dim_channel = (channel >> 3) + (channel >> 4);    // 18.75%
-            3'd6: dim_channel = (channel >> 3);                     // 12.5%
-            3'd7: dim_channel = (channel >> 4);                     // 6.25%
+            4'd00: dim_channel = channel;
+            4'd01: dim_channel = (channel >> 1) + (channel >> 2) + (channel >> 3) + (channel >> 4);
+            4'd02: dim_channel = (channel >> 1) + (channel >> 2) + (channel >> 3);
+            4'd03: dim_channel = (channel >> 1) + (channel >> 2);
+            4'd04: dim_channel = (channel >> 1);
+            4'd05: dim_channel = (channel >> 2) + (channel >> 3) + (channel >> 4) + (channel >> 5);
+            4'd06: dim_channel = (channel >> 2) + (channel >> 3) + (channel >> 4);
+            4'd07: dim_channel = (channel >> 2) + (channel >> 3);
+            4'd08: dim_channel = (channel >> 2);
+            4'd09: dim_channel = (channel >> 3) + (channel >> 4) + (channel >> 5) + (channel >> 6);
+            4'd10: dim_channel = (channel >> 3) + (channel >> 4) + (channel >> 5);
+            4'd11: dim_channel = (channel >> 3) + (channel >> 4);
+            4'd12: dim_channel = (channel >> 3);
+            4'd13: dim_channel = (channel >> 4) + (channel >> 5) + (channel >> 6);
+            4'd14: dim_channel = (channel >> 4) + (channel >> 5);
+            4'd15: dim_channel = (channel >> 4);
         endcase
     endfunction
 
     function [23:0] dim_color;
         input [23:0] color;
-        input [02:0] shift;
+        input [03:0] shift;
 
         dim_color = {
             dim_channel(color[23:16], shift),
@@ -312,13 +318,12 @@ module tt_um_GOL #(
     endfunction
 
     // different speeds! higher speed = faster run
-    wire [23:0] cycles_to_wait = WAIT_CYCLES >> speed;
+    wire [23:0] cycles_to_wait = 9_600_000 >> speed;
 
     // dims colors
-    wire [23:0] green = dim_color(raw_green, {brightness, 1'd0});
-    wire [23:0] red   = dim_color(raw_red,   {brightness, 1'd0});
-    wire [23:0] blue  = dim_color(raw_blue,  {brightness, 1'd0});
-    // wire [23:0] white = dim_color(raw_white, {brightness, 1'd0});
+    wire [23:0] green = dim_color(raw_green, {brightness, 2'd00});
+    wire [23:0] red   = dim_color(raw_red,   {brightness, 2'd00});
+    wire [23:0] blue  = dim_color(raw_blue,  {brightness, 2'd00});
 
     reg  [23:0] px_color;
     wire [10:0] write_result = write_color(px_color, counter[8:4], counter[3:0]);
@@ -345,7 +350,7 @@ module tt_um_GOL #(
         case (current_cell_state)
             nei2: px_color = green;
             nei3: px_color = red;
-            newb: px_color = dim_color(blue, 3'd7-dim_amount);
+            newb: px_color = dim_color(blue, 4'd15-dim_amount);
             dead: begin
                 if (last_map[cell_index] == dead)
                     px_color = black;
@@ -482,7 +487,7 @@ module tt_um_GOL #(
             rx_timer            <= 4'd0;
             tx_timer            <= 4'd0;
             transfdir           <= 2'd0;
-            dim_amount          <= 3'd0;
+            dim_amount          <= 4'd0;
             check               <= 3'd0;
             brightbuff          <= 2'b0;
             brightness          <= 2'b0;
@@ -571,7 +576,7 @@ module tt_um_GOL #(
                 end
 
                 if (cell_index == 8'd255) begin
-                    dim_amount <= 3'd0;
+                    dim_amount <= 4'd0;
                     cell_index <= 8'd0;
                     counter    <= 24'd0;
                     state      <= SWRITE;
@@ -600,7 +605,7 @@ module tt_um_GOL #(
                         counter     <= 24'd67_584;    // compenstates for the 11 cycles per bit, 24 bits per led, and then 256 LEDs: 11 * 24 * 256
                         state       <= SWAIT;
 
-                        if (dim_amount == 0) begin
+                        if (dim_amount == 4'd0) begin
                             alive_count       <= 8'd0;
                             last_alive_count  <= alive_count;
                             last2_alive_count <= last_alive_count;
@@ -623,11 +628,11 @@ module tt_um_GOL #(
                 led_drive <= 1'b0;
                 counter   <= counter + 24'd1;
 
-                if (counter >= cycles_to_wait >> 3)
-                    if (dim_amount == 3'd7) begin
+                if (counter >= cycles_to_wait >> 4)
+                    if (dim_amount == 4'd15) begin
                         ready <= 1'b1;
                     end else begin
-                        dim_amount <= dim_amount + 3'd1;
+                        dim_amount <= dim_amount + 4'd1;
                         cell_index <= 8'd0;
                         counter    <= 24'd0;
                         state      <= SWRITE;
