@@ -12,7 +12,7 @@ I started this project on the 10th of November with zero knowledge of Verilog, a
 
 And so I start. In the beginning, having no knowledge of how to code in Verilog, I decided to ask the big gpt to help. I asked it to teach me how things work in Verilog. How to program in Verilog.
 
-It helped me slowly build up enough knowledge to make what I have in `../src/project.v` and `../test/local_tb.v`. Of course, being a complete beginner at this language was super nice as it helped me make tonnes of mistakes every five seconds and have to go back the gpt to tell me what I screwed up.
+It helped me slowly build up enough knowledge to make what I have in `../src/tt_um_GOL.v` and `../test/local_tb.v`. Of course, being a complete beginner at this language was super nice as it helped me make tonnes of mistakes every five seconds and have to go back the gpt to tell me what I screwed up.
 
 ![gpt](assets/image.png)
 ![gpt](assets/image-1.png)
