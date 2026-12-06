@@ -312,7 +312,7 @@ module tt_um_GOL (
         input [23:0] color;
         input [03:0] shift;
 
-        dim_color = cross_fade_color(color, 24'b0, shift);
+        dim_color = cross_fade_color(color, black, shift);
     endfunction
 
     function [23:0] cross_fade_color;
