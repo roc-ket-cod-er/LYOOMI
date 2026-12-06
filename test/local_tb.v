@@ -181,15 +181,14 @@ module tb;
         begin
             errors = 0;
             for (i = 0; i < 256; i = i + 1) begin
-                if ((next_expected[i] !== 1'b0 && (dut.game_map[i] === dut.dead || dut.game_map[i] === dut.jded)) ||
-                    (next_expected[i] === 1'b0 && dut.game_map[i] !== dut.dead && dut.game_map[i] !== dut.jded)) begin
+                if ((next_expected[i] !== 1'b0 && dut.game_map[i] === dut.dead) || (next_expected[i] === 1'b0 && dut.game_map[i] !== dut.dead)) begin
                     errors = errors + 1;
                     $display("ERROR at cell %0d: expected %b, got %b", i, next_expected[i], dut.game_map[i]);
                 end
             end
 
             if (errors == 0)
-                $display("PASS: Generation %0d matches all 256 cells!", gen_cnt);
+                $display("PASS: Generation %0d: All 256 cells match!", gen_cnt);
             else
                 $display("FAIL: %0d mismatches in Generation %0d!", errors, gen_cnt);
         end
