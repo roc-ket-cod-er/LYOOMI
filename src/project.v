@@ -153,8 +153,9 @@ module tt_um_GOL #(
     localparam readhi1 = 4'd5;      // 750 ns high (6 cycles)
 
     reg [1:0] game_map   [255:0];    // 16x16 Game of Life grid
+    reg [1:0] last_map   [255:0];    // 16x16 grid for the last state of the game of life (for dimming)
 
-    reg game_map_history [17:0];     // holds the game_map's history for last few areas (W+2 bits).
+    reg [17:0] game_map_history;     // holds the game_map's history for last few areas (W+2 bits).
     reg neighbor_state;              // the neighbor's state
 
     reg up_pin;
@@ -513,6 +514,7 @@ module tt_um_GOL #(
         else begin
             if (state == SINIT) begin
                 game_map[cell_index] <= (rng[3:0] < 4'd2) ? newb : dead;
+                last_map[cell_index] <= dead;
 
                 if (cell_index == 8'd255) begin
                     cell_index          <= 8'd0;
@@ -537,9 +539,14 @@ module tt_um_GOL #(
                 end
 
             end else if (state == SDECIDE) begin
-                game_map_history[0] <= (current_cell_state != dead);
-                for (i = 1; i < 31; i = i + 1)
-                    game_map_history[i] <= game_map_history[i - 1];
+                last_map[cell_index] <= current_cell_state;
+
+                // game_map_history[0] <= (current_cell_state != dead);
+
+                // for (i = 1; i <= 17; i = i + 1)
+                //     game_map_history[i] <= game_map_history[i - 1];
+
+                game_map_history <= {game_map_history[16:0], (current_cell_state != dead)};
 
                 if (current_cell_state != dead) begin
                     /* if its alive */
