@@ -185,8 +185,6 @@ module tt_um_GOL #(
     reg [7:0] last2_alive_count;            // counts the amount alive last to last time
     reg [4:0] stagnant_counter;             // counts the frames for which no movement
 
-    integer i;
-
     // Calculate the index of a neighbor, wrapping X and Y independently
     function [7:0] neighbor_index;
         input [7:0] center;
@@ -347,7 +345,12 @@ module tt_um_GOL #(
             nei2: px_color = green;
             nei3: px_color = red;
             newb: px_color = dim_color(blue, 3'd7-dim_amount);
-            default: px_color = black;
+            dead: begin
+                if (last_map[cell_index] != dead)
+                    px_color = black;
+                else
+                    px_color = dim_color(state_to_color(last_map[cell_index]), dim_amount);
+            end
         endcase
 
         case (transfdir)
@@ -540,12 +543,6 @@ module tt_um_GOL #(
 
             end else if (state == SDECIDE) begin
                 last_map[cell_index] <= current_cell_state;
-
-                // game_map_history[0] <= (current_cell_state != dead);
-
-                // for (i = 1; i <= 17; i = i + 1)
-                //     game_map_history[i] <= game_map_history[i - 1];
-
                 game_map_history <= {game_map_history[16:0], (current_cell_state != dead)};
 
                 if (current_cell_state != dead) begin
