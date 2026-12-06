@@ -583,7 +583,8 @@ module tt_um_GOL (
                     neighbor_count      <= 4'd0;
                     stagnant_counter    <= 5'd0;
                     alive_count         <= 8'd0;
-                    state               <= SCOMMS;
+                    state               <= SWAIT;
+                    dim_amount          <= 4'd15;
                     counter             <= 24'd100;
                 end else begin
                     cell_index <= cell_index + 8'd1;
@@ -690,7 +691,6 @@ module tt_um_GOL (
                 if (is_ready && play) begin
                     state          <= SCOMMS;
                     counter        <= 24'd100;
-                    ready          <= 1'b0;
                     check          <= 3'd0;
                     neighbor_count <= 4'd0;
 
@@ -705,7 +705,7 @@ module tt_um_GOL (
             
             end else if (state == SCOMMS) begin
                 counter <= counter + 24'd1;
-                if (counter == 24'd5) begin
+                if (counter == 24'd20) begin
                     // give the signals some times to clear syncronization registers
                     if (transfdir == 2'd3)
                         state <= SCHECK;
@@ -713,9 +713,12 @@ module tt_um_GOL (
                         counter <= 24'd100;
                     transfdir <= transfdir + 2'd1;
                     tx_bit_index <= 5'd0;
+                    rx_timer <= 4'd0;
 
                 // only run if the counter hasn't been set to zero for waiting
                 end else if (counter > 24'd99) begin
+                    if (counter == 24'd116)
+                        ready <= 1'b0;
                     /* writing */
                     tx_timer <= tx_result[3:0];
 
