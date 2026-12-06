@@ -312,11 +312,7 @@ module tt_um_GOL (
         input [23:0] color;
         input [03:0] shift;
 
-        dim_color = {
-            cross_fade_channel(color[23:16], 8'd0, shift),
-            cross_fade_channel(color[15:8], 8'd0, shift),
-            cross_fade_channel(color[7:0], 8'd0, shift)
-        };
+        dim_color = cross_fade_color(color, 24'b0, shift);
     endfunction
 
     function [23:0] cross_fade_color;
@@ -360,36 +356,36 @@ module tt_um_GOL (
     wire left_wrap  = cell_index[3:0] == 4'd00 && nbr_idx[3:0] == 4'd15;
     wire right_wrap = cell_index[3:0] == 4'd15 && nbr_idx[3:0] == 4'd00;
 
-    reg [23:0] cross_fade_channelA;
-    reg [23:0] cross_fade_channelB;
+    reg [23:0] cf_a;
+    reg [23:0] cf_b;
     
-    wire [23:0] red_green_cross_fade_result = cross_fade_color(
-                                                   cross_fade_channelA,
-                                                   cross_fade_channelB,
-                                                   dim_amount
-                                               );
+    wire [23:0] cf_gr_result = cross_fade_color(
+                                   cf_a,
+                                   cf_b,
+                                   dim_amount
+                               );
 
     always @(*) begin
         begin : color_mixing
             px_color = 24'd0;
-            cross_fade_channelA = 24'd0;
-            cross_fade_channelB = 24'd0;
+            cf_a = 24'd0;
+            cf_b = 24'd0;
 
             if (current_cell_state == nei2) begin
                 if (last_map[cell_index] == nei2) begin
                     px_color = green;
                 end else begin
-                    cross_fade_channelA = (last_cell_state == nei3) ? red : blue;
-                    cross_fade_channelB = green;
-                    px_color = red_green_cross_fade_result;
+                    cf_a = (last_cell_state == nei3) ? red : blue;
+                    cf_b = green;
+                    px_color = cf_gr_result;
                 end
             end else if (current_cell_state == nei3) begin
                 if (last_map[cell_index] == nei3) begin
                     px_color = red;
                 end else begin
-                    cross_fade_channelA = (last_cell_state == nei2) ? green : blue;
-                    cross_fade_channelB = red;
-                    px_color = red_green_cross_fade_result;
+                    cf_a = (last_cell_state == nei2) ? green : blue;
+                    cf_b = red;
+                    px_color = cf_gr_result;
                 end
             end else if (current_cell_state == newb) begin
                 px_color = dim_color(blue, 4'd15-dim_amount);
