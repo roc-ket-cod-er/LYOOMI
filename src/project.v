@@ -313,11 +313,11 @@ module tt_um_GOL (
 
         case (shift)
             4'd00: cross_fade_channel = channelA;
-            4'd01: cross_fade_channel = (channelA >> 1) + (channelA >> 2) + (channelA >> 3) + (channelA >> 4);
-            4'd02: cross_fade_channel = (channelA >> 1) + (channelA >> 2) + (channelA >> 3);
-            4'd03: cross_fade_channel = (channelA >> 1) + (channelA >> 2);
-            4'd04: cross_fade_channel = (channelA >> 1);
-            4'd05: cross_fade_channel = (channelA >> 2) + (channelA >> 3) + (channelA >> 4) + (channelA >> 5);
+            4'd01: cross_fade_channel = (channelA >> 1) + (channelA >> 2) + (channelA >> 3) + (channelA >> 4) + (channelB >> 4);
+            4'd02: cross_fade_channel = (channelA >> 1) + (channelA >> 2) + (channelA >> 3) + (channelB >> 4) + (channelB >> 5);
+            4'd03: cross_fade_channel = (channelA >> 1) + (channelA >> 2) + (channelB >> 4) + (channelB >> 5) + (channelB >> 6);
+            4'd04: cross_fade_channel = (channelA >> 1) + (channelB >> 3);
+            4'd05: cross_fade_channel = (channelA >> 2) + (channelA >> 3) + (channelA >> 4) + (channelA >> 5) + (channelB >> 3) + (channelB >> 4);
             4'd06: cross_fade_channel = (channelA >> 2) + (channelA >> 3) + (channelA >> 4) + (channelB >> 3) + (channelB >> 4) + (channelB >> 5);
             4'd07: cross_fade_channel = (channelA >> 2) + (channelA >> 3) + (channelB >> 2);
             4'd08: cross_fade_channel = (channelA >> 2) + (channelB >> 2) + (channelB >> 3);
