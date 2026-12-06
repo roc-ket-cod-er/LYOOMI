@@ -306,6 +306,31 @@ module tt_um_GOL (
         endcase
     endfunction
 
+    function [7:0] cross_fade_channel;
+        input [7:0] channelA;
+        input [7:0] channelB;
+        input [3:0] shift;
+
+        case (shift)
+            4'd00: cross_fade_channel = channelA;
+            4'd01: cross_fade_channel = (channelA >> 1) + (channelA >> 2) + (channelA >> 3) + (channelA >> 4);
+            4'd02: cross_fade_channel = (channelA >> 1) + (channelA >> 2) + (channelA >> 3);
+            4'd03: cross_fade_channel = (channelA >> 1) + (channelA >> 2);
+            4'd04: cross_fade_channel = (channelA >> 1);
+            4'd05: cross_fade_channel = (channelA >> 2) + (channelA >> 3) + (channelA >> 4) + (channelA >> 5);
+            4'd06: cross_fade_channel = (channelA >> 2) + (channelA >> 3) + (channelA >> 4) + (channelB >> 3) + (channelB >> 4) + (channelB >> 5);
+            4'd07: cross_fade_channel = (channelA >> 2) + (channelA >> 3) + (channelB >> 2);
+            4'd08: cross_fade_channel = (channelA >> 2) + (channelB >> 2) + (channelB >> 3);
+            4'd09: cross_fade_channel = (channelA >> 3) + (channelA >> 4) + (channelA >> 5) + (channelB >> 2) + (channelB >> 3) + (channelB >> 4);
+            4'd10: cross_fade_channel = (channelA >> 3) + (channelA >> 4) + (channelB >> 2) + (channelB >> 3) + (channelB >> 4) + (channelB >> 5);
+            4'd11: cross_fade_channel = (channelA >> 3) + (channelB >> 1);
+            4'd12: cross_fade_channel = (channelA >> 4) + (channelA >> 5) + (channelA >> 6) + (channelB >> 1) + (channelB >> 2);
+            4'd13: cross_fade_channel = (channelA >> 4) + (channelA >> 5) + (channelB >> 1) + (channelB >> 2) + (channelB >> 3);
+            4'd14: cross_fade_channel = (channelA >> 4) + (channelB >> 1) + (channelB >> 2) + (channelB >> 3) + (channelB >> 4);
+            4'd15: cross_fade_channel = channelB;
+        endcase
+    endfunction
+
     function [23:0] dim_color;
         input [23:0] color;
         input [03:0] shift;
