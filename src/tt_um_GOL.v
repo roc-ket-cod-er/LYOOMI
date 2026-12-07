@@ -130,9 +130,9 @@ module tt_um_GOL (
 
     // brighter versions
     // localparam raw_white = 24'hFFFFFF;  // max brightness white
-    localparam raw_green = 24'hA80028;  // Bright Mint Emerald  (G:A8, R:00, B:28)
-    localparam raw_blue  = 24'h3800D8;  // Electric Sky Blue    (G:38, R:00, B:D8)
-    localparam raw_red   = 24'h00A8B4;  // Electric Purple      (G:00, R:A8, B:B4)
+    localparam green = 24'hA80028;  // Bright Mint Emerald  (G:A8, R:00, B:28)
+    localparam blue  = 24'h3800D8;  // Electric Sky Blue    (G:38, R:00, B:D8)
+    localparam red   = 24'h00A8B4;  // Electric Purple      (G:00, R:A8, B:B4)
     localparam black     = 24'h000000;  // Off
 
     localparam dead = 2'b00;       // dead
@@ -337,11 +337,6 @@ module tt_um_GOL (
     // different speeds! higher speed = faster run
     wire [23:0] cycles_to_wait = 9_600_000 >> speed;
 
-    // dims colors
-    wire [23:0] green = dim_color(raw_green, {brightness, 2'd00});
-    wire [23:0] red   = dim_color(raw_red,   {brightness, 2'd00});
-    wire [23:0] blue  = dim_color(raw_blue,  {brightness, 2'd00});
-
     reg  [23:0] px_color;
     wire [10:0] write_result = write_color(px_color, counter[8:4], counter[3:0]);
 
@@ -369,35 +364,44 @@ module tt_um_GOL (
 
             if (current_cell_state == nei2) begin
                 if (last_map[cell_index] == nei2)
-                    px_color = green;
+                    px_color = dim_color(green, {brightness, 2'd00});
                 else
-                    px_color = cross_fade_color(
-                        (last_cell_state == nei3) ? red : blue,
-                        green,
-                        dim_amount
+                    px_color = dim_color(
+                        cross_fade_color(
+                            (last_cell_state == nei3) ? red : blue,
+                            green,
+                            dim_amount
+                        ),
+                        {brightness, 2'd00}
                     );
 
             end else if (current_cell_state == nei3) begin
                 if (last_map[cell_index] == nei3)
-                    px_color = red;
+                    px_color = dim_color(red, {brightness, 2'd00});
                 else
-                    px_color = cross_fade_color(
-                        (last_cell_state == nei2) ? green : blue,
-                        red,
-                        dim_amount
+                    px_color = dim_color(
+                        cross_fade_color(
+                            (last_cell_state == nei2) ? green : blue,
+                            red,
+                            dim_amount
+                        ),
+                        {brightness, 2'd00}
                     );
 
             end else if (current_cell_state == newb) begin
-                px_color = dim_color(blue, 4'd15-dim_amount);
+                px_color = dim_color(dim_color(blue,  {brightness, 2'd00}), 4'd15-dim_amount);
             
             end else if (current_cell_state == dead) begin
                 if (last_map[cell_index] == dead) begin
                     px_color = black;
                 end else begin
                     px_color = dim_color(
-                        (last_cell_state == nei2) ? green :
-                        (last_cell_state == nei3) ? red : blue,
-                        dim_amount
+                        dim_color(
+                            (last_cell_state == nei2) ? green :
+                            (last_cell_state == nei3) ? red : blue,
+                            dim_amount
+                        ),
+                        {brightness, 2'd00}
                     );
                 end
             end
