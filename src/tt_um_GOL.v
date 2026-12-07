@@ -33,7 +33,7 @@ module tt_um_GOL (
     [0]     : RC Delay
     [1]     : play/pause (play is high)
     [2:3]   : brightness of LEDs (00 = brightest, 11 = dimmest)
-    [4:5]   : speed of simulation (00 = slowest [800ms], 11 = fastest[100ms])
+    [4:5]   : speed of simulation (00 = slowest [1200ms], 11 = fastest[150ms])
     [6]     : data input from left
     [7]     : data input from right
 
@@ -217,7 +217,7 @@ module tt_um_GOL (
     endfunction
 
     // Generates WS2812B bit timing at 8 MHz (125 ns per tick)
-    /* Returns {bit_done[5], led_out[4], next_bit_timer[3:0]} */
+    /* 1'b1 if done, 1'b0 otherwise */
     function bit_done;
         input [3:0] bit_timer;
 
@@ -559,7 +559,7 @@ module tt_um_GOL (
         end
         else begin
             if (state == SINIT) begin
-                game_map[cell_index] <= (rng[3:0] < 4'd2) ? newb : dead;
+                game_map[cell_index] <= (rng[0] & rng[5] & rng[10]) ? newb : dead;
                 last_map[cell_index] <= dead;
 
                 if (cell_index == 8'd255) begin
@@ -684,8 +684,8 @@ module tt_um_GOL (
                     left_data <= 18'd0;
                     right_data <= 18'd0;
                     
-                    // if (stagnant_counter == 5'd31)
-                    //     state <= SINIT;
+                    if (stagnant_counter == 5'd31)
+                        state <= SINIT;
                 end
             
             end else if (state == SCOMMS) begin
@@ -698,7 +698,6 @@ module tt_um_GOL (
                         counter <= 24'd100;
                     transfdir <= transfdir + 2'd1;
                     tx_bit_index <= 5'd0;
-                    rx_timer <= 4'd0;
 
                 // only run if the counter hasn't been set to zero for waiting
                 end else if (counter > 24'd99) begin
