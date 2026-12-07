@@ -148,7 +148,7 @@ module tt_um_GOL (
     localparam hi1  = 4'd7;         // 1000 ns high
     localparam low1 = CYCLE_LEN;    // 375 ns low
 
-    localparam readhi1 = 4'd5;      // 750 ns high (6 cycles)
+    localparam readhi1 = 4'd5;      // 625 ns high (5 cycles)
 
     reg [1:0] game_map   [255:0];    // 16x16 Game of Life grid
     reg [1:0] last_map   [255:0];    // 16x16 grid for the last state of the game of life (for dimming)
@@ -283,36 +283,36 @@ module tt_um_GOL (
         end
     endfunction
 
-    function [7:0] cross_fade_channel;
+    function [7:0] fade_channel;
+        input [7:0] channel;
+        input [3:0] shift;
+
+        case (shift)
+            4'd00: fade_channel = channel;
+            4'd01: fade_channel = (channel >> 1) + (channel >> 2) + (channel >> 3) + (channel >> 4);
+            4'd02: fade_channel = (channel >> 1) + (channel >> 2) + (channel >> 3);
+            4'd03: fade_channel = (channel >> 1) + (channel >> 2);
+            4'd04: fade_channel = (channel >> 1);
+            4'd05: fade_channel = (channel >> 2) + (channel >> 3) + (channel >> 4) + (channel >> 5);
+            4'd06: fade_channel = (channel >> 2) + (channel >> 3) + (channel >> 4);
+            4'd07: fade_channel = (channel >> 2) + (channel >> 3);
+            4'd08: fade_channel = (channel >> 2);
+            4'd09: fade_channel = (channel >> 3) + (channel >> 4) + (channel >> 5);
+            4'd10: fade_channel = (channel >> 3) + (channel >> 4);
+            4'd11: fade_channel = (channel >> 3);
+            4'd12: fade_channel = (channel >> 4) + (channel >> 5) + (channel >> 6);
+            4'd13: fade_channel = (channel >> 4) + (channel >> 5);
+            4'd14: fade_channel = (channel >> 4);
+            4'd15: fade_channel = 8'd0;
+        endcase
+    endfunction
+
+    function cross_fade_channel;
         input [7:0] channelA;
         input [7:0] channelB;
         input [3:0] shift;
 
-        case (shift)
-            4'd00: cross_fade_channel = channelA;
-            4'd01: cross_fade_channel = (channelA >> 1) + (channelA >> 2) + (channelA >> 3) + (channelA >> 4) + (channelB >> 4);
-            4'd02: cross_fade_channel = (channelA >> 1) + (channelA >> 2) + (channelA >> 3) + (channelB >> 4) + (channelB >> 5);
-            4'd03: cross_fade_channel = (channelA >> 1) + (channelA >> 2) + (channelB >> 4) + (channelB >> 5) + (channelB >> 6);
-            4'd04: cross_fade_channel = (channelA >> 1) + (channelB >> 3);
-            4'd05: cross_fade_channel = (channelA >> 2) + (channelA >> 3) + (channelA >> 4) + (channelA >> 5) + (channelB >> 3) + (channelB >> 4);
-            4'd06: cross_fade_channel = (channelA >> 2) + (channelA >> 3) + (channelA >> 4) + (channelB >> 3) + (channelB >> 4) + (channelB >> 5);
-            4'd07: cross_fade_channel = (channelA >> 2) + (channelA >> 3) + (channelB >> 2);
-            4'd08: cross_fade_channel = (channelA >> 2) + (channelB >> 2) + (channelB >> 3);
-            4'd09: cross_fade_channel = (channelA >> 3) + (channelA >> 4) + (channelA >> 5) + (channelB >> 2) + (channelB >> 3) + (channelB >> 4);
-            4'd10: cross_fade_channel = (channelA >> 3) + (channelA >> 4) + (channelB >> 2) + (channelB >> 3) + (channelB >> 4) + (channelB >> 5);
-            4'd11: cross_fade_channel = (channelA >> 3) + (channelB >> 1);
-            4'd12: cross_fade_channel = (channelA >> 4) + (channelA >> 5) + (channelA >> 6) + (channelB >> 1) + (channelB >> 2);
-            4'd13: cross_fade_channel = (channelA >> 4) + (channelA >> 5) + (channelB >> 1) + (channelB >> 2) + (channelB >> 3);
-            4'd14: cross_fade_channel = (channelA >> 4) + (channelB >> 1) + (channelB >> 2) + (channelB >> 3) + (channelB >> 4);
-            4'd15: cross_fade_channel = channelB;
-        endcase
-    endfunction
-
-    function [23:0] dim_color;
-        input [23:0] color;
-        input [03:0] shift;
-
-        dim_color = cross_fade_color(color, black, shift);
+        cross_fade_channel = fade_channel(channelA, shift) + channelB - fade_channel(channelB, shift);
     endfunction
 
     function [23:0] cross_fade_color;
@@ -325,6 +325,13 @@ module tt_um_GOL (
             cross_fade_channel(colorA[15:8], colorB[15:8], shift),
             cross_fade_channel(colorA[7:0], colorB[7:0], shift)
         };
+    endfunction
+
+    function [23:0] dim_color;
+        input [23:0] color;
+        input [03:0] shift;
+
+        dim_color = cross_fade_color(color, black, shift);
     endfunction
 
     // different speeds! higher speed = faster run
@@ -623,7 +630,7 @@ module tt_um_GOL (
 
             // takes ~8448 µs per write, plus minimum 200 µs wait
             end else if (state == SWRITE) begin
-                // counter will always equal 21'd0 on the first loop.
+                // counter will always equal 24'd0 on the first loop.
                 // counter[8:4]  -> LED data bit index (0..23, GRB MSB first)
                 // counter[3:0]  -> Bit timing counter (0..10)
 
