@@ -73,8 +73,8 @@ module tb;
         //            [7]            [6]          [5:4]     [3:2]   [1]    [0]
         ui_in  = {right_data_in, left_data_in, play_speed, 2'b00, play, rc_delay};
 
-        //        [7:3]    [2]          [1]        [0]
-        uio_in = {5'd0, down_data_in, up_data_in, ~oe[0]};   // Open-drain wired-AND pull-up: goes high only when DUT sets ready=1 (oe[0]=0)
+        //        [7:4]   [3]      [2]          [1]        [0]
+        uio_in = {4'd0, ~oe[3], down_data_in, up_data_in, ~oe[0]};   // Open-drain wired-AND pull-up: goes high only oe[0]=0 / oe[3]=0 (when they are inputs)
     end
 
     // -------------------------------------------------------------------------

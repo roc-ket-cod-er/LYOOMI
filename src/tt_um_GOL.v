@@ -19,9 +19,10 @@ module tt_um_GOL (
     input  wire       rst_n     // reset_n - low to reset
 );
     reg ready;  // high: high-z; low: 0;
+    reg reseed;  // high: high-z; low: 0;
 
     // Enable all IOs as inputs/high-z (and if any is later driven it will be low).
-    assign uio_oe  = {1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, ~ready};
+    assign uio_oe  = {1'b0, 1'b0, 1'b0, 1'b0, ~reseed, 1'b0, 1'b0, ~ready};
     assign uio_out = {1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0};
 
     // List all unused inputs to prevent warnings
@@ -41,7 +42,7 @@ module tt_um_GOL (
     [0]     : input sync
     [1]     : data input from above
     [2]     : data input from below
-    [3]     : unused
+    [3]     : reset sync
     [4]     : unused
     [5]     : unused
     [6]     : unused
@@ -63,7 +64,9 @@ module tt_um_GOL (
     wire       play_raw     = ui_in[1];
     wire [1:0] bright_raw   = ui_in[3:2];
     wire [1:0] speed_raw    = ui_in[5:4];
-    wire       is_ready_raw = uio_in[0];
+
+    wire is_ready_raw = uio_in[0];
+    wire reset_now_raw = uio_in[3];
 
     wire up_pin_raw    = uio_in[1];
     wire down_pin_raw  = uio_in[2];
@@ -105,6 +108,9 @@ module tt_um_GOL (
 
     reg is_ready_buff;          // syncronization register
     reg is_ready;               // syncronization register
+
+    reg reset_buff;             // syncronization register
+    reg reset_now;              // syncronization register
 
     reg [1:0] brightbuff;       // syncronization register
     reg [1:0] brightness;       // syncronization register
@@ -502,6 +508,9 @@ module tt_um_GOL (
             is_ready_buff <= is_ready_raw;
             is_ready <= is_ready_buff;
 
+            reset_buff <= reset_now_raw;
+            reset_now <= reset_buff;
+
             up_pin_buff <= up_pin_raw;
             down_pin_buff <= down_pin_raw;
             left_pin_buff <= left_pin_raw;
@@ -544,6 +553,9 @@ module tt_um_GOL (
             play                <= 1'b0;
             is_ready_buff       <= 1'b0;
             is_ready            <= 1'b0;
+            reset_now           <= 1'b0;
+            reset_buff          <= 1'b0;
+            reseed              <= 1'b0;
             up_pin_out          <= 1'b0;
             down_pin_out        <= 1'b0;
             left_pin_out        <= 1'b0;
@@ -658,6 +670,8 @@ module tt_um_GOL (
                             if (alive_count == last_alive_count || alive_count == last2_alive_count) begin
                                 if (stagnant_counter != 5'd31)
                                     stagnant_counter <= stagnant_counter + 5'd1;
+                                else
+                                    reseed <= 1'b1;
                             end else begin
                                 stagnant_counter <= 5'd0;
                             end
@@ -700,7 +714,7 @@ module tt_um_GOL (
                 counter <= counter + 24'd1;
                 if (counter == 24'd20) begin
                     if (transfdir == 2'd3)
-                        state <= (stagnant_counter == 5'd31) ? SINIT : SCHECK;
+                        state <= reset_now ? SINIT : SCHECK;
                     else
                         counter <= 24'd100;
                     transfdir <= transfdir + 2'd1;
