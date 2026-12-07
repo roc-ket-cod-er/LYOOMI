@@ -683,8 +683,8 @@ module tt_um_GOL (
                             last_alive_count  <= alive_count;
                             last2_alive_count <= last_alive_count;
                             
-                            if (alive_count == last_alive_count || alive_count == last2_alive_count) begin
-                                if (stagnant_counter < 6'd32 >> speed)
+                            if (/*alive_count == last_alive_count || alive_count == last2_alive_count*/grid_hash == last_grid_hash || grid_hash == last2_grid_hash) begin
+                                if (stagnant_counter < (6'd32 >> speed))
                                     stagnant_counter <= stagnant_counter + 6'd1;
                                 else
                                     reseed <= 1'b1;
