@@ -18,7 +18,7 @@ module top (
     assign ui_in[0]   = rc_delay; // Start trigger
     assign ui_in[1]   = 1'b1;     // Play = HIGH (1 = play, 0 = pause)
     assign ui_in[3:2] = 2'b00;    // Brightness (00 = brightest)
-    assign ui_in[5:4] = 2'b00;    // Speed (11 = fastest [150ms])
+    assign ui_in[5:4] = 2'b01;    // Speed (11 = fastest [150ms])
     assign ui_in[7:6] = 2'b00;    // Left/Right neighbor inputs
 
     // 2. Bidirectional Handshake (single board)
