@@ -699,7 +699,6 @@ module tt_um_GOL (
             end else if (state == SCOMMS) begin
                 counter <= counter + 24'd1;
                 if (counter == 24'd20) begin
-                    // give the signals some times to clear syncronization registers
                     if (transfdir == 2'd3)
                         state <= (stagnant_counter == 5'd31) ? SINIT : SCHECK;
                     else
