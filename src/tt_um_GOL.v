@@ -288,22 +288,22 @@ module tt_um_GOL (
         input [3:0] shift;
 
         case (shift)
-            4'd00: fade_channel = channel;
-            4'd01: fade_channel = (channel >> 1) + (channel >> 2) + (channel >> 3) + (channel >> 4);
-            4'd02: fade_channel = (channel >> 1) + (channel >> 2) + (channel >> 3);
-            4'd03: fade_channel = (channel >> 1) + (channel >> 2);
-            4'd04: fade_channel = (channel >> 1);
-            4'd05: fade_channel = (channel >> 2) + (channel >> 3) + (channel >> 4) + (channel >> 5);
-            4'd06: fade_channel = (channel >> 2) + (channel >> 3) + (channel >> 4);
-            4'd07: fade_channel = (channel >> 2) + (channel >> 3);
-            4'd08: fade_channel = (channel >> 2);
-            4'd09: fade_channel = (channel >> 3) + (channel >> 4) + (channel >> 5);
-            4'd10: fade_channel = (channel >> 3) + (channel >> 4);
-            4'd11: fade_channel = (channel >> 3);
-            4'd12: fade_channel = (channel >> 4) + (channel >> 5) + (channel >> 6);
-            4'd13: fade_channel = (channel >> 4) + (channel >> 5);
-            4'd14: fade_channel = (channel >> 4);
-            4'd15: fade_channel = 8'd0;
+            4'd00: fade_channel = channel;                                              // 100%
+            4'd01: fade_channel = (channel >> 1) + (channel >> 2) + (channel >> 3);     // 87.5%  (-12.5%)
+            4'd02: fade_channel = (channel >> 1) + (channel >> 2);                      // 75.0%  (-12.5%)
+            4'd03: fade_channel = (channel >> 1) + (channel >> 3);                      // 62.5%  (-12.5%)
+            4'd04: fade_channel = (channel >> 1);                                       // 50.0%  (-12.5%)
+            4'd05: fade_channel = (channel >> 2) + (channel >> 3) + (channel >> 4);     // 43.8%  (-06.25%)
+            4'd06: fade_channel = (channel >> 2) + (channel >> 3);                      // 37.5%  (-06.25%)
+            4'd07: fade_channel = (channel >> 2) + (channel >> 4);                      // 31.3%  (-06.25%)
+            4'd08: fade_channel = (channel >> 2);                                       // 25.0%  (-06.25%)
+            4'd09: fade_channel = (channel >> 3) + (channel >> 4) + (channel >> 5);     // 21.9%  (-03.1%)
+            4'd10: fade_channel = (channel >> 3) + (channel >> 4);                      // 18.8%  (-03.1%)
+            4'd11: fade_channel = (channel >> 3) + (channel >> 5);                      // 15.6%  (-03.1%)
+            4'd12: fade_channel = (channel >> 3);                                       // 12.5%  (-03.1%)
+            4'd13: fade_channel = (channel >> 4);                                       // 06.25%
+            4'd14: fade_channel = (channel >> 5);                                       // 03.13%
+            4'd15: fade_channel = 8'd0;                                                 // 00%
         endcase
     endfunction
 
