@@ -694,9 +694,6 @@ module tt_um_GOL (
                     down_data <= 16'd0;
                     left_data <= 18'd0;
                     right_data <= 18'd0;
-                    
-                    if (stagnant_counter == 5'd31)
-                        state <= SINIT;
                 end
             
             end else if (state == SCOMMS) begin
@@ -704,7 +701,7 @@ module tt_um_GOL (
                 if (counter == 24'd20) begin
                     // give the signals some times to clear syncronization registers
                     if (transfdir == 2'd3)
-                        state <= SCHECK;
+                        state <= (stagnant_counter == 5'd31) ? SINIT : SCHECK;
                     else
                         counter <= 24'd100;
                     transfdir <= transfdir + 2'd1;
