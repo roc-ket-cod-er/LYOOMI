@@ -24,13 +24,13 @@ module top (
     // 2. Bidirectional Handshake (single board)
     assign uio_in[0]   = ~uio_oe[0]; // Loop back ready (~uio_oe[0]) to is_ready
     assign uio_in[2:1] = 2'b00;      // Up/Down neighbor inputs
-    assign uio_in[3]   = 1'b0;       // Keep reset_now low (prevents sticky reseed lockup)
+    assign uio_in[3]   = ~uio_oe[3];       // Keep reset_now low (prevents sticky reseed lockup)
     assign uio_in[7:4] = 4'b0000;
 
     // 3. Outputs & Status LEDs
     assign led_out = uo_out[0];
     assign led[0]  = uo_out[0];   // Flickers when WS2812B data transmits
-    assign led[1]  = ~uio_oe[0];  // Ready status
+    assign led[1]  = ~uio_oe[3];  // Reseed status
     assign led[2]  = rst_n;       // Reset state (ON when running)
 
     tt_um_GOL game_of_life (
