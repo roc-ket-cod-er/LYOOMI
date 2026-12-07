@@ -126,6 +126,11 @@ It is very important to note that LFSRs will get stuck at zero, and thus I reset
 
 As stated above, the source of entropy for my RNG is just the simple variation between the time required to reset and the time that it takes for the RC delay circuit to go high.
 
+## Real World Testing
+
+So, I hooked up my raspberry pi pico to act as the LEDs, and ran the simulation on my IcePi FPGA!!! It was so fun to watch I've been staring at this for hours and hours and its just so freaking fun to stare at!!!
+
+![Screenshot of it running](assets/image-6.png)
 
 ## Debugging
 
