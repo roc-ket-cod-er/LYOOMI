@@ -598,6 +598,9 @@ module tt_um_GOL (
                     check               <= 3'd0;
                     neighbor_count      <= 4'd0;
                     stagnant_counter    <= 6'd0;
+                    grid_hash           <= 16'hACE1;
+                    last_grid_hash      <= 16'd0;
+                    last2_grid_hash     <= 16'd0;
                     alive_count         <= 8'd0;
                     state               <= SWAIT;
                     dim_amount          <= 4'd15;
