@@ -307,7 +307,7 @@ module tt_um_GOL (
         endcase
     endfunction
 
-    function cross_fade_channel;
+    function [7:0] cross_fade_channel;
         input [7:0] channelA;
         input [7:0] channelB;
         input [3:0] shift;
