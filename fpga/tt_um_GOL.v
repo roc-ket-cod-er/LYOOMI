@@ -582,7 +582,7 @@ module tt_um_GOL (
         end
         else begin
             if (state == SINIT) begin
-                game_map[cell_index] <= (rng[0] & rng[5] & rng[10]) ? newb : dead;
+                game_map[cell_index] <= (rng[0] & rng[5] & (rng[10]|rng[15])) ? newb : dead;
                 last_map[cell_index] <= dead;
 
                 if (cell_index == 8'd255) begin
