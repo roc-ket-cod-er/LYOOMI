@@ -534,7 +534,7 @@ module tt_um_GOL (
             left_data           <= 18'd0;
             down_data           <= 16'd0;
             up_data             <= 16'd0;
-            grid_hash           <= 16'hACE1;
+            grid_hash           <= 16'h0A0A;
             last_grid_hash      <= 16'd0;
             last2_grid_hash     <= 16'd0;
             cell_index          <= 8'd0;
@@ -598,7 +598,7 @@ module tt_um_GOL (
                     check               <= 3'd0;
                     neighbor_count      <= 4'd0;
                     stagnant_counter    <= 6'd0;
-                    grid_hash           <= 16'hACE1;
+                    grid_hash           <= 16'h0A0A;
                     last_grid_hash      <= 16'd0;
                     last2_grid_hash     <= 16'd0;
                     alive_count         <= 8'd0;
@@ -682,6 +682,10 @@ module tt_um_GOL (
                             alive_count       <= 8'd0;
                             last_alive_count  <= alive_count;
                             last2_alive_count <= last_alive_count;
+
+                            grid_hash       <= 16'h0A0A;
+                            last_grid_hash  <= grid_hash;
+                            last2_grid_hash <= last_grid_hash;
                             
                             if (/*alive_count == last_alive_count || alive_count == last2_alive_count*/grid_hash == last_grid_hash || grid_hash == last2_grid_hash) begin
                                 if (stagnant_counter < (6'd32 >> speed))
