@@ -12,3 +12,8 @@ test/__pycache__/
 test/results.xml
 test/gate_level_netlist.v
 a.out
+
+test/simulation.vvp
+top.bit
+top.json
+top.config
