@@ -92,6 +92,10 @@ module tt_um_GOL (
 	reg [15:0] rng;				// make a register as the random number generator at any point of time
 	reg [2:0] state;			// Allow there to be many states
 
+    reg [15:0] grid_hash;                   // a 'hash' of the current board
+    reg [15:0] last_grid_hash;              // signature of previous generation
+    reg [15:0] last2_grid_hash;             // signature of 2 generations ago
+
     reg [23:0] counter;         // 24 bit (16 777 216 state) counter!
 	reg [07:0] cell_index;		// make a register to hold the cell that we are modifying's index
     reg [03:0] dim_amount;      // register holds how much the leds have been dimmed
@@ -187,7 +191,7 @@ module tt_um_GOL (
     reg [7:0] alive_count;                  // counts the amount alive
     reg [7:0] last_alive_count;             // counts the amount alive last time
     reg [7:0] last2_alive_count;            // counts the amount alive last to last time
-    reg [4:0] stagnant_counter;             // counts the frames for which no movement
+    reg [5:0] stagnant_counter;             // counts the frames for which no movement
 
     // Calculate the index of a neighbor, wrapping X and Y independently
     function [7:0] neighbor_index;
@@ -530,11 +534,14 @@ module tt_um_GOL (
             left_data           <= 18'd0;
             down_data           <= 16'd0;
             up_data             <= 16'd0;
+            grid_hash           <= 16'h0A0A;
+            last_grid_hash      <= 16'd0;
+            last2_grid_hash     <= 16'd0;
             cell_index          <= 8'd0;
             alive_count         <= 8'd0;
             last_alive_count    <= 8'd0;
             last2_alive_count   <= 8'd0;
-            stagnant_counter    <= 5'd0;
+            stagnant_counter    <= 6'd0;
             tx_bit_index        <= 5'd0;
             neighbor_count      <= 4'd0;
             rx_timer            <= 4'd0;
@@ -582,14 +589,18 @@ module tt_um_GOL (
         end
         else begin
             if (state == SINIT) begin
-                game_map[cell_index] <= (rng[0] & rng[5] & rng[10]) ? newb : dead;
+                game_map[cell_index] <= (rng[0] & rng[5] & (rng[10]|rng[15])) ? newb : dead;
                 last_map[cell_index] <= dead;
 
                 if (cell_index == 8'd255) begin
+                    reseed              <= 1'b0;
                     cell_index          <= 8'd0;
                     check               <= 3'd0;
                     neighbor_count      <= 4'd0;
-                    stagnant_counter    <= 5'd0;
+                    stagnant_counter    <= 6'd0;
+                    grid_hash           <= 16'h0A0A;
+                    last_grid_hash      <= 16'd0;
+                    last2_grid_hash     <= 16'd0;
                     alive_count         <= 8'd0;
                     state               <= SWAIT;
                     dim_amount          <= 4'd15;
@@ -617,18 +628,23 @@ module tt_um_GOL (
                     if (neighbor_count == 4'd2) begin
                         game_map[cell_index] <= nei2;      // make it green if there are two neighbors
                         alive_count <= alive_count + 8'd1;
+                        grid_hash <= {grid_hash[14:0], grid_hash[15] ^ grid_hash[13] ^ grid_hash[12] ^ grid_hash[10] ^ 1'b1};
                     end else if (neighbor_count == 4'd3) begin
                         game_map[cell_index] <= nei3;      // make it red if there are three neighbors (i think its more likely to die)
                         alive_count <= alive_count + 8'd1;
+                        grid_hash <= {grid_hash[14:0], grid_hash[15] ^ grid_hash[13] ^ grid_hash[12] ^ grid_hash[10] ^ 1'b1};
                     end else begin
                         game_map[cell_index] <= dead;
+                        grid_hash <= {grid_hash[14:0], grid_hash[15] ^ grid_hash[13] ^ grid_hash[12] ^ grid_hash[10]};
                     end
                 end else begin
                     if (neighbor_count == 4'd3) begin
                         game_map[cell_index] <= newb;      // make it blue if it just got revived
                         alive_count <= alive_count + 8'd1;
+                        grid_hash <= {grid_hash[14:0], grid_hash[15] ^ grid_hash[13] ^ grid_hash[12] ^ grid_hash[10] ^ 1'b1};
                     end else begin
                         game_map[cell_index] <= dead;
+                        grid_hash <= {grid_hash[14:0], grid_hash[15] ^ grid_hash[13] ^ grid_hash[12] ^ grid_hash[10]};
                     end
                 end
 
@@ -666,14 +682,18 @@ module tt_um_GOL (
                             alive_count       <= 8'd0;
                             last_alive_count  <= alive_count;
                             last2_alive_count <= last_alive_count;
+
+                            grid_hash       <= 16'h0A0A;
+                            last_grid_hash  <= grid_hash;
+                            last2_grid_hash <= last_grid_hash;
                             
-                            if (alive_count == last_alive_count || alive_count == last2_alive_count) begin
-                                if (stagnant_counter != 5'd31)
-                                    stagnant_counter <= stagnant_counter + 5'd1;
+                            if (/*alive_count == last_alive_count || alive_count == last2_alive_count*/grid_hash == last_grid_hash || grid_hash == last2_grid_hash) begin
+                                if (stagnant_counter < (6'd32 >> speed))
+                                    stagnant_counter <= stagnant_counter + 6'd1;
                                 else
                                     reseed <= 1'b1;
                             end else begin
-                                stagnant_counter <= 5'd0;
+                                stagnant_counter <= 6'd0;
                             end
                         end
                     end else begin
