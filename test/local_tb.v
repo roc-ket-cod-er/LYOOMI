@@ -1,6 +1,6 @@
 /* local_tb.v */
 
-/* run using `iverilog -o test/simulation.vvp src/project.v test/local_tb.v ; vvp test/simulation.vvp ; gtkwave test/wave.vcd` */
+/* run using `iverilog -o test/simulation.vvp src/tt_um_GOL.v test/local_tb.v ; vvp test/simulation.vvp ; gtkwave test/wave.vcd` */
 
 /* LEDs are XL-0807RGBC-2812B-S */
 
