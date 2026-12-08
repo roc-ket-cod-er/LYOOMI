@@ -43,10 +43,10 @@ pinout:
   uo[7]: ""
 
   # Bidirectional pins
-  uio[0]: "SYNC"
+  uio[0]: "COMMS_SYNC"
   uio[1]: "UP_DATA_IN"
   uio[2]: "DOWN_DATA_IN"
-  uio[3]: ""
+  uio[3]: "RESEED_SYNC"
   uio[4]: ""
   uio[5]: ""
   uio[6]: ""
