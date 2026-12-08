@@ -366,7 +366,7 @@ module tt_um_GOL (
     wire [3:0] tx_row = tx_bit_index[3:0] - 4'd1;
 
     wire [5:0] stagnant_limit = (6'd4 << speed) - 6'd1;
-    wire [10:0] stagnant_limit2 = (11'd256 << speed) - 11'd1;
+    wire [10:0] stagnant_limit2 = (11'd64 << speed) - 11'd1;
 
     wire up_wrap    = cell_index[7:4] == 4'd00 && nbr_idx[7:4] == 4'd15;
     wire down_wrap  = cell_index[7:4] == 4'd15 && nbr_idx[7:4] == 4'd00;
