@@ -191,7 +191,9 @@ module tt_um_GOL (
     reg [7:0] alive_count;                  // counts the amount alive
     reg [7:0] last_alive_count;             // counts the amount alive last time
     reg [7:0] last2_alive_count;            // counts the amount alive last to last time
-    reg [5:0] stagnant_counter;             // counts the frames for which no movement
+
+    reg [5:0] stagnant_counter;             // counts the frames for which CRC is the same
+    reg [9:0] stagnant_counter2;            // counts the frames for which no change in alive count
 
     // Calculate the index of a neighbor, wrapping X and Y independently
     function [7:0] neighbor_index;
@@ -362,6 +364,9 @@ module tt_um_GOL (
 
     // helpers
     wire [3:0] tx_row = tx_bit_index[3:0] - 4'd1;
+
+    wire [5:0] stagnant_limit = (6'd4 << speed) - 6'd1;
+    wire [9:0] stagnant_limit2 = (10'd256 << speed) - 10'd1;
 
     wire up_wrap    = cell_index[7:4] == 4'd00 && nbr_idx[7:4] == 4'd15;
     wire down_wrap  = cell_index[7:4] == 4'd15 && nbr_idx[7:4] == 4'd00;
@@ -537,6 +542,7 @@ module tt_um_GOL (
             grid_hash           <= 16'h0A0A;
             last_grid_hash      <= 16'd0;
             last2_grid_hash     <= 16'd0;
+            stagnant_counter2   <= 10'd0;
             cell_index          <= 8'd0;
             alive_count         <= 8'd0;
             last_alive_count    <= 8'd0;
@@ -598,6 +604,7 @@ module tt_um_GOL (
                     check               <= 3'd0;
                     neighbor_count      <= 4'd0;
                     stagnant_counter    <= 6'd0;
+                    stagnant_counter2   <= 10'd0;
                     grid_hash           <= 16'h0A0A;
                     last_grid_hash      <= 16'd0;
                     last2_grid_hash     <= 16'd0;
@@ -687,13 +694,19 @@ module tt_um_GOL (
                             last_grid_hash  <= grid_hash;
                             last2_grid_hash <= last_grid_hash;
                             
-                            if (/*alive_count == last_alive_count || alive_count == last2_alive_count*/grid_hash == last_grid_hash || grid_hash == last2_grid_hash) begin
-                                if (stagnant_counter < (6'd32 >> speed))
+                            if (alive_count == last_alive_count || alive_count == last2_alive_count) begin
+                                if (stagnant_counter2 < stagnant_limit2)
+                                    stagnant_counter2 <= stagnant_counter2 + 10'd1;
+                                else
+                                    reseed <= 1'b1;
+                            end else if (grid_hash == last_grid_hash || grid_hash == last2_grid_hash) begin
+                                if (stagnant_counter < stagnant_limit)
                                     stagnant_counter <= stagnant_counter + 6'd1;
                                 else
                                     reseed <= 1'b1;
                             end else begin
                                 stagnant_counter <= 6'd0;
+                                stagnant_counter2 <= 10'd0;
                             end
                         end
                     end else begin
