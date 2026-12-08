@@ -542,7 +542,7 @@ module tt_um_GOL (
             grid_hash           <= 16'h0A0A;
             last_grid_hash      <= 16'd0;
             last2_grid_hash     <= 16'd0;
-            stagnant_counter2   <= 10'd0;
+            stagnant_counter2   <= 11'd0;
             cell_index          <= 8'd0;
             alive_count         <= 8'd0;
             last_alive_count    <= 8'd0;
@@ -604,7 +604,7 @@ module tt_um_GOL (
                     check               <= 3'd0;
                     neighbor_count      <= 4'd0;
                     stagnant_counter    <= 6'd0;
-                    stagnant_counter2   <= 10'd0;
+                    stagnant_counter2   <= 11'd0;
                     grid_hash           <= 16'h0A0A;
                     last_grid_hash      <= 16'd0;
                     last2_grid_hash     <= 16'd0;
