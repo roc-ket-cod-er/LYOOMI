@@ -17,14 +17,14 @@ module top (
     // 1. Dedicated Inputs
     assign ui_in[0]   = rc_delay; // Start trigger
     assign ui_in[1]   = 1'b1;     // Play = HIGH (1 = play, 0 = pause)
-    assign ui_in[3:2] = 2'b00;    // Brightness (00 = brightest)
-    assign ui_in[5:4] = 2'b01;    // Speed (11 = fastest [150ms])
+    assign ui_in[3:2] = 2'b00;    // Brightness
+    assign ui_in[5:4] = 2'b01;    // Speed
     assign ui_in[7:6] = 2'b00;    // Left/Right neighbor inputs
 
     // 2. Bidirectional Handshake (single board)
-    assign uio_in[0]   = ~uio_oe[0]; // Loop back ready (~uio_oe[0]) to is_ready
-    assign uio_in[2:1] = 2'b00;      // Up/Down neighbor inputs
-    assign uio_in[3]   = ~uio_oe[3];       // Keep reset_now low (prevents sticky reseed lockup)
+    assign uio_in[0]   = ~uio_oe[0];
+    assign uio_in[2:1] = 2'b00;             // Up/Down neighbor inputs
+    assign uio_in[3]   = ~uio_oe[3];
     assign uio_in[7:4] = 4'b0000;
 
     // 3. Outputs & Status LEDs
