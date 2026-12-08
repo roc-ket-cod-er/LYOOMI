@@ -23,7 +23,7 @@ But GPT itself wasn't being very helpful. It was hallucinating, a lot, probably 
 
 Since Verilog is an HDL, a hardware description language, it's very different from most programming languages. Most notably, the use of `<=` and `=`. In a clocked loop (basically a loop that runs every clock) if you use `<=`, your instruction will take place at the end of the clock cycle, while `=` will be executed immediately. There was this one time where that would have been a super easy way to get it to work, but that's so against convention that I decided against it.
 
-`=` is used for sequential logic. Do this, then this, then that. On the other hand,  `<=` is used for combinational logic, do everything at the end of the clock cycle, togeather.
+`=` is used for combinational logic. Do this, then this, then that. On the other hand,  `<=` is used for sequential logic, do everything at the end of the clock cycle, togeather.
 
 Instead, I had to use the following clunky syntax:
 
